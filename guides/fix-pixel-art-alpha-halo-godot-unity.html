@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Fix Pixel-Art Alpha Halos &amp; Auto-Slice Spritesheets for Godot 4 and Unity 6 | Latch &amp; Dial</title>
+  <meta name="description" content="Eliminate semi-transparent pixel-art fringing, snap colors cleanly in Oklab, and export ready-to-import Unity 6 ISpriteEditorDataProvider C# slicers and Godot 4 .tres sheets with MixelBench." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/fix-pixel-art-alpha-halo-godot-unity.html" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"How to Fix Pixel-Art Alpha Halos & Auto-Slice Spritesheets for Godot 4 and Unity 6","author":{"@type":"Organization","name":"Latch & Dial"},"datePublished":"2026-12-09"}
+  </script>
+  <style>
+    :root{--bg:#0c1016;--surface:#131a23;--border:#273547;--text:#edf3fa;--muted:#a6b7ca;--accent:#45d3c2;--code:#090d12;}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.68}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    header{background:#090d12;border-bottom:1px solid var(--border);padding:14px 20px}
+    .nav{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+    h1{font-size:clamp(1.7rem,3.5vw,2.35rem);line-height:1.18;margin:0 0 14px}
+    h2{color:var(--accent);margin:32px 0 10px;font-size:1.3rem;border-bottom:1px solid var(--border);padding-bottom:6px}
+    p,li{color:var(--muted)}strong{color:var(--text)}
+    pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:15px;overflow-x:auto;font-size:.88rem;color:#dce8f5}
+    .cta{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:26px 0}
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem}
+    .btn-primary{background:var(--accent);color:#081214}.btn-ghost{border:1px solid var(--border);color:var(--text)}
+  </style>
+</head>
+<body>
+  <header><div class="nav"><a href="../index.html" style="font-weight:800;color:var(--text);">LATCH &amp; DIAL</a><div style="display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap;"><a href="../mixelbench/">Try MixelBench Demo</a><a href="seamless-game-audio-loops-riff-smpl.html">Audio Loops Guide</a><a href="47-tile-blob-autotile-generator-godot-tiled.html">Autotile Guide</a></div></div></header>
+  <main>
+    <h1>How to Remove Semi-Transparent Pixel-Art Alpha Halos &amp; Auto-Slice Spritesheets for Godot 4 and Unity 6</h1>
+    <p>When pixel sprites are resized, exported from anti-aliased brushes, or cut from AI-assisted drafts, semi-transparent edge pixels (<code>0 &lt; alpha &lt; 255</code>) bleed white or grey fringes into dark backgrounds inside Unity and Godot. Fixing them frame by frame wastes hours.</p>
+    <h2>1. Hard-Threshold Alpha &amp; Strip Fringe Colors</h2>
+    <p>True 16×16 and 32×32 pixel art should have binary alpha (either <code>0</code> or <code>255</code>). Thresholding alpha cleanly at ~128 and snapping stray edge colors to your target palette in perceptual <strong>Oklab</strong> color space preserves outlines without muddying hue.</p>
+    <h2>2. Align Bottom-Center Pivots for Clean Y-Sorting</h2>
+    <p>Top-down RPG characters and props need consistent bottom-center pivots (<code>(0.5, 0.0)</code> in Unity, or foot-aligned offset in Godot) so characters walk behind counters and trees cleanly without manual per-frame sorting hacks.</p>
+    <h2>3. Export Engine-Ready Import Files Automatically</h2>
+    <p>Instead of manually slicing grids inside the Unity Sprite Editor or configuring Godot 4 <code>.tres</code> resources by hand, package a deterministic C# <code>ISpriteEditorDataProvider</code> auto-slicer (<code>PPU=16</code>, <code>FilterMode.Point</code>, <code>Uncompressed</code>) alongside your clean PNG sheet.</p>
+    <div class="cta">
+      <strong>Inspect Your Own PNGs Free Right in Your Browser (Zero Uploads):</strong> Open <strong>MixelBench</strong> to test alpha-halo removal, Oklab palette snapping, live before/after wipe, and onion-skin animation preview directly on your local sprites — and download 3 complete Unity 6 / Godot 4 / Tiled sample bundles free. Unlock unlimited custom exports offline for <strong>$12</strong> (or get all 3 workbenches in the <strong>$29 Trio</strong>).
+      <div class="row">
+        <a class="btn btn-primary" href="../mixelbench/">Launch MixelBench Demo Free</a>
+        <a class="btn btn-ghost" href="https://gum.co/u/try3f6ss" target="_blank" rel="noopener">MixelBench Offline Edition ($12)</a>
+        <a class="btn btn-ghost" href="https://gum.co/u/6f1sizab" target="_blank" rel="noopener">3-Workbench Trio ($29 · Save $7)</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

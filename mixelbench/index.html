@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MixelBench — Pixel Art Cleanup, Palette Lock &amp; Sprite Sheet Packager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="ld-demo-banner" style="background:#0c1118;border-bottom:1px solid #263446;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;color:#dbe4ef;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="../" style="color:#8fa6bf;text-decoration:none;font-weight:600;">&larr; All Latch &amp; Dial Demos</a>
+    <span style="color:#3e5168;">|</span>
+    <span style="color:#45d3c2;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-size:11px;">Free Browser Demo</span>
+    <span>Inspect custom PNGs live & export built-in sprite samples free.</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <a href="https://gum.co/u/try3f6ss" target="_blank" rel="noopener noreferrer" style="background:#45d3c2;color:#0c1016;font-weight:700;padding:6px 12px;border-radius:6px;text-decoration:none;">Unlock MixelBench Offline ($12)</a>
+    <a href="https://gum.co/u/6f1sizab" target="_blank" rel="noopener noreferrer" style="background:#1c2735;color:#f3c078;border:1px solid #d49246;font-weight:700;padding:6px 12px;border-radius:6px;text-decoration:none;">All 3 Workbenches ($29 &middot; Save $7)</a>
+  </div>
+</div>
+
+  <div class="app-shell">
+    <!-- Top Utility Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+              <rect x="2" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="11" y="2" width="7" height="7" rx="1" fill="currentColor"/>
+              <rect x="2" y="11" width="7" height="7" rx="1" fill="currentColor" opacity="0.45"/>
+              <rect x="11" y="11" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span>MixelBench</span>
+        </div>
+        <span id="editionTag" class="edition-tag">v1.0.0 Offline</span>
+        <span class="divider-v" aria-hidden="true"></span>
+        <div class="sample-strip" role="group" aria-label="Built-in sample sprites">
+          <span class="sample-label">Samples</span>
+          <button type="button" class="btn btn-quiet btn-sm btn-chip active" data-sample="watchman">Watchman</button>
+          <button type="button" class="btn btn-quiet btn-sm btn-chip" data-sample="slime">Slime</button>
+          <button type="button" class="btn btn-quiet btn-sm btn-chip" data-sample="props">Harbor props</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <label for="assetNameInput" class="sr-only">Export asset name</label>
+        <input id="assetNameInput" class="asset-name-input" type="text" value="lantern_watchman_walk" spellcheck="false" aria-label="Export asset name">
+        <button type="button" id="openFilesBtn" class="btn">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span>Open PNGs</span>
+        </button>
+        <input id="fileInput" type="file" accept="image/png,image/webp,image/jpeg,image/gif" multiple class="sr-only">
+        <button type="button" id="exportPngBtn" class="btn">
+          <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 18h16"/></svg>
+          <span>Sheet PNG</span>
+        </button>
+        <button type="button" id="exportZipBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/><path d="M12 5v14M9 9h6"/></svg>
+          <span id="exportZipLabel">Export bundle (.zip)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <div class="workspace">
+      <!-- Left Rail: Pipeline Controls -->
+      <aside class="rail rail-left" aria-label="Processing controls">
+        <section class="panel-section">
+          <h2 class="section-heading">
+            <span>Grid and cleanup</span>
+            <span id="sourceDimMeta" class="section-meta">176x52</span>
+          </h2>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="pixelSizeRange" class="field-label">Pixel block snap</label>
+              <span id="pixelSizeVal" class="field-value">2x</span>
+            </div>
+            <input id="pixelSizeRange" type="range" min="1" max="8" step="1" value="2">
+          </div>
+
+          <div class="field">
+            <span class="field-label">Downscale sampling</span>
+            <div class="segmented" role="group" aria-label="Downscale sampling mode">
+              <button type="button" data-snap-mode="majority" aria-pressed="true">Majority vote</button>
+              <button type="button" data-snap-mode="center" aria-pressed="false">Center pixel</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span class="field-label">Strip solid corner background</span>
+            <input id="removeBgCheck" type="checkbox">
+          </label>
+
+          <div id="bgTolWrap" class="field" hidden>
+            <div class="field-row">
+              <label for="bgTolRange" class="field-label">Background tolerance</label>
+              <span id="bgTolVal" class="field-value">28</span>
+            </div>
+            <input id="bgTolRange" type="range" min="4" max="80" step="2" value="28">
+          </div>
+
+          <label class="toggle-row">
+            <span class="field-label">Remove alpha halos</span>
+            <input id="stripHalosCheck" type="checkbox" checked>
+          </label>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="alphaCutoffRange" class="field-label">Alpha cutoff</label>
+              <span id="alphaCutoffVal" class="field-value">150</span>
+            </div>
+            <input id="alphaCutoffRange" type="range" min="16" max="248" step="2" value="150">
+          </div>
+
+          <label class="toggle-row">
+            <span class="field-label">Erode 1px AA fringe</span>
+            <input id="erodeFringeCheck" type="checkbox" checked>
+          </label>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="outlineSelect" class="field-label">Pixel outline</label>
+              <select id="outlineSelect" class="select-input">
+                <option value="none">None</option>
+                <option value="auto-dark">Auto darken</option>
+                <option value="4px">4-way ink</option>
+                <option value="8px">8-way ink</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="outlineColorInput" class="field-label">Ink color</label>
+              <input id="outlineColorInput" class="number-input" type="color" value="#16141a">
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="section-heading">
+            <span>Palette lock (Oklab)</span>
+            <span id="paletteCountMeta" class="section-meta">16 colors</span>
+          </h2>
+
+          <div class="field">
+            <label for="paletteSelect" class="field-label">Active palette</label>
+            <select id="paletteSelect" class="select-input"></select>
+          </div>
+
+          <div class="inline-actions">
+            <button type="button" id="importPaletteBtn" class="btn btn-sm">Import .hex/.gpl</button>
+            <button type="button" id="extractRefBtn" class="btn btn-sm">From reference</button>
+          </div>
+          <input id="paletteFileInput" type="file" accept=".hex,.gpl,.pal,.txt" class="sr-only">
+          <input id="refImageInput" type="file" accept="image/png,image/webp,image/jpeg" class="sr-only">
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="ditherSelect" class="field-label">Dithering</label>
+              <select id="ditherSelect" class="select-input">
+                <option value="none">Crisp nearest</option>
+                <option value="bayer2">Bayer 2x2</option>
+                <option value="bayer4">Bayer 4x4</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-row">
+                <label for="ditherRange" class="field-label">Strength</label>
+                <span id="ditherVal" class="field-value">35%</span>
+              </div>
+              <input id="ditherRange" type="range" min="10" max="90" step="5" value="35">
+            </div>
+          </div>
+
+          <div id="swatchGrid" class="swatch-grid" aria-label="Active palette colors"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="section-heading">
+            <span>Slice and pack</span>
+            <span id="sliceMeta" class="section-meta">4 frames</span>
+          </h2>
+
+          <div class="segmented" role="group" aria-label="Slicing method">
+            <button type="button" data-slice-mode="auto" aria-pressed="true">Auto islands</button>
+            <button type="button" data-slice-mode="grid" aria-pressed="false">Fixed grid</button>
+          </div>
+
+          <div id="gridInputsWrap" class="grid-2" hidden>
+            <div class="field">
+              <label for="gridColsInput" class="field-label">Columns</label>
+              <input id="gridColsInput" class="number-input" type="number" min="1" max="32" value="4">
+            </div>
+            <div class="field">
+              <label for="gridRowsInput" class="field-label">Rows</label>
+              <input id="gridRowsInput" class="number-input" type="number" min="1" max="32" value="1">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pivotSelect" class="field-label">Pivot alignment</label>
+            <select id="pivotSelect" class="select-input">
+              <option value="bottom-center">Bottom center (characters)</option>
+              <option value="center">Center (props and projectiles)</option>
+              <option value="top-left">Top left (tiles)</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="paddingInput" class="field-label">Cell padding (px)</label>
+              <input id="paddingInput" class="number-input" type="number" min="0" max="12" value="1">
+            </div>
+            <div class="field">
+              <label for="exportColsInput" class="field-label">Export cols (0=row)</label>
+              <input id="exportColsInput" class="number-input" type="number" min="0" max="32" value="0">
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span class="field-label">Snap cell size to 8px grid</span>
+            <input id="snap8Check" type="checkbox" checked>
+          </label>
+
+          <label class="toggle-row">
+            <span class="field-label">Power-of-two atlas size</span>
+            <input id="pow2Check" type="checkbox">
+          </label>
+        </section>
+      </aside>
+
+      <!-- Center Stage -->
+      <main class="stage-column" role="main">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <div class="segmented" role="group" aria-label="Stage view mode">
+              <button type="button" data-stage-mode="wipe" aria-pressed="true">Before / After</button>
+              <button type="button" data-stage-mode="sheet" aria-pressed="false">Packed sheet</button>
+            </div>
+            <button type="button" id="gridToggleBtn" class="btn btn-quiet btn-sm" aria-pressed="true">
+              <span>Grid</span>
+              <span class="kbd">G</span>
+            </button>
+            <button type="button" id="boundsToggleBtn" class="btn btn-quiet btn-sm" aria-pressed="true">
+              <span>Bounds</span>
+              <span class="kbd">B</span>
+            </button>
+          </div>
+
+          <div class="toolbar-group">
+            <div class="segmented" role="group" aria-label="Stage backdrop">
+              <button type="button" data-backdrop="checker" aria-pressed="true">Checker</button>
+              <button type="button" data-backdrop="dark" aria-pressed="false">Dark</button>
+              <button type="button" data-backdrop="light" aria-pressed="false">Light</button>
+            </div>
+            <button type="button" id="zoomOutBtn" class="btn btn-quiet btn-sm" aria-label="Zoom out">-</button>
+            <span id="zoomVal" class="field-value">6x</span>
+            <button type="button" id="zoomInBtn" class="btn btn-quiet btn-sm" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div id="viewportWrap" class="viewport-wrap backdrop-checker" tabindex="0" aria-label="Sprite inspection canvas. Drag and drop PNG files here.">
+          <canvas id="stageCanvas" width="528" height="156"></canvas>
+          <div id="wipeHandle" class="wipe-handle visible">
+            <div id="wipePill" class="wipe-pill" role="slider" aria-label="Before and after split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">Raw | Clean</div>
+          </div>
+          <div class="stage-hud" aria-live="polite">
+            <span id="hudSummary"><strong>64x16 px</strong> sheet</span>
+            <span id="hudCell">Cell <strong>16x16</strong></span>
+            <span id="hudCursor">Hover sprite to inspect pixel</span>
+          </div>
+        </div>
+
+        <!-- Bottom Animation Preview & Filmstrip -->
+        <section class="anim-dock" aria-label="Animation playback and frames">
+          <div class="anim-preview-pane">
+            <div class="anim-box">
+              <canvas id="animCanvas" width="96" height="96"></canvas>
+            </div>
+            <div class="anim-controls">
+              <button type="button" id="playToggleBtn" class="btn btn-sm">
+                <span id="playBtnLabel">Pause</span>
+                <span class="kbd">Space</span>
+              </button>
+              <div class="field">
+                <div class="field-row">
+                  <label for="fpsRange" class="field-label">FPS</label>
+                  <span id="fpsVal" class="field-value">8</span>
+                </div>
+                <input id="fpsRange" type="range" min="2" max="24" step="1" value="8">
+              </div>
+              <label class="toggle-row">
+                <span class="field-label">Onion skin</span>
+                <input id="onionCheck" type="checkbox">
+              </label>
+            </div>
+          </div>
+
+          <div class="filmstrip-pane">
+            <div class="filmstrip-header">
+              <span>Aligned frames</span>
+              <span id="filmstripMeta" class="section-meta">4 frames · Bottom center</span>
+            </div>
+            <div id="filmstripTrack" class="filmstrip-track" role="list"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Rail: Deterministic QA & Engine Manifest Preview -->
+      <aside class="rail rail-right" aria-label="Quality report and engine export preview">
+        <section class="panel-section">
+          <h2 class="section-heading">
+            <span>Deterministic QA</span>
+            <span id="timingMeta" class="section-meta">0.0 ms</span>
+          </h2>
+
+          <div class="qa-banner">
+            <span class="qa-status">
+              <span id="qaDot" class="status-dot pass" aria-hidden="true"></span>
+              <span id="qaHeadline">Ready for export</span>
+            </span>
+            <span id="qaSummaryCount" class="section-meta">5 / 5 pass</span>
+          </div>
+
+          <ul id="qaList" class="qa-list"></ul>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="section-heading">
+            <span>Engine manifest</span>
+            <button type="button" id="copyManifestBtn" class="btn btn-quiet btn-sm">Copy</button>
+          </h2>
+
+          <div class="code-tabs" role="tablist" aria-label="Engine manifest format">
+            <button type="button" class="btn btn-quiet btn-sm btn-chip active" data-manifest="godot" role="tab" aria-selected="true">Godot 4</button>
+            <button type="button" class="btn btn-quiet btn-sm btn-chip" data-manifest="unity" role="tab" aria-selected="false">Unity C#</button>
+            <button type="button" class="btn btn-quiet btn-sm btn-chip" data-manifest="tiled" role="tab" aria-selected="false">Tiled</button>
+            <button type="button" class="btn btn-quiet btn-sm btn-chip" data-manifest="json" role="tab" aria-selected="false">JSON</button>
+          </div>
+
+          <pre id="manifestPreview" class="code-preview"></pre>
+
+          <p id="exportSummary" class="export-summary">
+            Bundle ZIP contains lossless sheet PNG, individual frames, Godot 4 SpriteFrames, Unity Editor auto-slicer, Tiled TSX, JSON metadata, .gpl/.hex palettes, and QA receipt.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/palettes.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/processor.js"></script>
+  <script src="js/sample-manifests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

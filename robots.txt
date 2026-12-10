@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/sitemap.xml

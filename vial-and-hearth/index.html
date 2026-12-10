@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vial &amp; Hearth — Cozy Harbor Apothecary</title>
+  <meta name="description" content="Brew botanical remedies by candlelight, unlock all 10 Grimoire recipes, serve harbor regulars and VIP orders, and keep your apothecary thriving through Solstice Week." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='19' r='10' fill='%23f0b849'/%3E%3Crect x='13' y='5' width='6' height='6' rx='1' fill='%23b48758'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hud" aria-label="Apothecary Status">
+      <div class="hud-group">
+        <span class="brand-mark">Vial &amp; Hearth</span>
+        <span class="pill" id="hud-day">Day 1/5 · Harbor Mist</span>
+        <span class="pill pill-gold" id="hud-gold">18g</span>
+        <span class="pill" id="hud-rent">Rent: 22g</span>
+        <span class="pill" id="hud-streak">Streak: 0</span>
+        <span class="pill pill-time" id="hud-time">78s</span>
+      </div>
+      <div class="hud-group">
+        <button class="btn btn-sm" id="btn-grimoire"><span id="hud-discovered">Grimoire 2/10</span> [G]</button>
+        <button class="btn btn-sm" id="btn-music">Music: On</button>
+        <button class="btn btn-sm" id="btn-mute">SFX: On</button>
+        <button class="btn btn-sm" id="btn-pause">Pause</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="shop-canvas" width="960" height="500" aria-label="Vial and Hearth Apothecary Counter"></canvas>
+
+      <!-- Title Overlay -->
+      <section class="overlay" id="screen-title">
+        <div class="modal-card title-card">
+          <div class="title-grid">
+            <div>
+              <span class="eyebrow" id="title-eyebrow">Complete Solstice Edition · 5-Day Campaign &amp; Endless Mode</span>
+              <h1>Vial &amp; Hearth</h1>
+              <p class="lead">Tend a candlelit harbor apothecary from Harbor Mist to Solstice Fair. Listen to each villager's story, balance <strong>Gentle Simmer</strong> and <strong>High Boil</strong>, discover all 10 Grimoire remedies, and fulfill brisk VIP orders for double gold.</p>
+              <ul class="key-list">
+                <li><strong>Drop herbs</strong> (<code>1–6</code>) &amp; set flame (<code>B</code>) — watch the live Aroma readout</li>
+                <li><strong>Decant</strong> (<code>Space</code>) &amp; click a matching villager (or <code>Q / W / E</code>)</li>
+                <li><strong>Upgrade your bench</strong> every evening &amp; clear rising Guild Rent</li>
+              </ul>
+              <div class="endless-best" id="title-endless-best" hidden></div>
+              <div class="btn-row">
+                <button class="btn btn-gold btn-lg" id="btn-new-run">Open the Shop (Day 1)</button>
+                <button class="btn btn-lg" id="btn-endless">Endless Cozy Mode</button>
+                <button class="btn btn-lg" id="btn-continue" hidden>Continue Saved Run</button>
+              </div>
+              <div class="demo-upsell-bar" id="title-demo-bar" hidden>
+                <span>Free Demo includes Days 1–2 (Harbor Mist &amp; Market Bells).</span>
+                <a class="upsell-link" id="title-buy-link" href="https://gum.co/u/t3np8bpz" target="_blank" rel="noopener">Unlock Full 5-Day + Endless Offline Edition ($5) &rarr;</a>
+              </div>
+            </div>
+            <div class="title-art-wrap" id="title-art-wrap">
+              <img src="assets/keyart_preview.jpg" alt="Vial and Hearth glowing apothecary counter" id="title-art-img" onerror="this.parentElement.style.display='none'" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evening Ledger & Upgrades Overlay -->
+      <section class="overlay" id="screen-evening" hidden>
+        <div class="modal-card">
+          <span class="eyebrow">Evening Ledger &amp; Supply Bench</span>
+          <h2 id="ev-title">End of Day 1</h2>
+          <p id="ev-summary"></p>
+          <div class="shop-columns">
+            <div>
+              <h3 class="col-head">Restock Botanicals</h3>
+              <div id="ev-stock-grid"></div>
+            </div>
+            <div>
+              <h3 class="col-head">Counter Upgrades</h3>
+              <div id="ev-upgrade-grid"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-lg" id="btn-next-day">Open Shop for Tomorrow</button>
+            <button class="btn btn-lg" id="btn-ev-title" hidden>Save &amp; Return to Title</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Victory / Game Over / Demo Complete Overlay -->
+      <section class="overlay" id="screen-end" hidden>
+        <div class="modal-card">
+          <span class="eyebrow" id="end-eyebrow">Solstice Week Complete</span>
+          <h2 id="end-heading">Master Apothecary of Harbor Lane</h2>
+          <p id="end-copy"></p>
+          <div class="stat-banner" id="end-stats"></div>
+          <ul class="unlock-list" id="end-unlocks" hidden>
+            <li><strong>Days 3–5 Campaign:</strong> Fog Warning, Lantern Eve, and Solstice Fair with Captain Lyra's VIP Story Order</li>
+            <li><strong>All 10 Grimoire Remedies:</strong> Including 3-herb Masterworks (Amber Ward &amp; Moonlit Panacea)</li>
+            <li><strong>Endless Cozy Mode:</strong> Zero rent pressure, cycling harbor weather, and persistent high-score ledger</li>
+            <li><strong>100% Offline Desktop Play + Printable Grimoire Card:</strong> Double-click to play anywhere, zero internet required</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-gold btn-lg btn-link" id="btn-buy-full" href="https://gum.co/u/t3np8bpz" target="_blank" rel="noopener" hidden>Get Complete Offline Edition ($5)</a>
+            <button class="btn btn-mint btn-lg" id="btn-victory-endless" hidden>Continue in Endless Cozy Mode</button>
+            <button class="btn btn-gold btn-lg" id="btn-replay">Play Another Week</button>
+            <button class="btn btn-lg" id="btn-end-title">Title Screen</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Live Aroma Deduction + Guided First Brew Strip -->
+    <div class="aroma-strip" id="aroma-strip" data-tone="idle">
+      <div class="aroma-left">
+        <span class="aroma-badge" id="aroma-badge">AROMA</span>
+        <span id="aroma-text">Cauldron clear — drop 2–3 herbs to begin brewing</span>
+      </div>
+      <span class="event-note" id="event-log">Kindle the hearth and brew your first tonic.</span>
+    </div>
+
+    <section class="controls" aria-label="Brewing Bench Controls">
+      <div class="ingredient-bar" id="ingredient-bar"></div>
+      <div class="action-stack">
+        <button class="btn btn-boil" id="btn-heat">Heat: Gentle Simmer [B]</button>
+        <button class="btn btn-mint" id="btn-decant" disabled>Decant Vial [Space]</button>
+        <button class="btn" id="btn-dump" disabled>Dump Cauldron [X]</button>
+      </div>
+    </section>
+
+    <section class="grimoire-drawer" id="grimoire-drawer" hidden>
+      <div class="grimoire-head">
+        <div>
+          <strong>Apothecary Grimoire — 10 Harbor Remedies</strong>
+          <span class="muted" style="margin-left:10px;">Discover hidden brews by reading hints and watching the Aroma bar</span>
+        </div>
+        <button class="btn btn-sm" id="btn-close-grimoire">Close [G]</button>
+      </div>
+      <div class="grimoire-grid" id="grimoire-list"></div>
+    </section>
+  </div>
+
+  <script>window.VIAL_BUY_URL = 'https://gum.co/u/t3np8bpz';</script>
+  <script src="js/game.bundle.js"></script>
+</body>
+</html>

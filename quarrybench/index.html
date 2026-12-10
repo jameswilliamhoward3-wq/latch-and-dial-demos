@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuarryBench — Offline 47-Tile Blob Autotile Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="ld-demo-banner" style="background:#0c1118;border-bottom:1px solid #263446;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;color:#dbe4ef;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="../" style="color:#8fa6bf;text-decoration:none;font-weight:600;">&larr; All Latch &amp; Dial Demos</a>
+    <span style="color:#3e5168;">|</span>
+    <span style="color:#5fe0a0;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-size:11px;">Free Browser Demo</span>
+    <span>Paint live 47-tile maps & export built-in biome packs free.</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <a href="https://gum.co/u/51laqday" target="_blank" rel="noopener noreferrer" style="background:#5fe0a0;color:#0c1016;font-weight:700;padding:6px 12px;border-radius:6px;text-decoration:none;">Unlock QuarryBench Offline ($12)</a>
+    <a href="https://gum.co/u/6f1sizab" target="_blank" rel="noopener noreferrer" style="background:#1c2735;color:#f3c078;border:1px solid #d49246;font-weight:700;padding:6px 12px;border-radius:6px;text-decoration:none;">All 3 Workbenches ($29 &middot; Save $7)</a>
+  </div>
+</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-title">QuarryBench <span class="ver-badge" id="modeBadge">v1.0.0 Offline</span></div>
+        <div class="brand-sub">47-Tile Blob Autotile Synthesizer &amp; Engine Packager · Latch &amp; Dial</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-secondary" id="btnUploadBase" type="button">Open Base PNG</button>
+      <button class="btn btn-secondary" id="btnUploadRim" type="button">Optional Rim PNG</button>
+      <input id="fileBase" type="file" accept="image/png,image/webp,image/gif" hidden />
+      <input id="fileRim" type="file" accept="image/png,image/webp,image/gif" hidden />
+      <button class="btn btn-primary" id="btnExportZip" type="button">Export Engine Bundle (.zip)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel controls-panel" aria-label="Tileset parameters">
+      <section class="group">
+        <div class="group-head">
+          <h2>1. Source Tile</h2>
+          <span class="pill" id="sourceTag">Built-in sample</span>
+        </div>
+        <div class="sample-grid" id="sampleGrid"></div>
+        <div class="drop-note" id="dropZone" tabindex="0" role="button" aria-label="Drop a custom base tile PNG">
+          Drop any 16×16 or 32×32 PNG tile here — or pick a built-in biome above.
+        </div>
+        <div class="row-inline" id="rimRow" hidden>
+          <span class="small-label">Custom rim texture active</span>
+          <button class="btn-link" id="btnClearRim" type="button">Remove</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>2. Synthesis Controls</h2>
+        <label class="field">
+          <span>Tileset Slug</span>
+          <input id="inputSlug" type="text" value="mossy_flagstone" spellcheck="false" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Tile Size</span>
+            <select id="selectTileSize">
+              <option value="16" selected>16 × 16 px</option>
+              <option value="32">32 × 32 px</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Seed</span>
+            <input id="inputSeed" type="number" min="1" max="9999" value="42" />
+          </label>
+        </div>
+
+        <label class="range-field">
+          <div class="range-head"><span>Rim / Bevel Width</span><strong id="valRimWidth">2 px</strong></div>
+          <input id="rangeRimWidth" type="range" min="1" max="6" step="1" value="2" />
+        </label>
+        <label class="range-field">
+          <div class="range-head"><span>Outer Corner Rounding</span><strong id="valCornerRound">2 px</strong></div>
+          <input id="rangeCornerRound" type="range" min="0" max="5" step="1" value="2" />
+        </label>
+        <label class="range-field">
+          <div class="range-head"><span>South Ledge Depth</span><strong id="valLedgeDepth">3 px</strong></div>
+          <input id="rangeLedgeDepth" type="range" min="0" max="6" step="1" value="3" />
+        </label>
+
+        <div class="check-row">
+          <label class="check"><input id="chkOutline" type="checkbox" checked /><span>1 px Crisp Outline</span></label>
+          <label class="check"><input id="chkOrganic" type="checkbox" checked /><span>Organic Edge Jitter</span></label>
+        </div>
+
+        <div class="color-row">
+          <label class="color-field">
+            <span>Rim Tint</span>
+            <input id="colorRim" type="color" value="#76b56e" />
+          </label>
+          <label class="color-field">
+            <span>Outline</span>
+            <input id="colorOutline" type="color" value="#1d2d28" />
+          </label>
+          <button class="btn btn-ghost btn-sm" id="btnAutoColors" type="button">Auto</button>
+        </div>
+      </section>
+
+      <section class="group qa-box" aria-live="polite">
+        <h2>Deterministic QA</h2>
+        <div class="qa-metrics" id="qaMetrics">
+          <div class="qa-chip pass">47 / 47 Masks</div>
+          <div class="qa-chip pass">0 Alpha Halos</div>
+          <div class="qa-chip pass">0 Empty Tiles</div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="panel stage-panel" aria-label="Interactive autotile stage">
+      <div class="stage-toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabPaint" role="tab" aria-selected="true" type="button">Live Paint Playground</button>
+          <button class="tab" id="tabAtlas" role="tab" aria-selected="false" type="button">47-Tile Blob Atlas</button>
+        </div>
+        <div class="stage-controls" id="paintTools">
+          <button class="btn btn-ghost btn-sm" id="btnPresetIsland" type="button">Island Preset</button>
+          <button class="btn btn-ghost btn-sm" id="btnRandomMap" type="button">Randomize</button>
+          <button class="btn btn-ghost btn-sm" id="btnClearMap" type="button">Clear</button>
+          <label class="check compact"><input id="chkGrid" type="checkbox" checked /><span>Grid</span></label>
+        </div>
+        <div class="stage-controls" id="atlasTools" hidden>
+          <label class="check compact"><input id="chkMaskLabels" type="checkbox" checked /><span>Bitmasks</span></label>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="paintView">
+        <canvas id="paintCanvas" width="768" height="576" aria-label="Interactive 47-tile autotile paint canvas"></canvas>
+        <div class="stage-hint">
+          <span><strong>Left-drag</strong> paint terrain · <strong>Right-drag</strong> erase · Live 8-neighbor blob resolution</span>
+          <span class="mask-readout" id="hoverReadout">Hover a cell to inspect mask</span>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="atlasView" hidden>
+        <canvas id="atlasCanvas" width="768" height="256" aria-label="Synthesized 47-tile blob tileset atlas"></canvas>
+        <div class="stage-hint">
+          <span id="atlasStats">12 × 4 grid · 192 × 64 px · 47 canonical blob tiles</span>
+          <span>Exact nearest-neighbor export</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel export-panel" aria-label="Engine export preview">
+      <div class="group-head">
+        <h2>3. Engine Export</h2>
+        <button class="btn btn-ghost btn-sm" id="btnDownloadPng" type="button">Atlas PNG</button>
+      </div>
+      <div class="engine-tabs" role="tablist">
+        <button class="etab active" data-engine="godot" type="button">Godot 4 .tres</button>
+        <button class="etab" data-engine="tiled" type="button">Tiled .tsx</button>
+        <button class="etab" data-engine="unity" type="button">Unity 6 C#</button>
+        <button class="etab" data-engine="json" type="button">JSON</button>
+      </div>
+      <div class="preview-wrap">
+        <pre class="code-preview" id="codePreview"></pre>
+        <div class="demo-lock" id="demoLockNotice" hidden>
+          <strong>Free Web Demo Limit:</strong> Live painting &amp; inspection work on your own custom PNGs, and built-in biomes export complete engine ZIP bundles free. Unlock custom PNG &amp; full manifest export in the <strong>Paid Offline Edition ($12)</strong>.
+        </div>
+      </div>
+      <div class="export-actions">
+        <button class="btn btn-secondary" id="btnCopyCode" type="button">Copy Manifest</button>
+        <button class="btn btn-primary" id="btnExportZipBottom" type="button">Download Engine ZIP</button>
+      </div>
+      <p class="status-line" id="statusLine" role="status">Ready — 100% offline, zero external requests.</p>
+    </aside>
+  </main>
+
+  <script src="js/blob47.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/sample-manifests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latch &amp; Dial — Interactive Indie Game Dev Tools &amp; Playable Browser Demos</title>
+  <meta name="description" content="Try MixelBench (pixel-art sprite cleanup), SeamBench (seamless game-audio loops), QuarryBench (47-tile blob autotile generator), and Vial &amp; Hearth (cozy harbor apothecary demo) directly in your browser." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Latch &amp; Dial — Interactive Browser Demos &amp; Indie Asset Workbenches" />
+  <meta property="og:description" content="Test MixelBench, SeamBench, QuarryBench, and Vial &amp; Hearth directly in your browser with zero sign-up." />
+  <meta property="og:url" content="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/" />
+  <meta property="og:image" content="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/assets/trio_bundle_cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Latch & Dial Interactive Browser Demos",
+    "url": "https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/",
+    "hasPart": [
+      {"@type":"SoftwareApplication","name":"MixelBench v1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Web, macOS, Windows, Linux","offers":{"@type":"Offer","price":"12.00","priceCurrency":"USD","url":"https://gum.co/u/try3f6ss"}},
+      {"@type":"SoftwareApplication","name":"SeamBench v1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Web, macOS, Windows, Linux","offers":{"@type":"Offer","price":"12.00","priceCurrency":"USD","url":"https://gum.co/u/5wzfdna6"}},
+      {"@type":"SoftwareApplication","name":"QuarryBench v1.0","applicationCategory":"DeveloperApplication","operatingSystem":"Web, macOS, Windows, Linux","offers":{"@type":"Offer","price":"12.00","priceCurrency":"USD","url":"https://gum.co/u/51laqday"}},
+      {"@type":"VideoGame","name":"Vial & Hearth — Complete Solstice Edition","genre":"Cozy Simulation","offers":{"@type":"Offer","price":"5.00","priceCurrency":"USD","url":"https://gum.co/u/t3np8bpz"}}
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0c1016;
+      --surface: #131a23;
+      --surface-2: #192330;
+      --border: #273547;
+      --text: #edf3fa;
+      --muted: #a6b7ca;
+      --teal: #45d3c2;
+      --amber: #eb9d4b;
+      --emerald: #5fe0a0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #162332 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .eyebrow { color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .brand-name { font-size: 24px; font-weight: 800; letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600;
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    }
+    .nav-links a:hover { color: var(--text); border-color: #46607d; }
+
+    .hero { padding: 36px 0 28px; max-width: 820px; }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.12; letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 17px; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+    .card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+    .pill {
+      display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+    }
+    .pill-teal { background: rgba(69, 211, 194, 0.14); color: #7ff0e2; border: 1px solid rgba(69, 211, 194, 0.4); }
+    .pill-amber { background: rgba(235, 157, 75, 0.14); color: #fac688; border: 1px solid rgba(235, 157, 75, 0.4); }
+    .pill-emerald { background: rgba(95, 224, 160, 0.14); color: #8af0bd; border: 1px solid rgba(95, 224, 160, 0.4); }
+    .card h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .specs { margin: 4px 0 8px; padding-left: 18px; color: #ccd8e6; font-size: 13.5px; }
+    .specs li { margin-bottom: 5px; }
+    .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 15px;
+      border-radius: 9px; transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-teal { background: var(--teal); color: #0a1216; }
+    .btn-amber { background: var(--amber); color: #140d06; }
+    .btn-emerald { background: var(--emerald); color: #08150f; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .bundle {
+      margin-top: 32px; background: linear-gradient(135deg, #161f2b 0%, #1d1a16 100%);
+      border: 1px solid #c98a42; border-radius: 16px; overflow: hidden;
+      display: grid; grid-template-columns: minmax(280px, 460px) 1fr; align-items: center;
+    }
+    .bundle img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .bundle-body { padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .bundle-body h2 { margin: 0; font-size: 26px; }
+    .bundle-body p { margin: 0; color: #d1dce8; font-size: 15px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+    .price-now { font-size: 28px; font-weight: 800; color: #f8be75; }
+    .price-was { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+    .duo-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .duo-note a { color: #f3c078; text-decoration: underline; }
+
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .bundle { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="eyebrow">Latch &amp; Dial</span>
+        <span class="brand-name">Interactive Browser Demos</span>
+      </div>
+      <nav class="nav-links" aria-label="Storefronts">
+        <a href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        <a href="https://latch-and-dial-audio.itch.io/" target="_blank" rel="noopener noreferrer">itch.io Storefront</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Try all three indie asset workbenches right in your browser.</h1>
+      <p>Open any workbench immediately with zero sign-up and zero file uploads. Test your own local PNGs, WAVs, and base tiles live, and download complete Unity 6, Godot 4, and Tiled sample ZIP bundles free.</p>
+    </section>
+
+    <main class="grid">
+      <article class="card">
+        <img src="assets/mixelbench_cover.jpg" alt="MixelBench offline pixel art cleanup and sprite sheet packager" width="1280" height="720" />
+        <div class="card-body">
+          <span class="pill pill-teal">Pixel Art &amp; Sprites</span>
+          <h2>MixelBench v1.0</h2>
+          <p>Strip semi-transparent alpha halos, snap colours in perceptual Oklab, auto-slice frames, align pivots, and package ready-to-import engine bundles.</p>
+          <ul class="specs">
+            <li>Live Before/After wipe &amp; onion-skin animation preview</li>
+            <li>Unity 6 C# auto-slicer, Godot 4 <code>.tres</code>, Tiled <code>.tsx</code>, JSON</li>
+            <li>Demo exports 3 built-in sprites free + live inspection on your own PNGs</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-teal" href="./mixelbench/">Launch Demo</a>
+            <a class="btn btn-ghost" href="https://gum.co/u/try3f6ss" target="_blank" rel="noopener noreferrer">Offline Edition &mdash; $12</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/seambench_cover.jpg" alt="SeamBench offline game audio prep and seamless loop crossfader" width="1280" height="720" />
+        <div class="card-body">
+          <span class="pill pill-amber">Game Audio &amp; Loops</span>
+          <h2>SeamBench v1.0</h2>
+          <p>Remove DC offset, trim dead air at zero-crossings, build click-free equal-power loop crossfades with RIFF <code>smpl</code> chunks, and batch SFX variations.</p>
+          <ul class="specs">
+            <li>Live oscilloscope + 0.6s loop-seam wrap audition</li>
+            <li>16/24-bit WAV + pitch-varied SFX banks + Unity 6 &amp; Godot 4 import scripts</li>
+            <li>Demo exports 3 built-in samples free + live DSP audition on your own audio</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-amber" href="./seambench/">Launch Demo</a>
+            <a class="btn btn-ghost" href="https://gum.co/u/5wzfdna6" target="_blank" rel="noopener noreferrer">Offline Edition &mdash; $12</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/quarrybench_cover.jpg" alt="QuarryBench offline 47-tile blob autotile workbench" width="1280" height="720" />
+        <div class="card-body">
+          <span class="pill pill-emerald">2D Maps &amp; Autotiles</span>
+          <h2>QuarryBench v1.0</h2>
+          <p>Drop in one base terrain tile and generate all 47 canonical blob autotiles with live terrain painting, bitmask inspection, and crisp pixel edges.</p>
+          <ul class="specs">
+            <li>Real-time interactive terrain painter + 47/47 bitmask verification</li>
+            <li>Godot 4 <code>.tres</code> terrains, Tiled <code>.tsx</code> wangsets, Unity 6 C# slicer, JSON</li>
+            <li>Demo exports 4 built-in biomes free + live painting on your own tiles</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-emerald" href="./quarrybench/">Launch Demo</a>
+            <a class="btn btn-ghost" href="https://gum.co/u/51laqday" target="_blank" rel="noopener noreferrer">Offline Edition &mdash; $12</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="bundle" aria-label="Indie Asset Prep Trio Bundle">
+      <img src="assets/trio_bundle_cover.jpg" alt="Latch and Dial Indie Asset Prep Trio featuring MixelBench, SeamBench, and QuarryBench" width="1280" height="720" />
+      <div class="bundle-body">
+        <span class="pill pill-amber">3-in-1 Workbench Trio &middot; Save $7</span>
+        <h2>Latch &amp; Dial Indie Asset Prep Trio</h2>
+        <p>Get all three complete offline desktop editions &mdash; <strong>MixelBench v1.0</strong> (sprites), <strong>SeamBench v1.0</strong> (audio loops), and <strong>QuarryBench v1.0</strong> (47-tile autotiles) &mdash; with unlimited custom exports and Unity 6, Godot 4, and Tiled packagers.</p>
+        <div class="price-row">
+          <span class="price-now">$29 USD</span>
+          <span class="price-was">$36</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-amber" href="https://gum.co/u/6f1sizab" target="_blank" rel="noopener noreferrer">Get All 3 Workbenches on Gumroad ($29)</a>
+        </div>
+        <p class="duo-note">Only need sprites + audio? <a href="https://gum.co/u/fqxoxcrn" target="_blank" rel="noopener noreferrer">Get the 2-in-1 MixelBench + SeamBench Bundle ($19 &middot; Save $5)</a>.</p>
+      </div>
+    </section>
+
+    <section class="bundle" aria-label="Vial and Hearth Playable Game Demo" style="border-color: #9e7740; background: linear-gradient(135deg, #1b1424 0%, #241918 100%);">
+      <img src="assets/vial_and_hearth_cover.jpg" alt="Vial and Hearth cozy candlelit harbor apothecary playable game demo" width="1280" height="720" />
+      <div class="bundle-body">
+        <span class="pill pill-amber">Playable Indie Game Demo &middot; Days 1&ndash;2 Free</span>
+        <h2>Vial &amp; Hearth &mdash; Cozy Harbor Apothecary</h2>
+        <p>Step behind the oak counter of a candlelit harbor apothecary. Drop 6 botanicals into your copper cauldron, balance <strong>Gentle Simmer</strong> and <strong>High Boil</strong>, serve harbor regulars and 2&times; VIP orders, and unlock all 10 Grimoire remedies. Complete Offline Edition unlocks Days 3&ndash;5, Endless Cozy Mode, and a printable Grimoire card.</p>
+        <div class="price-row">
+          <span class="price-now">$5 USD</span>
+          <span class="duo-note" style="margin:0;">Complete Offline Edition (macOS / Windows / Linux)</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-amber" href="./vial-and-hearth/">Play Free 2-Day Demo</a>
+          <a class="btn btn-ghost" href="https://gum.co/u/t3np8bpz" target="_blank" rel="noopener noreferrer">Complete Offline Edition ($5)</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:32px;">
+      <h2 style="margin:0 0 14px; font-size:22px;">Practical Indie Workflow Guides</h2>
+      <div class="grid" style="margin-top:0;">
+        <article class="card"><div class="card-body"><span class="pill pill-teal">Pixel Art Guide</span><h2 style="font-size:18px;">Remove Alpha Halos &amp; Auto-Slice Sprites</h2><p>Eliminate semi-transparent pixel fringes and export Unity 6 C# / Godot 4 .tres sheets cleanly.</p><div class="actions"><a class="btn btn-ghost" href="./guides/fix-pixel-art-alpha-halo-godot-unity.html">Read Guide &rarr;</a></div></div></article>
+        <article class="card"><div class="card-body"><span class="pill pill-amber">Game Audio Guide</span><h2 style="font-size:18px;">Click-Free Loops &amp; RIFF smpl Chunks</h2><p>Zero-crossing trim, equal-power crossfades, and uncompressed WAV loop points for Unity &amp; Godot.</p><div class="actions"><a class="btn btn-ghost" href="./guides/seamless-game-audio-loops-riff-smpl.html">Read Guide &rarr;</a></div></div></article>
+        <article class="card"><div class="card-body"><span class="pill pill-emerald">Autotile Guide</span><h2 style="font-size:18px;">47-Tile Blob Autotiles From 1 Tile</h2><p>Build verified 47-tile Godot 4 TileMapLayer terrains and Tiled WangSets without clicking 376 bitmasks.</p><div class="actions"><a class="btn btn-ghost" href="./guides/47-tile-blob-autotile-generator-godot-tiled.html">Read Guide &rarr;</a></div></div></article>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; Latch &amp; Dial &mdash; 100% client-side browser demos. Your files never leave your device.</span>
+      <span><a href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener noreferrer">latchanddial.gumroad.com</a> &middot; <a href="https://latch-and-dial-audio.itch.io/" target="_blank" rel="noopener noreferrer">latch-and-dial-audio.itch.io</a></span>
+    </footer>
+  </div>
+</body>
+</html>
