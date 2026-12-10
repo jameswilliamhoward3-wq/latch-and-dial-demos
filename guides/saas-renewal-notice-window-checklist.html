@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SaaS Renewal Notice-Window Audit: How to Catch Auto-Renewals &amp; Unused Seats Before Cutoff | Latch &amp; Dial</title>
+  <meta name="description" content="Practical checklist and notice-window calculation method for catching 30-to-90-day SaaS auto-renewal cutoffs, quantifying unused seats, and documenting renew, downsize, or cancel decisions offline." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/saas-renewal-notice-window-checklist.html" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"SaaS Renewal Notice-Window Audit: How to Catch Auto-Renewals & Unused Seats Before Cutoff","author":{"@type":"Organization","name":"Latch & Dial"},"datePublished":"2026-12-09"}
+  </script>
+  <style>
+    :root{--bg:#0c1016;--surface:#131a23;--border:#273547;--text:#edf3fa;--muted:#a6b7ca;--accent:#eb9d4b;--code:#090d12;}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.68}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    header{background:#090d12;border-bottom:1px solid var(--border);padding:14px 20px}
+    .nav{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+    h1{font-size:clamp(1.7rem,3.5vw,2.35rem);line-height:1.18;margin:0 0 14px}
+    h2{color:var(--accent);margin:32px 0 10px;font-size:1.3rem;border-bottom:1px solid var(--border);padding-bottom:6px}
+    p,li{color:var(--muted)}strong{color:var(--text)}
+    code{background:var(--code);padding:2px 6px;border-radius:4px;color:var(--text);font-size:.92em}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem}
+    th,td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+    th{background:var(--surface);color:var(--text)}td{color:var(--muted)}
+    .cta{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem}
+    .btn-primary{background:var(--accent);color:#140d06}.btn-ghost{border:1px solid var(--border);color:var(--text)}
+  </style>
+</head>
+<body>
+  <header><div class="nav"><a href="../index.html" style="font-weight:800;color:var(--text);">LATCH &amp; DIAL</a><div style="display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap;"><a href="freelance-client-handover-closeout-checklist.html">Client Handover Guide</a><a href="small-shop-inventory-reorder-point-guide.html">Inventory Reorder Guide</a><a href="../index.html">All Tools</a></div></div></header>
+  <main>
+    <h1>SaaS Renewal Notice-Window Audit: Catch Auto-Renewals &amp; Unused Seats Before Cutoff</h1>
+    <p>Most unwanted software renewals happen because teams calendar the billing date instead of the <strong>written non-renewal notice deadline</strong>. When a vendor contract requires 30 or 60 days' written notice, checking the invoice two weeks before renewal means you are already locked into another full year.</p>
+
+    <h2>1. Track the Notice Cutoff, Not Just the Billing Date</h2>
+    <p>For every recurring software subscription, record the contract renewal date alongside its contractual notice period, then compute the real action deadline:</p>
+    <p><code>Notice Cutoff = Renewal Date - Notice Days</code></p>
+    <p>Sort your review queue by <strong>days remaining until Notice Cutoff</strong> so renewals requiring 60-day notice surface well ahead of month-to-month tools.</p>
+
+    <h2>2. Quantify Idle Seat Waste Before Negotiating</h2>
+    <p>Pull active user logins from the past 30 days and compare them against billed seats. Even a simple utilization calculation turns a vague renewal review into a concrete savings number:</p>
+    <p><code>Unused Seat Spend = (Billed Seats - Active Seats) / Billed Seats &times; Annual Cost</code></p>
+    <table>
+      <thead><tr><th>Example Tool</th><th>Annual Cost</th><th>Seats Used / Billed</th><th>Idle Seat Spend</th><th>Notice Cutoff Action</th></tr></thead>
+      <tbody>
+        <tr><td>Design Suite</td><td>$4,800</td><td>6 / 10</td><td>$1,920/yr</td><td>Downsize 4 seats before 30-day cutoff</td></tr>
+        <tr><td>Analytics Add-On</td><td>$2,400</td><td>1 / 5</td><td>$1,920/yr</td><td>Send written non-renewal notice</td></tr>
+        <tr><td>Core Helpdesk</td><td>$3,600</td><td>9 / 10</td><td>$360/yr</td><td>Keep tier; assign spare seat</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Lock One Named Owner, Decision &amp; Evidence Trail</h2>
+    <ul>
+      <li><strong>Named owner:</strong> One person accountable for confirming active usage and sending written cancellation or seat-reduction notice.</li>
+      <li><strong>Explicit decision state:</strong> Record <code>Keep</code>, <code>Downsize</code>, <code>Replace</code>, or <code>Cancel</code> with a one-line rationale before the cutoff passes.</li>
+      <li><strong>Evidence link or ticket reference:</strong> Save the vendor confirmation email or portal cancellation ID so disputed auto-renewals can be reversed immediately.</li>
+    </ul>
+
+    <h2>4. Compare Replacement Vendor Quotes Cleanly</h2>
+    <p>When replacing an expensive tool, normalize competing vendor quotes across the same contract term (12 or 24 months) and weighted must-have requirements before committing to a new annual lock-in.</p>
+
+    <div class="cta">
+      <strong>Run This Renewal Queue Offline in One Local HTML File:</strong> <strong>Renewal Brake</strong> is a single-file offline HTML workspace for small businesses and ops leads. Enter contracts, compute exact notice-cutoff urgency and unused-seat spend, record owners and evidence, print a review queue, and export decision CSV or JSON backups with zero cloud accounts, zero subscriptions, and zero network requests.
+      <div class="row">
+        <a class="btn btn-primary" href="https://gum.co/u/qppussgy" target="_blank" rel="noopener">Get Renewal Brake (Offline HTML)</a>
+        <a class="btn btn-ghost" href="https://gum.co/u/zkxey8eh" target="_blank" rel="noopener">Compare Quotes with Scopegrid</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
