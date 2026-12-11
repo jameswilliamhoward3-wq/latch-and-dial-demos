@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Production Sound Report Checklist: Timecode, Track Assignments &amp; Post-Production Handoff | Latch &amp; Dial</title>
+  <meta name="description" content="Practical location sound report checklist for production sound mixers: roll metadata, full HH:MM:SS:FF timecode logging, circled takes, multi-track ISO assignments, and offline PDF/CSV post-production handoff." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/production-sound-report-template-checklist.html" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"Production Sound Report Checklist: Timecode, Track Assignments & Post-Production Handoff","author":{"@type":"Organization","name":"Latch & Dial"},"datePublished":"2026-12-11"}
+  </script>
+  <style>
+    :root{--bg:#0c1016;--surface:#131a23;--border:#273547;--text:#edf3fa;--muted:#a6b7ca;--accent:#eb9d4b;--code:#090d12;}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.68}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    header{background:#090d12;border-bottom:1px solid var(--border);padding:14px 20px}
+    .nav{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+    h1{font-size:clamp(1.7rem,3.5vw,2.35rem);line-height:1.18;margin:0 0 14px}
+    h2{color:var(--accent);margin:32px 0 10px;font-size:1.3rem;border-bottom:1px solid var(--border);padding-bottom:6px}
+    p,li{color:var(--muted)}strong{color:var(--text)}
+    code{background:var(--code);padding:2px 6px;border-radius:4px;color:var(--text);font-size:.92em}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem}
+    th,td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+    th{background:var(--surface);color:var(--text)}td{color:var(--muted)}
+    .cta{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem}
+    .btn-primary{background:var(--accent);color:#140d06}.btn-ghost{border:1px solid var(--border);color:var(--text)}
+  </style>
+</head>
+<body>
+  <header><div class="nav"><a href="../index.html" style="font-weight:800;color:var(--text);">LATCH &amp; DIAL</a><div style="display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap;"><a href="stock-footage-clip-catalog-metadata-guide.html">Clip Catalog Guide</a><a href="freelance-client-handover-closeout-checklist.html">Client Handover Guide</a><a href="../index.html">All Tools</a></div></div></header>
+  <main>
+    <h1>Production Sound Report Checklist: Timecode, Track Assignments &amp; Post Handoff</h1>
+    <p>An incomplete sound report slows down dailies sync, dialogue editing, and ADR spotting days after wrap. When a production sound mixer hands over a card at the end of a 12-hour shoot, post needs exact roll headers, unclipped <code>HH:MM:SS:FF</code> timecodes, consistent ISO track names, and clear notes on wild tracks, room tone, and false starts.</p>
+
+    <h2>1. Lock Technical Roll Headers Before Take 1</h2>
+    <ul>
+      <li><strong>Roll &amp; shoot identifiers:</strong> Production title, shoot date, sound roll number (e.g., <code>SR004</code>), mixer name, and recorder media ID.</li>
+      <li><strong>Sync &amp; file specs:</strong> Sample rate (<code>48 kHz</code> / <code>96 kHz</code>), bit depth (<code>24-bit</code> / <code>32-bit float</code>), frame rate (<code>23.976</code>, <code>24</code>, <code>25</code>, <code>29.97 DF/NDF</code>), and timecode mode (TOD / Free Run / Record Run).</li>
+      <li><strong>Reference tone &amp; sync notes:</strong> Note camera lock status, smart-slate jam times, and any TC drift observed after lunch.</li>
+    </ul>
+
+    <h2>2. Keep Full Timecodes &amp; Track Maps Unclipped</h2>
+    <p>Generic spreadsheets frequently truncate <code>HH:MM:SS:FF</code> frame digits or clip mixer notes when printed to landscape PDF. Always verify that every printed page preserves full frame numbers and readable track labels:</p>
+    <table>
+      <thead><tr><th>Scene / Take</th><th>Start TC</th><th>Status</th><th>Track 1–2 (Mix)</th><th>Track 3–6 (ISOs)</th><th>Post Notes</th></tr></thead>
+      <tbody>
+        <tr><td>14A / T2</td><td><code>09:14:08:12</code></td><td>Circled</td><td>Mono Mix</td><td>Boom 1, Lav A, Lav B</td><td>Clean; slight HVAC hum on Lav B</td></tr>
+        <tr><td>14A / T3</td><td><code>09:15:31:04</code></td><td>False Start</td><td>Mono Mix</td><td>Boom 1, Lav A, Lav B</td><td>Plane overhead at 09:15:42; cut</td></tr>
+        <tr><td>14A / RT</td><td><code>09:21:10:00</code></td><td>Room Tone</td><td>Mono Mix</td><td>Boom 1</td><td>60s clean interior room tone</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Export Both Human-Readable PDF and Structured CSV/JSON</h2>
+    <ul>
+      <li><strong>Printable US-Letter Landscape PDF:</strong> Attach directly to the DIT transfer folder and wrap email so script supervisors and editors can scan circled takes in seconds.</li>
+      <li><strong>CSV &amp; JSON backup:</strong> Keep structured roll logs alongside the Broadcast WAV files for searchable post-production archiving without vendor cloud lock-in.</li>
+    </ul>
+
+    <div class="cta">
+      <strong>Generate Clean Offline Sound Reports on Set (No Internet or Subscription):</strong> <strong>SetSound Report Kit</strong> is a single-file offline HTML production sound report utility for location sound mixers and recordists. Log roll metadata, full <code>HH:MM:SS:FF</code> timecodes, multi-track assignments, circled takes, and wild/room-tone notes; print unclipped US-Letter landscape PDFs; and export CSV or JSON roll backups with zero cloud accounts or network calls.
+      <div class="row">
+        <a class="btn btn-primary" href="https://latchanddial.gumroad.com/l/setsound-report-kit?utm_source=latch-guides&amp;utm_medium=organic-search&amp;utm_campaign=setsound-launch" target="_blank" rel="noopener">Get SetSound Report Kit ($29 Offline HTML)</a>
+        <a class="btn btn-ghost" href="https://latchanddial.gumroad.com/l/clipledger?utm_source=latch-guides&amp;utm_medium=organic-search&amp;utm_campaign=setsound-crosslink" target="_blank" rel="noopener">Catalog Footage Clips with ClipLedger ($15)</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
