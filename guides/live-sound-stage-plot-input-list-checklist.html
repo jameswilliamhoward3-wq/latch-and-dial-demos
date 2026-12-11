@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Sound Stage Plot &amp; 32-Channel Input List Checklist for FOH &amp; Venue Advance | Latch &amp; Dial</title>
+  <meta name="description" content="Practical live-event audio advance checklist for bands, FOH engineers, and venue techs: 32-channel input/patch lists, mic &amp; DI choices, +48V phantom power flags, monitor mixes, and printable offline stage plots." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/live-sound-stage-plot-input-list-checklist.html" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"Live Sound Stage Plot & 32-Channel Input List Checklist for FOH & Venue Advance","author":{"@type":"Organization","name":"Latch & Dial"},"datePublished":"2026-12-11"}
+  </script>
+  <style>
+    :root{--bg:#0c1016;--surface:#131a23;--border:#273547;--text:#edf3fa;--muted:#a6b7ca;--accent:#eb9d4b;--code:#090d12;}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.68}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    header{background:#090d12;border-bottom:1px solid var(--border);padding:14px 20px}
+    .nav{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+    h1{font-size:clamp(1.7rem,3.5vw,2.35rem);line-height:1.18;margin:0 0 14px}
+    h2{color:var(--accent);margin:32px 0 10px;font-size:1.3rem;border-bottom:1px solid var(--border);padding-bottom:6px}
+    p,li{color:var(--muted)}strong{color:var(--text)}
+    code{background:var(--code);padding:2px 6px;border-radius:4px;color:var(--text);font-size:.92em}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem}
+    th,td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+    th{background:var(--surface);color:var(--text)}td{color:var(--muted)}
+    .cta{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem}
+    .btn-primary{background:var(--accent);color:#140d06}.btn-ghost{border:1px solid var(--border);color:var(--text)}
+  </style>
+</head>
+<body>
+  <header><div class="nav"><a href="../index.html" style="font-weight:800;color:var(--text);">LATCH &amp; DIAL</a><div style="display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap;"><a href="production-sound-report-template-checklist.html">Sound Report Guide</a><a href="stock-footage-clip-catalog-metadata-guide.html">Clip Catalog Guide</a><a href="../index.html">All Tools</a></div></div></header>
+  <main>
+    <h1>Live Sound Stage Plot &amp; 32-Channel Input List Checklist for Clean Venue Advances</h1>
+    <p>Most load-in delays happen before soundcheck starts: a venue engineer opens an advance packet with missing phantom-power notes, vague "keyboard" channels, no stand heights, and a stage plot drawn without audience orientation. Sending one clear stage plot paired with an exact channel-by-channel patch list cuts changeover time and prevents last-minute DI or sub-snake surprises.</p>
+
+    <h2>1. Specify Every Input Channel With Mic/DI, Stand &amp; +48V</h2>
+    <table>
+      <thead><tr><th>Ch</th><th>Source</th><th>Mic / DI</th><th>Stand</th><th>+48V</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>01</code></td><td>Kick In/Out</td><td>Beta 52A</td><td>Short boom</td><td>Off</td><td>Stage center riser</td></tr>
+        <tr><td><code>02</code></td><td>Snare Top</td><td>SM57</td><td>Short boom</td><td>Off</td><td>Low-profile clip OK</td></tr>
+        <tr><td><code>05–06</code></td><td>Overheads L/R</td><td>Matched condensers</td><td>2× Tall boom</td><td><strong>On</strong></td><td>Stereo pair</td></tr>
+        <tr><td><code>09–10</code></td><td>Keys Stereo L/R</td><td>2× Active DI</td><td>—</td><td><strong>On</strong></td><td>Stage right power drop</td></tr>
+        <tr><td><code>11–12</code></td><td>Lead &amp; BGV Vocals</td><td>Dynamic vocal mics</td><td>2× Tall boom</td><td>Off</td><td>Downstage center + SL</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Label Stage Orientation, Power Drops &amp; Monitor Mixes</h2>
+    <ul>
+      <li><strong>Explicit audience edge:</strong> Always mark <code>FRONT OF STAGE / AUDIENCE</code> clearly along the bottom edge so Stage Left and Stage Right are unambiguous during festival changeovers.</li>
+      <li><strong>Monitor wedge / IEM sends:</strong> List mix count, wedge placement, and whether the band brings its own IEM rack or split snake.</li>
+      <li><strong>Power drops &amp; risers:</strong> Mark AC drops (pedalboards, keys, amps, playback) and drum/percussion footprint dimensions so house crew can pre-run quad boxes before load-in.</li>
+    </ul>
+
+    <h2>3. Send One Printable Advance Packet That Works Offline Backstage</h2>
+    <p>Venues and festival green rooms often have poor mobile signal. Keep your stage plot, 32-channel patch list, monitor notes, and load-in schedule in a single printable offline document alongside structured JSON backups so you can revise a channel at FOH without fighting Wi-Fi or SaaS logins.</p>
+
+    <div class="cta">
+      <strong>Build Printable Stage Plots &amp; 32-Channel Patch Lists Offline:</strong> <strong>Show Patch Packet</strong> is a single-file offline HTML advance utility for live-event crews, touring bands, and venue techs. Edit 32-channel input/patch lists with mic/DI, stand, and +48V flags, arrange stage elements, print clean advance sheets, and save JSON presets with zero cloud accounts or subscriptions.
+      <div class="row">
+        <a class="btn btn-primary" href="https://latchanddial.gumroad.com/l/show-patch-packet?utm_source=latch-guides&amp;utm_medium=organic-search&amp;utm_campaign=show-patch-packet-launch" target="_blank" rel="noopener">Get Show Patch Packet ($29 Offline HTML)</a>
+        <a class="btn btn-ghost" href="https://latchanddial.gumroad.com/l/setsound-report-kit?utm_source=latch-guides&amp;utm_medium=organic-search&amp;utm_campaign=show-patch-crosslink" target="_blank" rel="noopener">Location Sound Reports: SetSound ($29)</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
