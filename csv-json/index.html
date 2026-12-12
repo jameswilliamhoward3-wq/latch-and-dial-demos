@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SchemaFlow Free — Local CSV ↔ JSON &amp; JSONL Converter with Schema Audit</title>
+  <meta name="description" content="Free 100% browser-side CSV to JSON, JSONL, and JSON to CSV converter with automatic type inference, malformed-row detection, delimiter options, and zero server uploads." />
+  <style>
+    :root { --bg:#0d1117; --card:#151c24; --card2:#1c2530; --border:#2b394a; --emerald:#52d69b; --amber:#ebb052; --red:#f06d6d; --text:#eef3f8; --muted:#97a8ba; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 18px 56px; }
+    .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#8ef0c2; background:#122920; border:1px solid #2b7053; padding:4px 10px; border-radius:999px; }
+    h1 { margin:10px 0 6px; font-size:28px; }
+    .lead { margin:0; color:var(--muted); max-width:740px; }
+    .toolbar { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    select, input[type="file"] { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:13px; }
+    .btn { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 13px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .btn-em { background:var(--emerald); color:#071911; border-color:#8cf3c3; }
+    .btn-amb { background:var(--amber); color:#181005; border-color:#f6cf8a; }
+    .grid { margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    textarea { width:100%; min-height:260px; background:#0f141b; color:#dce7f3; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; resize:vertical; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+    .st { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .st small { display:block; color:var(--muted); font-size:11px; }
+    .st strong { font-size:16px; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:#8ef0c2; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .warn-list { margin:0; padding-left:18px; color:#ffd07a; font-size:12.5px; }
+    .cta { margin-top:24px; background:linear-gradient(135deg,#15232b 0%,#1f1c16 100%); border:1px solid #5d4f2e; border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .cta h2 { margin:0 0 4px; font-size:18px; color:#f6cf8a; }
+    .cta p { margin:0; color:var(--muted); font-size:13.5px; max-width:580px; }
+    footer { margin-top:26px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+    @media (max-width:780px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">100% Local Browser Parsing &middot; Zero Data Leaves Your Machine</span>
+    <h1>SchemaFlow Free &mdash; CSV &harr; JSON / JSONL Converter &amp; Schema Inspector</h1>
+    <p class="lead">Paste or drop local CSV, TSV, or JSON data to convert cleanly between CSV, JSON arrays, and JSON Lines (JSONL), infer column types, and flag ragged rows, missing keys, or encoding anomalies without uploading sensitive spreadsheets to any server.</p>
+
+    <div class="toolbar">
+      <select id="mode" aria-label="Conversion direction">
+        <option value="csv2json">CSV &rarr; JSON Array</option>
+        <option value="csv2jsonl">CSV &rarr; JSON Lines (.jsonl)</option>
+        <option value="json2csv">JSON Array &rarr; CSV</option>
+      </select>
+      <select id="delim" aria-label="Delimiter">
+        <option value=",">Comma (,)</option>
+        <option value=";">Semicolon (;)</option>
+        <option value="&#9;">Tab (TSV)</option>
+      </select>
+      <button type="button" class="btn btn-em" id="btn-convert">Convert &amp; Audit</button>
+      <button type="button" class="btn" id="btn-sample">Load Sample Dataset</button>
+      <input type="file" id="file-in" accept=".csv,.tsv,.json,.jsonl,.txt" aria-label="Load local file" />
+      <button type="button" class="btn" id="btn-copy">Copy Output</button>
+      <button type="button" class="btn btn-amb" id="btn-dl">Download Output</button>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <strong>Input Data (Local Only)</strong>
+        <textarea id="input-text" spellcheck="false" placeholder="Paste CSV or JSON array here..."></textarea>
+      </section>
+      <section class="card">
+        <strong>Converted Output</strong>
+        <textarea id="output-text" spellcheck="false" readonly></textarea>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px;">
+      <strong>Schema &amp; Row-Quality Report</strong>
+      <div class="stats">
+        <div class="st"><small>Records Parsed</small><strong id="s-rows">0</strong></div>
+        <div class="st"><small>Columns / Keys</small><strong id="s-cols">0</strong></div>
+        <div class="st"><small>Ragged / Error Rows</small><strong id="s-errs">0</strong></div>
+        <div class="st"><small>Output Size</small><strong id="s-bytes">0 B</strong></div>
+      </div>
+      <ul class="warn-list" id="warn-list"></ul>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Field</th><th>Inferred Type(s)</th><th>Non-Empty</th><th>Sample Value</th></tr></thead>
+          <tbody id="schema-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Need structured offline CSV ledgers for media, inventory, or QA signoffs?</h2>
+        <p>Explore <strong>Latch &amp; Dial's</strong> offline operational workbenches &mdash; <strong>ClipLedger</strong> (footage metadata CSV), <strong>Stockstep</strong> (SKU reorder CSV), and <strong>ProofGate</strong> (release signoff checklists), all running locally with zero recurring SaaS fees.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-amb" href="https://latchanddial.gumroad.com/l/clipledger" target="_blank" rel="noopener noreferrer">ClipLedger ($15) &rarr;</a>
+        <a class="btn" href="https://gum.co/u/gygrltaz" target="_blank" rel="noopener noreferrer">Stockstep Inventory</a>
+        <a class="btn" href="../">All Latch &amp; Dial Demos</a>
+      </div>
+    </section>
+
+    <footer>Built by Latch &amp; Dial. Runs 100% locally in your browser; pasted files and tables are never transmitted externally.</footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function parseCsv(text, delim = ',') {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const src = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (inQuotes) {
+          if (ch === '"' && src[i + 1] === '"') { field += '"'; i += 1; }
+          else if (ch === '"') { inQuotes = false; }
+          else { field += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === delim) { row.push(field); field = ''; }
+          else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+          else { field += ch; }
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows.filter((r) => !(r.length === 1 && r[0].trim() === ''));
+    }
+
+    function coerceValue(raw) {
+      const t = raw.trim();
+      if (t === '') return '';
+      if (t === 'true') return true;
+      if (t === 'false') return false;
+      if (/^-?\d+(\.\d+)?$/.test(t) && Math.abs(Number(t)) <= Number.MAX_SAFE_INTEGER) return Number(t);
+      return raw;
+    }
+
+    function inferType(v) {
+      if (v === '' || v === null || v === undefined) return 'empty';
+      if (typeof v === 'boolean') return 'boolean';
+      if (typeof v === 'number') return Number.isInteger(v) ? 'integer' : 'number';
+      if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) return 'iso-date';
+      return typeof v;
+    }
+
+    function csvEscape(v, delim) {
+      const s = v === null || v === undefined ? '' : String(v);
+      if (s.includes('"') || s.includes('\n') || s.includes('\r') || s.includes(delim)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function runConversion(text, mode, delim) {
+      const warnings = [];
+      let records = [];
+      let headers = [];
+
+      if (mode === 'csv2json' || mode === 'csv2jsonl') {
+        const rows = parseCsv(text, delim);
+        if (!rows.length) return { output: '', records: [], headers: [], warnings: ['No rows detected.'], schema: [] };
+        headers = rows[0].map((h, i) => (h.trim() || `col_${i + 1}`));
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          if (cols.length !== headers.length) {
+            warnings.push(`Row ${r + 1} has ${cols.length} column(s); expected ${headers.length}.`);
+          }
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = coerceValue(cols[idx] ?? ''); });
+          records.push(obj);
+        }
+        const output = mode === 'csv2json'
+          ? JSON.stringify(records, null, 2)
+          : records.map((o) => JSON.stringify(o)).join('\n');
+        return { output, records, headers, warnings, schema: buildSchema(records, headers) };
+      }
+
+      // json2csv
+      const parsed = JSON.parse(text);
+      if (!Array.isArray(parsed)) throw new Error('JSON input must be an array of objects.');
+      const keySet = new Set();
+      parsed.forEach((item, idx) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+          warnings.push(`Element ${idx} is not a JSON object and was skipped.`);
+          return;
+        }
+        Object.keys(item).forEach((k) => keySet.add(k));
+        records.push(item);
+      });
+      headers = [...keySet];
+      const lines = [headers.map((h) => csvEscape(h, delim)).join(delim)];
+      for (const rec of records) {
+        lines.push(headers.map((h) => csvEscape(rec[h], delim)).join(delim));
+      }
+      return { output: lines.join('\n'), records, headers, warnings, schema: buildSchema(records, headers) };
+    }
+
+    function buildSchema(records, headers) {
+      return headers.map((h) => {
+        const types = new Set();
+        let nonEmpty = 0;
+        let sample = '';
+        for (const r of records) {
+          const val = r[h];
+          const t = inferType(val);
+          if (t !== 'empty') {
+            nonEmpty += 1;
+            types.add(t);
+            if (sample === '') sample = String(val).slice(0, 48);
+          }
+        }
+        return { field: h, types: [...types].join(', ') || 'empty', nonEmpty, total: records.length, sample };
+      });
+    }
+
+    function updateUi() {
+      const txt = $('input-text').value;
+      const mode = $('mode').value;
+      const delim = $('delim').value;
+      try {
+        const res = runConversion(txt, mode, delim);
+        $('output-text').value = res.output;
+        $('s-rows').textContent = String(res.records.length);
+        $('s-cols').textContent = String(res.headers.length);
+        $('s-errs').textContent = String(res.warnings.length);
+        $('s-bytes').textContent = `${new Blob([res.output]).size.toLocaleString('en-GB')} B`;
+        $('warn-list').innerHTML = res.warnings.map((w) => `<li>${w}</li>`).join('');
+        $('schema-body').innerHTML = res.schema.map((s) =>
+          `<tr><td><code>${s.field}</code></td><td>${s.types}</td><td>${s.nonEmpty}/${s.total}</td><td>${s.sample}</td></tr>`
+        ).join('');
+        window.__SCHEMAFLOW_LAST__ = res;
+      } catch (err) {
+        $('output-text').value = '';
+        $('warn-list').innerHTML = `<li>Parse error: ${String(err.message || err)}</li>`;
+      }
+    }
+
+    const SAMPLE_CSV = [
+      'sku,item_name,unit_cost_gbp,stock_on_hand,reorder_point,active,last_audit',
+      'LD-101,Brass Dial Knob,4.50,18,25,true,2026-12-10',
+      'LD-102,"Oak Bench Tray, 240mm",14.00,42,20,true,2026-12-11',
+      'LD-103,Copper Clamp Pack,8.75,6,15,false,2026-12-09',
+    ].join('\n');
+
+    $('btn-convert').addEventListener('click', updateUi);
+    $('btn-sample').addEventListener('click', () => { $('mode').value = 'csv2json'; $('delim').value = ','; $('input-text').value = SAMPLE_CSV; updateUi(); });
+    $('file-in').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      $('input-text').value = await f.text();
+      if (f.name.endsWith('.json')) $('mode').value = 'json2csv';
+      else if (f.name.endsWith('.tsv')) { $('mode').value = 'csv2json'; $('delim').value = '\t'; }
+      updateUi();
+    });
+    $('btn-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('output-text').value); $('btn-copy').textContent = 'Copied!'; setTimeout(() => { $('btn-copy').textContent = 'Copy Output'; }, 1400); } catch {}
+    });
+    $('btn-dl').addEventListener('click', () => {
+      const ext = $('mode').value === 'json2csv' ? 'csv' : ($('mode').value === 'csv2jsonl' ? 'jsonl' : 'json');
+      const blob = new Blob([$('output-text').value + '\n'], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `schemaflow-export.${ext}`; a.click(); URL.revokeObjectURL(a.href);
+    });
+
+    window.__SCHEMAFLOW_CONVERT__ = runConversion;
+    $('input-text').value = SAMPLE_CSV;
+    updateUi();
+  </script>
+</body>
+</html>

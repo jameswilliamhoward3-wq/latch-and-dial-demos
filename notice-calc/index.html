@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoticeCalc Free — SaaS Auto-Renewal Notice-Window &amp; Cutoff Calculator</title>
+  <meta name="description" content="Free offline SaaS contract auto-renewal notice-window calculator. Compute exact 30/60/90-day non-renewal cutoff dates, idle-seat annual waste, and download a 1-click .ics calendar reminder with zero signup." />
+  <style>
+    :root { --bg:#0d1117; --card:#161c24; --card2:#1d2530; --border:#2e3a4a; --amber:#ebb052; --mint:#4ad295; --red:#f26d6d; --text:#eef2f7; --muted:#98a6b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:920px; margin:0 auto; padding:28px 18px 56px; }
+    .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#ffd07a; background:#2b2113; border:1px solid #8a6427; padding:4px 10px; border-radius:999px; }
+    h1 { margin:10px 0 6px; font-size:29px; }
+    .lead { margin:0; color:var(--muted); max-width:720px; }
+    .grid { margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    h2 { margin:0 0 12px; font-size:17px; color:#f6ce80; }
+    label { display:block; font-size:12.5px; color:var(--muted); margin:10px 0 4px; }
+    input, select { width:100%; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:14px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .k { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:11px; }
+    .k small { display:block; color:var(--muted); font-size:11.5px; }
+    .k strong { display:block; font-size:20px; margin-top:2px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; margin-bottom:12px; }
+    .pill.safe { background:#142b23; color:#7aeab5; border:1px solid #2e7b5c; }
+    .pill.urgent { background:#2e2112; color:#ffd07a; border:1px solid #8a6427; }
+    .pill.locked { background:#2f171a; color:#ff9c9c; border:1px solid #8f3a41; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 14px; font-weight:700; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .btn-amber { background:var(--amber); color:#171005; border-color:#f6cf8a; }
+    .cta { margin-top:24px; background:linear-gradient(135deg,#18212b 0%,#221b17 100%); border:1px solid #7d5b2c; border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .cta h2 { margin:0 0 4px; font-size:18px; }
+    .cta p { margin:0; color:var(--muted); font-size:13.5px; max-width:580px; }
+    footer { margin-top:26px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+    @media (max-width:740px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">100% Client-Side &middot; Zero Account Required</span>
+    <h1>NoticeCalc Free &mdash; SaaS Auto-Renewal Cutoff Calculator</h1>
+    <p class="lead">Calculate exact written non-renewal notice deadlines, flag missed auto-renewal lock-ins, quantify idle-seat annual waste, and download a 1-click <code>.ics</code> calendar reminder for Outlook, Apple Calendar, or Google Calendar.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Contract &amp; Seat Inputs</h2>
+        <label for="vendor">Vendor / Subscription Name</label>
+        <input id="vendor" type="text" value="Analytics Cloud Enterprise" />
+        <div class="row2">
+          <div><label for="renewal-date">Renewal Date (UTC)</label><input id="renewal-date" type="date" value="2027-03-01" /></div>
+          <div><label for="notice-days">Notice Window (Days)</label><input id="notice-days" type="number" min="1" max="365" value="60" /></div>
+        </div>
+        <div class="row2">
+          <div><label for="acv">Annual Contract Value (£ / $)</label><input id="acv" type="number" min="0" value="18000" /></div>
+          <div><label for="currency">Currency</label><select id="currency"><option value="£">GBP (£)</option><option value="$">USD ($)</option><option value="€">EUR (€)</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label for="paid-seats">Paid Seats</label><input id="paid-seats" type="number" min="1" value="30" /></div>
+          <div><label for="active-seats">Active Seats (Last 30d)</label><input id="active-seats" type="number" min="0" value="19" /></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Notice-Window Verdict</h2>
+        <span class="pill safe" id="status-pill">SAFE WINDOW</span>
+        <div class="kpis">
+          <div class="k"><small>Written Notice Cutoff Date</small><strong id="k-cutoff">-</strong></div>
+          <div class="k"><small>Days Until Cutoff</small><strong id="k-days">-</strong></div>
+          <div class="k"><small>Recommended Internal Review</small><strong id="k-review">-</strong></div>
+          <div class="k"><small>Estimated Idle-Seat Waste / Yr</small><strong id="k-waste">-</strong></div>
+        </div>
+        <p id="verdict-note" style="color:var(--muted);font-size:13.5px;margin:0;"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-amber" id="btn-ics">Download .ics Calendar Reminder</button>
+          <button type="button" class="btn" id="btn-copy">Copy Notice Summary</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div>
+        <h2>Tracking 10&ndash;100+ SaaS renewals, seat audits &amp; cancel decisions?</h2>
+        <p><strong>Renewal Brake</strong> is a 100% offline multi-vendor renewal ledger with batch CSV/JSON exports, notice-window sorting, and zero cloud subscriptions.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-amber" href="https://gum.co/u/qppussgy" target="_blank" rel="noopener noreferrer">Get Renewal Brake Offline &rarr;</a>
+        <a class="btn" href="../guides/saas-renewal-notice-window-checklist.html">Read Renewal Checklist</a>
+      </div>
+    </section>
+
+    <footer>Built by Latch &amp; Dial. Operational date helper only &mdash; always confirm exact notice clauses and business-day wording in your signed contract.</footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function parseIsoUtc(iso) {
+      const [y, m, d] = String(iso).split('-').map(Number);
+      return new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+    }
+
+    function fmtIsoUtc(dt) {
+      const y = dt.getUTCFullYear();
+      const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(dt.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function computeNoticeWindow(renewalIso, noticeDays, acv, paidSeats, activeSeats, todayIso) {
+      const ren = parseIsoUtc(renewalIso);
+      const today = parseIsoUtc(todayIso || new Date().toISOString().slice(0, 10));
+      const msDay = 86400000;
+      const cutoff = new Date(ren.getTime() - noticeDays * msDay);
+      const review = new Date(cutoff.getTime() - 14 * msDay);
+      const daysLeft = Math.floor((cutoff.getTime() - today.getTime()) / msDay);
+      const idleSeats = Math.max(0, paidSeats - activeSeats);
+      const annualWaste = paidSeats > 0 ? Math.round((acv * idleSeats) / paidSeats) : 0;
+
+      let status = 'safe';
+      let label = 'SAFE WINDOW';
+      if (daysLeft < 0) { status = 'locked'; label = 'AUTO-RENEW CUTOFF PASSED'; }
+      else if (daysLeft <= 14) { status = 'urgent'; label = 'CRITICAL NOTICE WINDOW'; }
+      else if (daysLeft <= 45) { status = 'urgent'; label = 'REVIEW DUE SOON'; }
+
+      return {
+        cutoffIso: fmtIsoUtc(cutoff),
+        reviewIso: fmtIsoUtc(review),
+        daysLeft,
+        idleSeats,
+        annualWaste,
+        status,
+        label,
+      };
+    }
+
+    function buildIcs(vendor, res, renewalIso, noticeDays) {
+      const dtClean = res.reviewIso.replace(/-/g, '');
+      const cutoffClean = res.cutoffIso.replace(/-/g, '');
+      const safeVendor = vendor.replace(/[\r\n,;]/g, ' ').trim() || 'SaaS Vendor';
+      return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Latch and Dial//NoticeCalc Free//EN',
+        'BEGIN:VEVENT',
+        `UID:noticecalc-${cutoffClean}-${Date.now()}@latchanddial.local`,
+        `DTSTART;VALUE=DATE:${dtClean}`,
+        `SUMMARY:Review ${safeVendor} renewal (Notice cutoff ${res.cutoffIso})`,
+        `DESCRIPTION:Renewal date ${renewalIso} with ${noticeDays}-day notice window. Written non-renewal cutoff is ${res.cutoffIso}.`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+        '',
+      ].join('\r\n');
+    }
+
+    function recalc() {
+      const vendor = $('vendor').value.trim() || 'Vendor Contract';
+      const renIso = $('renewal-date').value || '2027-03-01';
+      const notice = Math.max(1, Number($('notice-days').value) || 60);
+      const acv = Math.max(0, Number($('acv').value) || 0);
+      const cur = $('currency').value;
+      const paid = Math.max(1, Number($('paid-seats').value) || 1);
+      const active = Math.max(0, Math.min(paid, Number($('active-seats').value) || 0));
+
+      const res = computeNoticeWindow(renIso, notice, acv, paid, active);
+      const pill = $('status-pill');
+      pill.className = 'pill ' + res.status;
+      pill.textContent = res.label;
+      $('k-cutoff').textContent = res.cutoffIso;
+      $('k-days').textContent = res.daysLeft < 0 ? `${Math.abs(res.daysLeft)}d overdue` : `${res.daysLeft} days`;
+      $('k-review').textContent = res.reviewIso;
+      $('k-waste').textContent = `${cur}${res.annualWaste.toLocaleString('en-GB')}`;
+      $('verdict-note').textContent = res.daysLeft < 0
+        ? `The ${notice}-day written notice cutoff (${res.cutoffIso}) has already passed for ${vendor}. Contact vendor account management immediately to request an exception.`
+        : `Deliver written non-renewal or seat-reduction notice for ${vendor} on or before ${res.cutoffIso} (${res.idleSeats} idle seats = ${cur}${res.annualWaste.toLocaleString('en-GB')}/yr potential savings).`;
+      window.__NOTICECALC_LAST__ = { vendor, renIso, notice, cur, ...res };
+    }
+
+    ['vendor', 'renewal-date', 'notice-days', 'acv', 'currency', 'paid-seats', 'active-seats'].forEach((id) => {
+      $(id).addEventListener('input', recalc);
+      $(id).addEventListener('change', recalc);
+    });
+
+    $('btn-ics').addEventListener('click', () => {
+      const d = window.__NOTICECALC_LAST__;
+      const ics = buildIcs(d.vendor, d, d.renIso, d.notice);
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `renewal-notice-${d.cutoffIso}.ics`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $('btn-copy').addEventListener('click', async () => {
+      const d = window.__NOTICECALC_LAST__;
+      const txt = `${d.vendor} | Renewal: ${d.renIso} | Notice: ${d.notice}d | Cutoff: ${d.cutoffIso} | Status: ${d.label} | Est. Idle Waste: ${d.cur}${d.annualWaste}/yr`;
+      try { await navigator.clipboard.writeText(txt); $('btn-copy').textContent = 'Copied!'; setTimeout(() => { $('btn-copy').textContent = 'Copy Notice Summary'; }, 1500); } catch {}
+    });
+
+    window.__NOTICECALC_COMPUTE__ = computeNoticeWindow;
+    window.__NOTICECALC_ICS__ = buildIcs;
+    recalc();
+  </script>
+</body>
+</html>

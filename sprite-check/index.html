@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpriteCheck Free — Browser Pixel-Art Alpha-Halo &amp; Grid Alignment Inspector</title>
+  <meta name="description" content="Free 100% client-side PNG pixel-art sprite inspector. Detect semi-transparent alpha halo pixels, verify tile/frame grid divisibility, count exact palette colors, and audit Unity/Godot readiness locally with zero uploads." />
+  <style>
+    :root { --bg:#0d1117; --card:#151c24; --card2:#1c2530; --border:#2b394a; --teal:#45d3c2; --amber:#ebb052; --red:#f06d6d; --text:#eef3f8; --muted:#98a8ba; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 18px 56px; }
+    .tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#7ff0e2; background:#122929; border:1px solid #2b7068; padding:4px 10px; border-radius:999px; }
+    h1 { margin:10px 0 6px; font-size:29px; }
+    .lead { margin:0; color:var(--muted); max-width:720px; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-top:18px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .field { display:flex; flex-direction:column; gap:4px; }
+    .field label { font-size:12px; color:var(--muted); }
+    .field input { width:96px; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 9px; font-size:14px; }
+    .drop { margin-top:14px; border:2px dashed #43576e; background:var(--card); border-radius:14px; padding:28px 18px; text-align:center; cursor:pointer; }
+    .drop:hover, .drop.over { border-color:var(--teal); background:#18222c; }
+    .drop input { display:none; }
+    .btn-row { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:9px 14px; font-weight:700; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .btn-teal { background:var(--teal); color:#081617; border-color:#84f2e5; }
+    .btn-amber { background:var(--amber); color:#181006; border-color:#f6cf8a; }
+    .panel { margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:12px; }
+    .m { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:10px; }
+    .m small { display:block; color:var(--muted); font-size:11.5px; }
+    .m strong { display:block; font-size:18px; margin-top:2px; }
+    canvas { display:block; width:100%; max-height:280px; object-fit:contain; image-rendering:pixelated; background:repeating-conic-gradient(#1f2732 0% 25%, #161c24 0% 50%) 50% / 16px 16px; border:1px solid var(--border); border-radius:10px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; }
+    .pill.pass { background:#142b23; color:#7aeab5; border:1px solid #2e7b5c; }
+    .pill.warn { background:#2d2213; color:#ffd07a; border:1px solid #8a6427; }
+    .pill.fail { background:#2f171a; color:#ff9c9c; border:1px solid #8f3a41; }
+    .findings { margin:10px 0 0; padding-left:18px; color:#d4e0ec; font-size:13px; }
+    .cta { margin-top:24px; background:linear-gradient(135deg,#15222c 0%,#1d1b28 100%); border:1px solid #357570; border-radius:14px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .cta h2 { margin:0 0 4px; font-size:18px; color:#7ff0e2; }
+    .cta p { margin:0; color:var(--muted); font-size:13.5px; max-width:600px; }
+    footer { margin-top:26px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+    @media (max-width:740px){ .panel{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">100% Local Canvas Inspection &middot; Zero Uploads</span>
+    <h1>SpriteCheck Free &mdash; Pixel-Art Alpha-Halo &amp; Grid Inspector</h1>
+    <p class="lead">Drop any PNG sprite or tileset to highlight semi-transparent alpha-halo pixels (alpha 1&ndash;254), verify exact tile/frame grid divisibility, count unique opaque colors, and check Unity 6 / Godot 4 nearest-neighbor readiness.</p>
+
+    <div class="controls">
+      <div class="field"><label for="grid-w">Expected Cell Width (px)</label><input id="grid-w" type="number" min="4" max="512" value="16" /></div>
+      <div class="field"><label for="grid-h">Expected Cell Height (px)</label><input id="grid-h" type="number" min="4" max="512" value="16" /></div>
+      <button type="button" class="btn btn-teal" id="btn-browse">Choose PNG Sprite</button>
+      <button type="button" class="btn" id="btn-demo">Inspect Built-In Halo Sample</button>
+    </div>
+
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <strong>Drop a PNG sprite sheet here or click to browse</strong>
+      <p style="color:var(--muted);margin:4px 0 0;font-size:13px;">Magenta overlay highlights every semi-transparent fringe pixel that causes muddy edges in Unity &amp; Godot.</p>
+      <input type="file" id="file-input" accept="image/png,.png" />
+    </div>
+
+    <div class="panel" id="panel" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong id="file-title">Sprite Analysis</strong>
+          <span class="pill" id="status-pill">READY</span>
+        </div>
+        <div class="metrics">
+          <div class="m"><small>Dimensions</small><strong id="m-dim">0 &times; 0</strong></div>
+          <div class="m"><small>Semi-Transparent Halo Px</small><strong id="m-halo">0</strong></div>
+          <div class="m"><small>Grid Fit (Cols &times; Rows)</small><strong id="m-grid">-</strong></div>
+          <div class="m"><small>Unique Opaque Colors</small><strong id="m-colors">0</strong></div>
+        </div>
+        <ul class="findings" id="findings"></ul>
+      </div>
+      <div class="card">
+        <strong style="display:block;margin-bottom:8px;">Alpha-Halo Diagnostic Map (Magenta = Fringe Alpha 1&ndash;254)</strong>
+        <canvas id="preview-canvas" width="256" height="256"></canvas>
+      </div>
+    </div>
+
+    <section class="cta">
+      <div>
+        <h2>Need one-click Oklab halo stripping, auto-slicing &amp; Unity 6 / Godot 4 export?</h2>
+        <p><strong>MixelBench</strong> cleans semi-transparent fringes, snaps palettes in perceptual Oklab, aligns pivots, and exports verified Unity 6 C# auto-slicers, Godot 4 <code>.tres</code> SpriteFrames, and Tiled <code>.tsx</code> bundles completely offline.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-teal" href="../mixelbench/">Try Interactive MixelBench Demo</a>
+        <a class="btn btn-amber" href="https://gum.co/u/try3f6ss" target="_blank" rel="noopener noreferrer">Get MixelBench Offline ($12) &rarr;</a>
+      </div>
+    </section>
+
+    <footer>Built by Latch &amp; Dial &mdash; 100% browser-side Canvas pixel analysis. No images are uploaded or stored.</footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function analyzeRgba(data, width, height, cellW, cellH) {
+      let opaque = 0;
+      let transparent = 0;
+      let semiTransparent = 0;
+      const colors = new Set();
+      const mask = new Uint8ClampedArray(data.length);
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        if (a === 0) {
+          transparent += 1;
+          mask[i + 3] = 0;
+        } else if (a === 255) {
+          opaque += 1;
+          colors.add((r << 16) | (g << 8) | b);
+          mask[i] = r; mask[i + 1] = g; mask[i + 2] = b; mask[i + 3] = 255;
+        } else {
+          semiTransparent += 1;
+          // Highlight alpha-halo pixels vividly in bright magenta
+          mask[i] = 255; mask[i + 1] = 45; mask[i + 2] = 175; mask[i + 3] = 255;
+        }
+      }
+
+      const gridCleanW = cellW > 0 && width % cellW === 0;
+      const gridCleanH = cellH > 0 && height % cellH === 0;
+      const cols = cellW > 0 ? (width / cellW) : 0;
+      const rows = cellH > 0 ? (height / cellH) : 0;
+      const haloRatio = (opaque + semiTransparent) > 0 ? semiTransparent / (opaque + semiTransparent) : 0;
+
+      const findings = [];
+      let status = 'pass';
+      if (semiTransparent > 0) {
+        status = semiTransparent >= 8 ? 'fail' : 'warn';
+        findings.push(`Detected ${semiTransparent} semi-transparent alpha-halo pixels (${(haloRatio * 100).toFixed(1)}% of visible pixels). Strip or threshold alpha before Unity/Godot import.`);
+      }
+      if (!gridCleanW || !gridCleanH) {
+        status = status === 'fail' ? 'fail' : 'warn';
+        findings.push(`Dimensions ${width}x${height} are NOT evenly divisible by ${cellW}x${cellH} (${cols.toFixed(2)} cols x ${rows.toFixed(2)} rows).`);
+      }
+      if (colors.size > 64) {
+        findings.push(`High color count (${colors.size} opaque colors) — indicates anti-aliasing, resize blur, or unquantized brushwork.`);
+      }
+      if (!findings.length) {
+        findings.push(`Clean pixel-art sprite: 0 alpha-halo pixels, exact ${cols}x${rows} grid fit, crisp ${colors.size}-color palette.`);
+      }
+
+      return {
+        width, height, cellW, cellH, opaque, transparent, semiTransparent,
+        uniqueColors: colors.size, gridClean: gridCleanW && gridCleanH,
+        cols, rows, status, findings, mask,
+      };
+    }
+
+    function renderResult(res, name) {
+      $('panel').hidden = false;
+      $('file-title').textContent = name;
+      const pill = $('status-pill');
+      pill.className = 'pill ' + res.status;
+      pill.textContent = res.status === 'pass' ? 'CRISP PASS' : res.status === 'warn' ? 'CHECK GRID / HALO' : 'HALO DETECTED';
+      $('m-dim').textContent = `${res.width} × ${res.height}`;
+      $('m-halo').textContent = String(res.semiTransparent);
+      $('m-grid').textContent = res.gridClean ? `${res.cols} × ${res.rows} (Exact)` : `${res.cols.toFixed(1)} × ${res.rows.toFixed(1)} (Misaligned)`;
+      $('m-colors').textContent = String(res.uniqueColors);
+      $('findings').innerHTML = res.findings.map((f) => `<li>${f}</li>`).join('');
+
+      const cv = $('preview-canvas');
+      cv.width = res.width;
+      cv.height = res.height;
+      const ctx = cv.getContext('2d');
+      ctx.putImageData(new ImageData(res.mask, res.width, res.height), 0, 0);
+      window.__SPRITECHECK_LAST__ = { ...res, mask: undefined };
+    }
+
+    function inspectFile(file) {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const tmp = document.createElement('canvas');
+        tmp.width = img.naturalWidth;
+        tmp.height = img.naturalHeight;
+        const ctx = tmp.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const imgData = ctx.getImageData(0, 0, tmp.width, tmp.height);
+        const cw = Math.max(1, Number($('grid-w').value) || 16);
+        const ch = Math.max(1, Number($('grid-h').value) || 16);
+        renderResult(analyzeRgba(imgData.data, tmp.width, tmp.height, cw, ch), file.name);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+
+    function runBuiltInDemo() {
+      const w = 32, h = 32;
+      const buf = new Uint8ClampedArray(w * h * 4);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const d = Math.hypot(x - 15.5, y - 15.5);
+          const idx = (y * w + x) * 4;
+          if (d < 9) {
+            buf[idx] = 68; buf[idx + 1] = 198; buf[idx + 2] = 152; buf[idx + 3] = 255;
+          } else if (d < 11.2) {
+            // Simulated soft anti-aliased fringe
+            buf[idx] = 180; buf[idx + 1] = 225; buf[idx + 2] = 210; buf[idx + 3] = 110;
+          }
+        }
+      }
+      const cw = Math.max(1, Number($('grid-w').value) || 16);
+      const ch = Math.max(1, Number($('grid-h').value) || 16);
+      renderResult(analyzeRgba(buf, w, h, cw, ch), 'demo_orb_with_alpha_halo.png');
+    }
+
+    $('btn-browse').addEventListener('click', () => $('file-input').click());
+    $('drop').addEventListener('click', () => $('file-input').click());
+    $('file-input').addEventListener('change', (e) => { if (e.target.files[0]) inspectFile(e.target.files[0]); });
+    $('drop').addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over'); });
+    $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+    $('drop').addEventListener('drop', (e) => { e.preventDefault(); $('drop').classList.remove('over'); if (e.dataTransfer.files[0]) inspectFile(e.dataTransfer.files[0]); });
+    $('btn-demo').addEventListener('click', runBuiltInDemo);
+    window.__SPRITECHECK_ANALYZE__ = analyzeRgba;
+  </script>
+</body>
+</html>

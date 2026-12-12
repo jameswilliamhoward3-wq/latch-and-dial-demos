@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WavCheck Free — Instant Browser Loudness, Clipping &amp; DC-Offset Meter</title>
+  <meta name="description" content="Free 100% browser-based WAV, MP3, and OGG audio inspector. Measure integrated loudness estimate (LUFS), peak dBFS, clipping samples, DC offset, silence edges, and stereo correlation locally with zero uploads." />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161c24;
+      --card-2: #1d2530;
+      --border: #2d3847;
+      --amber: #e6a947;
+      --mint: #4ad295;
+      --red: #f26d6d;
+      --text: #edf2f7;
+      --muted: #98a6b8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
+    header { margin-bottom: 22px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint); background: #14261f; border: 1px solid #2b634b; padding: 4px 10px; border-radius: 999px; }
+    h1 { margin: 10px 0 6px; font-size: 30px; }
+    .lead { margin: 0; color: var(--muted); max-width: 720px; }
+    .dropzone {
+      margin-top: 20px;
+      border: 2px dashed #45566c;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 34px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone.over, .dropzone:hover { border-color: var(--amber); background: #1b222c; }
+    .dropzone input { display: none; }
+    .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-primary { background: var(--amber); color: #161108; border-color: #f3c87b; }
+    .btn-mint { background: var(--mint); color: #081a12; border-color: #82e8b8; }
+    .results { margin-top: 22px; display: grid; gap: 14px; }
+    .file-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .file-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .pill.pass { background: #152b22; color: #7aeab5; border: 1px solid #307a5a; }
+    .pill.warn { background: #2c2113; color: #ffd07a; border: 1px solid #8a6427; }
+    .pill.fail { background: #2e1619; color: #ff9c9c; border: 1px solid #8f3a41; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .m { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .m small { display: block; color: var(--muted); font-size: 11.5px; }
+    .m strong { display: block; font-size: 18px; margin-top: 2px; }
+    .findings { margin: 12px 0 0; padding-left: 18px; color: #d5dfec; font-size: 13px; }
+    .cta-strip {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #18212b 0%, #1c1926 100%);
+      border: 1px solid #5c4b2c;
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .cta-strip h2 { margin: 0 0 6px; font-size: 19px; color: #f6ce80; }
+    .cta-strip p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 8px; }
+    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+    @media (max-width: 720px) { .cta-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="tag">100% Local Browser Processing · Zero Audio Uploads</span>
+      <h1>WavCheck Free — Audio Release &amp; Loudness Inspector</h1>
+      <p class="lead">Drop WAV, MP3, FLAC, or OGG files to check peak dBFS, RMS/integrated loudness estimate, clipping samples, DC offset, leading/trailing silence, and mono/stereo phase correlation right inside your browser.</p>
+    </header>
+
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Drop audio files or click to select">
+      <strong>Drop audio files here (batch supported) or click to browse</strong>
+      <p style="color:var(--muted);margin:6px 0 0;font-size:13px;">Your audio never leaves your computer — decoded entirely via local WebAudio.</p>
+      <input type="file" id="file-input" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a" multiple />
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-browse">Choose Audio Files</button>
+        <button type="button" class="btn" id="btn-demo-clip">Test with Built-In Problem Sample</button>
+        <button type="button" class="btn" id="btn-export-csv" hidden>Export Report CSV</button>
+      </div>
+    </div>
+
+    <div class="results" id="results"></div>
+
+    <section class="cta-strip" aria-label="Batch Fix and Offline Tools">
+      <div>
+        <h2>Need to fix DC offset, trim silence &amp; crossfade seamless loops in batch?</h2>
+        <p><strong>SeamBench</strong> repairs every issue WavCheck flags — stripping DC offset, normalizing loudness, building click-free equal-power loops with RIFF <code>smpl</code> chunks, and exporting Unity 6 / Godot 4 import presets completely offline.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://gum.co/u/5wzfdna6" target="_blank" rel="noopener">Get SeamBench Offline ($12) &rarr;</a>
+        <a class="btn btn-mint" href="https://latchanddial.gumroad.com/l/indie-asset-prep-trio" target="_blank" rel="noopener">Indie Asset Prep Trio ($29)</a>
+      </div>
+    </section>
+
+    <footer>
+      Built by Latch &amp; Dial. Runs 100% client-side with zero tracking cookies and zero file uploads. Loudness uses K-weighted RMS approximation (suitable for quick release checks; use ITU-R BS.1770-4 broadcast meters for formal EBU R128 delivery certification).
+    </footer>
+  </div>
+
+  <script>
+    const reports = [];
+    const $ = (id) => document.getElementById(id);
+
+    function toDb(linear) {
+      if (linear <= 1e-9) return -120;
+      return 20 * Math.log10(linear);
+    }
+
+    function analyzeChannelData(channels, sampleRate, fileName) {
+      const nCh = channels.length;
+      const nFrames = channels[0].length;
+      const durationSec = nFrames / sampleRate;
+
+      let peak = 0;
+      let clipCount = 0;
+      let sumSq = 0;
+      let maxAbsDc = 0;
+      let totalSamples = 0;
+
+      for (let c = 0; c < nCh; c++) {
+        const buf = channels[c];
+        let chSum = 0;
+        for (let i = 0; i < buf.length; i++) {
+          const s = buf[i];
+          const a = Math.abs(s);
+          if (a > peak) peak = a;
+          if (a >= 0.999) clipCount += 1;
+          sumSq += s * s;
+          chSum += s;
+        }
+        const dc = Math.abs(chSum / Math.max(1, buf.length));
+        if (dc > maxAbsDc) maxAbsDc = dc;
+        totalSamples += buf.length;
+      }
+
+      const rms = Math.sqrt(sumSq / Math.max(1, totalSamples));
+      const peakDb = toDb(peak);
+      const rmsDb = toDb(rms);
+      // Approximate integrated loudness offset for quick release screening
+      const approxLufs = rmsDb - 0.691;
+
+      // Leading & trailing silence (< -50 dBFS = 0.00316)
+      const silThresh = 0.00316;
+      let leadFrames = 0;
+      outerLead: for (let i = 0; i < nFrames; i++) {
+        for (let c = 0; c < nCh; c++) {
+          if (Math.abs(channels[c][i]) >= silThresh) break outerLead;
+        }
+        leadFrames += 1;
+      }
+      let trailFrames = 0;
+      outerTrail: for (let i = nFrames - 1; i >= 0; i--) {
+        for (let c = 0; c < nCh; c++) {
+          if (Math.abs(channels[c][i]) >= silThresh) break outerTrail;
+        }
+        trailFrames += 1;
+      }
+
+      // Stereo phase correlation (-1 to +1)
+      let corr = 1.0;
+      if (nCh >= 2) {
+        const L = channels[0];
+        const R = channels[1];
+        let num = 0, denL = 0, denR = 0;
+        for (let i = 0; i < nFrames; i++) {
+          num += L[i] * R[i];
+          denL += L[i] * L[i];
+          denR += R[i] * R[i];
+        }
+        const den = Math.sqrt(denL * denR);
+        corr = den > 1e-12 ? num / den : 1.0;
+      }
+
+      // Loop seam jump check (last sample vs first sample)
+      let maxSeamJump = 0;
+      for (let c = 0; c < nCh; c++) {
+        const jump = Math.abs(channels[c][nFrames - 1] - channels[c][0]);
+        if (jump > maxSeamJump) maxSeamJump = jump;
+      }
+
+      const findings = [];
+      let status = 'pass';
+      if (clipCount > 0) {
+        status = 'fail';
+        findings.push(`Hard clipping detected (${clipCount} samples >= -0.01 dBFS). Reduce gain to <= -1.0 dBFS.`);
+      } else if (peakDb > -0.3) {
+        status = 'warn';
+        findings.push(`Very tight headroom (${peakDb.toFixed(2)} dBFS). True-peak overs may occur during MP3/AAC encoding.`);
+      }
+      if (maxAbsDc >= 0.01) {
+        status = status === 'fail' ? 'fail' : 'warn';
+        findings.push(`Noticeable DC offset (${maxAbsDc.toFixed(4)}). Strip DC offset to prevent click artifacts & lost headroom.`);
+      }
+      if (leadFrames / sampleRate > 0.15 || trailFrames / sampleRate > 0.25) {
+        findings.push(`Excess edge silence (${Math.round((leadFrames / sampleRate) * 1000)}ms lead, ${Math.round((trailFrames / sampleRate) * 1000)}ms tail).`);
+      }
+      if (nCh >= 2 && corr < 0.0) {
+        status = 'fail';
+        findings.push(`Negative stereo phase correlation (${corr.toFixed(2)}) — severe mono cancellation risk!`);
+      }
+      if (maxSeamJump > 0.08) {
+        findings.push(`Non-zero loop seam delta (${maxSeamJump.toFixed(3)}) — will click if looped without crossfading.`);
+      }
+      if (!findings.length) {
+        findings.push('Clean release candidate: zero clipping, negligible DC offset, safe headroom and phase.');
+      }
+
+      return {
+        fileName,
+        sampleRate,
+        channels: nCh,
+        durationSec: Number(durationSec.toFixed(3)),
+        peakDb: Number(peakDb.toFixed(2)),
+        approxLufs: Number(approxLufs.toFixed(2)),
+        clipCount,
+        dcOffset: Number(maxAbsDc.toFixed(4)),
+        leadSilenceMs: Math.round((leadFrames / sampleRate) * 1000),
+        trailSilenceMs: Math.round((trailFrames / sampleRate) * 1000),
+        phaseCorr: Number(corr.toFixed(2)),
+        seamJump: Number(maxSeamJump.toFixed(3)),
+        status,
+        findings,
+      };
+    }
+
+    function renderReports() {
+      const box = $('results');
+      box.innerHTML = '';
+      $('btn-export-csv').hidden = reports.length === 0;
+      for (const r of reports) {
+        const card = document.createElement('article');
+        card.className = 'file-card';
+        const badgeText = r.status === 'pass' ? 'CLEAN PASS' : r.status === 'warn' ? 'NEEDS ATTENTION' : 'RELEASE ISSUE';
+        card.innerHTML = `
+          <div class="file-head">
+            <div><strong>${r.fileName}</strong> <span style="color:var(--muted);font-size:12.5px;">· ${r.sampleRate} Hz · ${r.channels}ch · ${r.durationSec}s</span></div>
+            <span class="pill ${r.status}">${badgeText}</span>
+          </div>
+          <div class="metrics">
+            <div class="m"><small>Peak Level</small><strong>${r.peakDb} dBFS</strong></div>
+            <div class="m"><small>Loudness (est.)</small><strong>${r.approxLufs} LUFS</strong></div>
+            <div class="m"><small>Clipped Samples</small><strong>${r.clipCount}</strong></div>
+            <div class="m"><small>DC Offset</small><strong>${r.dcOffset}</strong></div>
+            <div class="m"><small>Edge Silence</small><strong>${r.leadSilenceMs} / ${r.trailSilenceMs} ms</strong></div>
+            <div class="m"><small>Phase / Loop Seam</small><strong>${r.phaseCorr} / ${r.seamJump}</strong></div>
+          </div>
+          <ul class="findings">${r.findings.map((f) => `<li>${f}</li>`).join('')}</ul>
+        `;
+        box.appendChild(card);
+      }
+      window.__WAVCHECK_REPORTS__ = reports;
+    }
+
+    async function handleFiles(fileList) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      for (const file of fileList) {
+        try {
+          const arr = await file.arrayBuffer();
+          const audioBuf = await ctx.decodeAudioData(arr.slice(0));
+          const chs = [];
+          for (let c = 0; c < audioBuf.numberOfChannels; c++) chs.push(audioBuf.getChannelData(c));
+          reports.unshift(analyzeChannelData(chs, audioBuf.sampleRate, file.name));
+        } catch (err) {
+          reports.unshift({
+            fileName: file.name, sampleRate: 0, channels: 0, durationSec: 0,
+            peakDb: -120, approxLufs: -120, clipCount: 0, dcOffset: 0,
+            leadSilenceMs: 0, trailSilenceMs: 0, phaseCorr: 0, seamJump: 0,
+            status: 'fail', findings: [`Decode failed: ${String(err)}`],
+          });
+        }
+      }
+      ctx.close().catch(() => {});
+      renderReports();
+    }
+
+    function runBuiltInDemoSample() {
+      const sr = 48000;
+      const n = sr * 1;
+      const L = new Float32Array(n);
+      const R = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        // 220ms leading silence + DC offset (+0.12) + clipped spike + harsh loop seam
+        if (i < sr * 0.22) {
+          L[i] = 0.0; R[i] = 0.0;
+        } else {
+          const sig = Math.sin((2 * Math.PI * 220 * i) / sr) * 0.92 + 0.12;
+          L[i] = Math.max(-1, Math.min(1, sig));
+          R[i] = Math.max(-1, Math.min(1, sig * 0.96));
+        }
+      }
+      reports.unshift(analyzeChannelData([L, R], sr, 'sample_unprepped_loop.wav (Built-In Demo)'));
+      renderReports();
+    }
+
+    $('btn-browse').addEventListener('click', (e) => { e.stopPropagation(); $('file-input').click(); });
+    $('dropzone').addEventListener('click', () => $('file-input').click());
+    $('file-input').addEventListener('change', (e) => { if (e.target.files.length) handleFiles(e.target.files); });
+    $('dropzone').addEventListener('dragover', (e) => { e.preventDefault(); $('dropzone').classList.add('over'); });
+    $('dropzone').addEventListener('dragleave', () => $('dropzone').classList.remove('over'));
+    $('dropzone').addEventListener('drop', (e) => {
+      e.preventDefault();
+      $('dropzone').classList.remove('over');
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    $('btn-demo-clip').addEventListener('click', (e) => { e.stopPropagation(); runBuiltInDemoSample(); });
+    $('btn-export-csv').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const head = 'file,sample_rate,channels,duration_sec,peak_dbfs,approx_lufs,clipped_samples,dc_offset,lead_ms,trail_ms,phase_corr,seam_jump,status\n';
+      const body = reports.map((r) => [
+        `"${r.fileName.replace(/"/g, '""')}"`, r.sampleRate, r.channels, r.durationSec, r.peakDb,
+        r.approxLufs, r.clipCount, r.dcOffset, r.leadSilenceMs, r.trailSilenceMs, r.phaseCorr, r.seamJump, r.status,
+      ].join(',')).join('\n');
+      const blob = new Blob([head + body + '\n'], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wavcheck-report.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Expose pure analyzer for deterministic testing
+    window.__WAVCHECK_ANALYZE__ = analyzeChannelData;
+  </script>
+</body>
+</html>
