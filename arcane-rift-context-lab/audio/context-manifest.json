@@ -36,7 +36,7 @@
       "renders": {
         "portal_lifecycle": {
           "lufs": -16.5,
-          "peak_dbfs": -5.53,
+          "peak_dbfs": -3.62,
           "duration_s": 7.2,
           "craft": "Mono->wide radial tear, two-space cavernous aperture & rim standing wave, inward contraction & crisp 6.25s vacuum seal."
         },
@@ -53,8 +53,8 @@
           "craft": "Wide->center compressed charge with accelerating instability, whip-crack release, narrow Doppler flight & 3.20s physical fracture."
         },
         "restoration_lifecycle": {
-          "lufs": -17.5,
-          "peak_dbfs": -3.85,
+          "lufs": -17.42,
+          "peak_dbfs": -1.2,
           "duration_s": 5.6,
           "craft": "Warm breath intake, tactile organic knitting & spectral cleanup resolving into grounded wordless low-mid fifth warmth (zero chimes)."
         }
@@ -86,7 +86,8 @@
             "width_contracted_6.10-6.20": 0.09,
             "post_seal_rms_dbfs_6.5-7.2": -240.0
           },
-          "description": "Rim-mode membrane pinched high on a mono hairline, ripped open at 0.45s into a 1.6x-wide breathing aperture, then re-stressed, collapsed to mono and sealed with a dry 6.25s pop and hard cutoff."
+          "description": "Rim-mode membrane pinched high on a mono hairline, ripped open at 0.45s into a 1.6x-wide breathing aperture, then re-stressed, collapsed to mono and sealed with a dry 6.25s pop and hard cutoff.",
+          "craft": "Rim-mode membrane pinched high on a mono hairline, ripped open at 0.45s into a 1.6x-wide breathing aperture, then re-stressed, collapsed to mono and sealed with a dry 6.25s pop and hard cutoff."
         },
         "ward_lifecycle": {
           "wav": "renders/t2/ward_lifecycle_t2.wav",
@@ -94,19 +95,20 @@
           "duration_s": 6.8,
           "samples": 326400,
           "target_lufs": -16.5,
-          "lufs": -16.53,
-          "peak_dbfs": -1.3,
+          "lufs": -16.5,
+          "peak_dbfs": -1.87,
           "nan": false,
           "clipped_samples": 0,
           "onset_sync_s": {
-            "0.50": 0.494,
+            "0.50": 0.501,
             "2.65": 2.653
           },
           "spatial_checks": {
-            "lr_db_incoming_2.2-2.45": -5.684,
-            "lr_db_ricochet_2.85-3.10": 3.823
+            "lr_db_incoming_2.2-2.45": -5.785,
+            "lr_db_ricochet_2.85-3.10": 4.084
           },
-          "description": "Hexagonal-plate shell modes zip up from the ground and lock at 0.50s, hum quietly, then bend under the 2.65s barrier hit and rebound elastically while the deflected bolt ricochets right, before unwinding downward to silence."
+          "description": "Hexagonal-plate shell modes zip up from the ground and lock at 0.50s, hum quietly, then bend under the 2.65s barrier hit and rebound elastically while the deflected bolt ricochets right, before unwinding downward to silence.",
+          "craft": "Hexagonal-plate shell modes zip up from the ground and lock at 0.50s, hum quietly, then bend under the 2.65s barrier hit and rebound elastically while the deflected bolt ricochets right, before unwinding downward to silence."
         },
         "combat_cast_lifecycle": {
           "wav": "renders/t2/combat_cast_lifecycle_t2.wav",
@@ -126,7 +128,8 @@
             "lr_db_launch_1.88-2.05": -14.026,
             "lr_db_arrival_3.0-3.16": 9.575
           },
-          "description": "A stiff-bar energy core compresses wide-to-centre with accelerating ticks, whip-cracks free at 1.85s on the left, Doppler-streaks -0.78 to +0.72, pinches for 35ms and fractures an octave down in a seismic 3.20s detonation."
+          "description": "A stiff-bar energy core compresses wide-to-centre with accelerating ticks, whip-cracks free at 1.85s on the left, Doppler-streaks -0.78 to +0.72, pinches for 35ms and fractures an octave down in a seismic 3.20s detonation.",
+          "craft": "A stiff-bar energy core compresses wide-to-centre with accelerating ticks, whip-cracks free at 1.85s on the left, Doppler-streaks -0.78 to +0.72, pinches for 35ms and fractures an octave down in a seismic 3.20s detonation."
         },
         "restoration_lifecycle": {
           "wav": "renders/t2/restoration_lifecycle_t2.wav",
@@ -135,12 +138,13 @@
           "samples": 268800,
           "target_lufs": -17.5,
           "lufs": -17.5,
-          "peak_dbfs": -6.91,
+          "peak_dbfs": -7.07,
           "nan": false,
           "clipped_samples": 0,
           "onset_sync_s": {},
           "spatial_checks": {},
-          "description": "Breath-drawn warmth envelops the listener while inharmonic, beating partials and a flickering 3.2kHz strain band audibly converge onto a clean G2/D3 fifth body with cello grain, then exhale and widen into stillness."
+          "description": "Breath-drawn warmth envelops the listener while strained beating partials and a flickering 3.2kHz tension band audibly resolve into a clean G2/D3 fifth body, cello, and warm vocal relief, then exhale into stillness.",
+          "craft": "Breath-drawn warmth envelops the listener while strained beating partials and a flickering 3.2kHz tension band audibly resolve into a clean G2/D3 fifth body, cello, and warm vocal relief, then exhale into stillness."
         }
       }
     }
