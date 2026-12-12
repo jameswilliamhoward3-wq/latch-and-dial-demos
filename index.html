@@ -130,28 +130,20 @@
         <span class="brand-name">Interactive Browser Demos</span>
       </div>
       <nav class="nav-links" aria-label="Storefronts">
+        <a href="#workbenches">Workbenches</a>
+        <a href="#audio-studio">Audio Studio</a>
+        <a href="#playable-games">Playable Games</a>
         <a href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
         <a href="https://latch-and-dial-audio.itch.io/" target="_blank" rel="noopener noreferrer">itch.io Storefront</a>
       </nav>
     </header>
 
     <section class="hero">
-      <h1>Try all three indie asset workbenches right in your browser.</h1>
-      <p>Open any workbench immediately with zero sign-up and zero file uploads. Test your own local PNGs, WAVs, and base tiles live, and download complete Unity 6, Godot 4, and Tiled sample ZIP bundles free.</p>
+      <h1>Try our indie dev workbenches, studio SFX &amp; playable demos in your browser.</h1>
+      <p>Zero sign-up, zero downloads required. Test your own local PNGs and WAVs in our offline workbenches, audition all 18 rebuilt Arcane Rift v2.0 spellcraft cues live, or play our 2-day game demos directly below.</p>
     </section>
 
-    <section aria-label="itch.io Winter Sale 2026" style="margin-bottom:24px; padding:18px 22px; background:linear-gradient(135deg, #132333 0%, #161f2b 100%); border:1px solid rgba(69, 211, 194, 0.45); border-radius:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
-      <div style="max-width:740px;">
-        <span class="pill pill-teal" style="margin-bottom:8px;">itch.io Winter Sale 2026 &middot; Dec 17, 2026 &ndash; Jan 5, 2027 (UTC)</span>
-        <h2 style="margin:0 0 4px; font-size:20px;">30% off Latch &amp; Dial developer QA kits, GM tools &amp; game systems</h2>
-        <p style="margin:0; font-size:14px; color:var(--muted);">Official 19-day seasonal discount starting Dec 17 at 18:00 UTC across <strong>Saveproof</strong>, <strong>Scene Salvage</strong>, <strong>Closeout Relay</strong>, and companion developer kits on itch.io.</p>
-      </div>
-      <div class="actions" style="margin-top:0; padding-top:0;">
-        <a class="btn btn-teal" href="https://itch.io/s/232352/latch-dial-winter-sale-2026-30-off-audio-kits-tools" target="_blank" rel="noopener noreferrer">View Winter Sale on itch.io &rarr;</a>
-      </div>
-    </section>
-
-    <main class="grid">
+    <main id="workbenches" class="grid">
       <article class="card">
         <img src="assets/mixelbench_cover.jpg" alt="MixelBench offline pixel art cleanup and sprite sheet packager" width="1280" height="720" />
         <div class="card-body">
@@ -207,6 +199,34 @@
       </article>
     </main>
 
+    <section id="audio-studio" class="bundle" aria-label="Arcane Rift v2.0 Interactive Audio Showcase" style="border-color: rgba(69, 211, 194, 0.55); background: linear-gradient(135deg, #101925 0%, #151424 100%);">
+      <img src="assets/arcane_rift_cover.jpg" alt="Arcane Rift v2.0 Spellcraft SFX Pack interactive browser audition studio" width="960" height="960" style="aspect-ratio:16/10; object-fit:cover;" />
+      <div class="bundle-body">
+        <span class="pill pill-teal">Interactive Audio Showcase &middot; v2.0.0 Studio Rebuild</span>
+        <h2>Arcane Rift &mdash; Spellcraft SFX Audition Studio</h2>
+        <p>Hear all <strong>18 rebuilt 48 kHz / 24-bit spellcraft cues</strong> in one click &mdash; play the 24-second in-context cinematic combat sequence built exclusively from the shipped files, trigger modular live spell combos, and test both seamless gameplay loops right in your browser.</p>
+        <div class="price-row">
+          <span class="price-now">$4.00 USD</span>
+          <span class="duo-note" style="margin:0;">18 WAV + 18 OGG + Free 3-WAV Engine Audition</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-teal" href="./arcane-rift/">Open Interactive Audition Studio &rarr;</a>
+          <a class="btn btn-ghost" href="https://latch-and-dial-audio.itch.io/arcane-rift-spellcraft-sfx" target="_blank" rel="noopener noreferrer">Get Full Pack on itch.io ($4)</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="itch.io Winter Sale 2026" style="margin-top:24px; padding:18px 22px; background:linear-gradient(135deg, #132333 0%, #161f2b 100%); border:1px solid rgba(69, 211, 194, 0.45); border-radius:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+      <div style="max-width:740px;">
+        <span class="pill pill-teal" style="margin-bottom:8px;">itch.io Winter Sale 2026 &middot; Dec 17, 2026 &ndash; Jan 5, 2027 (UTC)</span>
+        <h2 style="margin:0 0 4px; font-size:20px;">30% off Latch &amp; Dial developer QA kits, GM tools &amp; game systems</h2>
+        <p style="margin:0; font-size:14px; color:var(--muted);">Official 19-day seasonal discount starting Dec 17 at 18:00 UTC across <strong>Arcane Rift v2.0</strong>, <strong>Saveproof</strong>, <strong>Scene Salvage</strong>, <strong>Closeout Relay</strong>, and companion developer kits on itch.io.</p>
+      </div>
+      <div class="actions" style="margin-top:0; padding-top:0;">
+        <a class="btn btn-teal" href="https://itch.io/s/232352/latch-dial-winter-sale-2026-30-off-audio-kits-tools" target="_blank" rel="noopener noreferrer">View Winter Sale on itch.io &rarr;</a>
+      </div>
+    </section>
+
     <section class="bundle" aria-label="Indie Asset Prep Suite">
       <img src="assets/trio_bundle_cover.jpg" alt="Latch and Dial Indie Asset Prep Suite featuring MixelBench, SeamBench, and QuarryBench" width="1280" height="720" />
       <div class="bundle-body">
@@ -223,7 +243,7 @@
       </div>
     </section>
 
-    <section class="bundle" aria-label="Vial and Hearth Playable Game Demo" style="border-color: #9e7740; background: linear-gradient(135deg, #1b1424 0%, #241918 100%);">
+    <section id="playable-games" class="bundle" aria-label="Vial and Hearth Playable Game Demo" style="border-color: #9e7740; background: linear-gradient(135deg, #1b1424 0%, #241918 100%);">
       <img src="assets/vial_and_hearth_cover.jpg" alt="Vial and Hearth cozy candlelit harbor apothecary playable game demo" width="1280" height="720" />
       <div class="bundle-body">
         <span class="pill pill-amber">Playable Indie Game Demo &middot; Days 1&ndash;2 Free</span>
@@ -236,6 +256,27 @@
         <div class="actions">
           <a class="btn btn-amber" href="./vial-and-hearth/">Play Free 2-Day Demo</a>
           <a class="btn btn-ghost" href="https://gum.co/u/t3np8bpz" target="_blank" rel="noopener noreferrer">Complete Offline Edition ($5)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bundle" aria-label="Tidewatch Polar Salvage Playable Game Demo" style="border-color: #3f6f8a; background: linear-gradient(135deg, #101d29 0%, #14222c 100%);">
+      <div style="padding:26px 28px; background:radial-gradient(circle at 30% 30%, #1c364a 0%, #0e1720 100%); height:100%; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+        <span class="pill pill-teal">Playable Maritime Tactics Demo &middot; 2-Day Sector</span>
+        <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:#8fd3e8; letter-spacing:0.06em;">68&deg;42&prime;N &middot; PACK ICE SECTOR 04</div>
+        <div style="font-size:24px; font-weight:800; line-height:1.15;">Chart drift, ration diesel, haul steel, and beat the ice-in.</div>
+      </div>
+      <div class="bundle-body">
+        <span class="pill pill-teal">Playable Browser Demo &middot; Zero Download</span>
+        <h2>Tidewatch: Polar Salvage</h2>
+        <p>Command a polar salvage tug across shifting ice charts. Balance fuel, hull integrity, crew warmth, and winch haul weight across a playable 2-day salvage &amp; extraction run before deciding on the full offline campaign edition.</p>
+        <div class="price-row">
+          <span class="price-now">$7 USD</span>
+          <span class="duo-note" style="margin:0;">Complete Offline Edition on Gumroad</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-teal" href="./tidewatch/">Play Free 2-Day Demo &rarr;</a>
+          <a class="btn btn-ghost" href="https://latchanddial.gumroad.com/l/tidewatch-polar-salvage-v1-0-1" target="_blank" rel="noopener noreferrer">Complete Offline Edition ($7)</a>
         </div>
       </div>
     </section>
@@ -261,12 +302,11 @@
     </section>
 
     <section style="margin-top:28px;">
-      <h2 style="margin:0 0 14px; font-size:22px;">Zero-Click Audio Showcases &amp; Worked Workflow Previews</h2>
+      <h2 style="margin:0 0 14px; font-size:22px;">Worked Workflow Previews &amp; Offline Production Kits</h2>
       <div class="grid" style="margin-top:0;">
         <article class="card"><div class="card-body"><span class="pill pill-emerald">Live Sound &middot; $29</span><h2 style="font-size:18px;">Show Patch Packet &mdash; Worked Advance Gallery</h2><p>Inspect the exact 12-channel five-piece patch list, stage plot, and real US Letter / A4 PDF print output from the shipped offline app.</p><div class="actions"><a class="btn btn-emerald" href="./show-patch-packet-preview/">Inspect Worked Advance &rarr;</a><a class="btn btn-ghost" href="https://latchanddial.gumroad.com/l/show-patch-packet" target="_blank" rel="noopener noreferrer">Gumroad ($29)</a></div></div></article>
-        <article class="card"><div class="card-body"><span class="pill pill-amber">Audio Preview &middot; v2.0</span><h2 style="font-size:18px;">Arcane Rift v2.0 &mdash; 60-Cue Spellcraft Showcase</h2><p>Press play in browser: 56-second showcase reel plus 12 instant-play MP3 highlights across 6 spell families (Astral, Pyro, Cryo, Storm, Aether, Eldritch).</p><div class="actions"><a class="btn btn-amber" href="./arcane-rift-preview/">Listen in Browser &rarr;</a></div></div></article>
-        <article class="card"><div class="card-body"><span class="pill pill-amber">Audio Preview &middot; v2.0</span><h2 style="font-size:18px;">Alchemy Crucible v2.0 &mdash; 36-Cue Crafting Showcase</h2><p>Press play in browser: 40-second workbench sequence plus 8 instant-play highlights covering cauldrons, glassware, hearth bellows, and transmutation.</p><div class="actions"><a class="btn btn-amber" href="./alchemy-crucible-preview/">Listen in Browser &rarr;</a></div></div></article>
-        <article class="card"><div class="card-body"><span class="pill pill-teal">Interactive Audio &middot; v2.0</span><h2 style="font-size:18px;">Longwater v2.0 &mdash; River &amp; Bridge Crossfader</h2><p>45-second hydro-acoustic journey plus a live browser crossfader blending Brook &rarr; River Current &rarr; Cascade with under-bridge resonance.</p><div class="actions"><a class="btn btn-teal" href="./longwater-preview/">Open Audio Crossfader &rarr;</a></div></div></article>
+        <article class="card"><div class="card-body"><span class="pill pill-teal">Live Stage &middot; $15</span><h2 style="font-size:18px;">CueSheet Pro &mdash; Stage Cue &amp; Setlist Runner</h2><p>High-contrast live stage display showing current song, key, tempo, cue, segue, and next song &mdash; built for zero-distraction live performance.</p><div class="actions"><a class="btn btn-teal" href="https://latchanddial.gumroad.com/l/cuesheet-pro-v1-0-1" target="_blank" rel="noopener noreferrer">View on Gumroad ($15) &rarr;</a></div></div></article>
+        <article class="card"><div class="card-body"><span class="pill pill-amber">Release QA &middot; $12</span><h2 style="font-size:18px;">ProofGate &mdash; Client Revision &amp; Hold/Clear Gate</h2><p>Structured release sign-off where creating a new revision automatically resets approval from CLEAR back to HOLD until re-verified.</p><div class="actions"><a class="btn btn-amber" href="https://latchanddial.gumroad.com/l/proofgate" target="_blank" rel="noopener noreferrer">View on Gumroad ($12) &rarr;</a></div></div></article>
       </div>
     </section>
 

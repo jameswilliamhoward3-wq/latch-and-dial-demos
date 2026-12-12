@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcane Rift — Interactive Spellcraft SFX Audition Studio (v2.0) | Latch &amp; Dial</title>
+  <meta name="description" content="Audition all 18 studio-mastered Arcane Rift v2.0 spellcraft sound effects directly in your browser. Play the 24-second in-context cinematic sequence, test seamless loops, and fire live spell combos." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="back-link" href="../" id="hub-back-link">&larr; All Demos</a>
+        <div class="title-stack">
+          <span class="eyebrow">Latch &amp; Dial Audio &middot; v2.0.0 Studio Rebuild</span>
+          <h1>Arcane Rift &mdash; Spellcraft SFX Audition Studio</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://latch-and-dial-audio.itch.io/arcane-rift-spellcraft-sfx" target="_blank" rel="noopener noreferrer">Get Full Pack ($4.00) &rarr;</a>
+        <a class="btn btn-ghost" href="https://itch.io/s/230858/latch-dial-game-audio-qa-collection" target="_blank" rel="noopener noreferrer">5-Pack Bundle ($12)</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Showcase Deck -->
+      <section class="deck" aria-label="Primary Audio Showcase">
+        <div class="deck-top">
+          <div class="deck-intro">
+            <p class="deck-lead">Hear the actual 18-cue collection in one click &mdash; first chained together in a 24-second gameplay combat sequence, then isolated cue by cue. Every sound in the showcase comes strictly from the 18 delivered files.</p>
+            <div class="spec-strip" aria-label="Technical specifications">
+              <span>18 Stereo Cues</span>
+              <span>48 kHz / 24-bit WAV + OGG</span>
+              <span>2 Seamless Loops</span>
+              <span>D Phrygian / D Lydian Key</span>
+              <span>Royalty-Free Commercial Licence</span>
+            </div>
+          </div>
+          <div class="volume-box">
+            <label for="master-vol">Audition Level <strong id="vol-readout">85%</strong></label>
+            <input id="master-vol" type="range" min="0" max="100" value="85" aria-label="Master audition volume" />
+          </div>
+        </div>
+
+        <div class="showcase-controls">
+          <button type="button" class="btn btn-cyan btn-lg" id="btn-play-cinematic">
+            <span class="play-icon" aria-hidden="true">&#9654;</span>
+            Play Cinematic Spell Sequence (24s)
+          </button>
+          <button type="button" class="btn btn-amber btn-lg" id="btn-play-full">
+            <span class="play-icon" aria-hidden="true">&#9654;</span>
+            Play Full Showcase + 10 Isolated Cues (70s)
+          </button>
+          <button type="button" class="btn btn-stop" id="btn-stop-all" title="Stop all playback (Esc)">Stop All</button>
+        </div>
+
+        <div class="viz-panel">
+          <canvas id="scope" width="960" height="128" aria-label="Live audio spectrum and waveform visualizer"></canvas>
+          <div class="transport-bar">
+            <span id="now-playing" class="now-playing" aria-live="polite">Ready &mdash; click Play Showcase or tap any cue pad below</span>
+            <span id="time-readout" class="time-readout">0:00.0 / 0:00.0</span>
+          </div>
+          <div class="scrub-wrap">
+            <input id="scrub" type="range" min="0" max="1000" value="0" disabled aria-label="Showcase playback position" />
+          </div>
+          <div id="timeline-chips" class="timeline-chips" aria-label="Active showcase cue sequence"></div>
+        </div>
+      </section>
+
+      <!-- Live Combo Sequencer -->
+      <section class="section" aria-label="Live Gameplay Spell Combos">
+        <div class="section-head">
+          <div>
+            <h2>Test Modular Cue Combos Live</h2>
+            <p class="section-sub">Trigger real-time chains using the individual cue files &mdash; hear how instant combat attacks, seamless loops, and shared harmonic tuning interlock in your engine.</p>
+          </div>
+        </div>
+        <div class="combo-grid" id="combo-grid"></div>
+      </section>
+
+      <!-- Complete 18-Cue Audition Board -->
+      <section class="section" aria-label="Individual 18-Cue Audition Board">
+        <div class="section-head">
+          <div>
+            <h2>Audition All 18 Individual Cues</h2>
+            <p class="section-sub">Click any pad for instant playback. Toggle <strong>LOOP</strong> pads to test seamless looping live and layer impacts right on top.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter cues by category">
+            <button type="button" class="chip active" data-cat="all" role="tab" aria-selected="true">All (18)</button>
+            <button type="button" class="chip" data-cat="cast" role="tab" aria-selected="false">Cast (3)</button>
+            <button type="button" class="chip" data-cat="charge" role="tab" aria-selected="false">Charge (3)</button>
+            <button type="button" class="chip" data-cat="travel" role="tab" aria-selected="false">Bolt (2)</button>
+            <button type="button" class="chip" data-cat="impact" role="tab" aria-selected="false">Impact (3)</button>
+            <button type="button" class="chip" data-cat="dispel" role="tab" aria-selected="false">Dispel &amp; Ward (3)</button>
+            <button type="button" class="chip" data-cat="portal" role="tab" aria-selected="false">Portal &amp; Transition (4)</button>
+          </div>
+        </div>
+
+        <div class="pad-grid" id="pad-grid"></div>
+      </section>
+
+      <!-- Honest Boundary & Buyer CTA -->
+      <section class="buyer-strip" aria-label="Paid package specifications">
+        <div class="buyer-copy">
+          <h3>What You Receive in the Paid Release (v2.0.0)</h3>
+          <p>This browser studio streams compressed <strong>128&ndash;160 kbps MP3 previews</strong> for fast auditioning. Purchasing the pack unlocks all <strong>18 uncompressed 48 kHz / 24-bit stereo WAVs</strong>, <strong>18 Godot/Web OGG Vorbis files</strong>, structured <code>CUE-MAP.csv</code> onset &amp; loudness metadata, the 70-second reference showcase, and a perpetual commercial royalty-free licence. Also available as a free downloadable 3-WAV engine evaluation pack on itch.io.</p>
+        </div>
+        <div class="buyer-cta">
+          <a class="btn btn-primary btn-lg" href="https://latch-and-dial-audio.itch.io/arcane-rift-spellcraft-sfx" target="_blank" rel="noopener noreferrer">Download / Buy on itch.io ($4.00) &rarr;</a>
+          <a class="btn btn-ghost" href="https://itch.io/s/230858/latch-dial-game-audio-qa-collection" target="_blank" rel="noopener noreferrer">Or Save $6.98 in 5-Pack Audio &amp; QA Bundle ($12)</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Latch &amp; Dial Audio &middot; Arcane Rift Spellcraft SFX v2.0.0 &middot; AI-assisted studio DSP &amp; physical modal synthesis</span>
+      <span>Keyboard: <kbd>Space</kbd> Play/Pause Sequence &middot; <kbd>Esc</kbd> Stop All</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -892,9 +892,29 @@ input[type="color"].number-input {
 }
 
 @media (max-width: 860px) {
-  .sample-strip,
-  .divider-v,
-  .edition-tag {
-    display: none;
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: auto 1fr;
+    overflow: visible;
   }
+  .topbar, .topbar-left, .topbar-right, .sample-strip,
+  .stage-toolbar, .toolbar-group {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .topbar { padding: 12px 16px; gap: 12px; }
+  .topbar-left, .topbar-right { width: 100%; }
+  .sample-strip { display: flex; }
+  .divider-v { display: none; }
+  .asset-name-input { flex: 1 1 132px; min-width: 0; }
+  .workspace { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .rail { min-width: 0; overflow: visible; }
+  .rail-right { display: flex; border-left: 0; }
+  .rail-left { border-right: 0; }
+  .stage-column { grid-template-rows: auto minmax(320px, 50vh) auto; }
+  .stage-toolbar { padding: 8px 16px; gap: 8px; }
+  .anim-dock { grid-template-columns: minmax(0, 1fr); }
+  .anim-preview-pane { border-right: 0; }
+  .filmstrip-track { flex-wrap: wrap; }
 }

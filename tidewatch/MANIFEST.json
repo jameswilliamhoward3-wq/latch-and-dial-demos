@@ -1,0 +1,47 @@
+{
+  "edition": "2-Day Free Demo",
+  "files": {
+    "LICENSE.txt": {
+      "bytes": 244,
+      "sha256": "d45fbd23cbe1f204c26f2407e8996f8b1fe09670c3bcaa65db87396b1ea33e84"
+    },
+    "PROVENANCE-AND-AI.md": {
+      "bytes": 982,
+      "sha256": "7635c84f950e78a1776420124536160e90ea5d64f46f0d1c947a64b79a992511"
+    },
+    "README.md": {
+      "bytes": 217,
+      "sha256": "631dbbdb5a64d03dca700b30028019a1b383be3d726f10ae36873b5bd285cb6a"
+    },
+    "css/style.css": {
+      "bytes": 2826,
+      "sha256": "d72134681dbbcd233e2cf9ad084670964bae5330c54045de1d793eac27038074"
+    },
+    "index.html": {
+      "bytes": 2710,
+      "sha256": "0d19e11e7fa3c8a1293835eb2403152173490f2df0abbca7b53993605b655aa3"
+    },
+    "js/audio.js": {
+      "bytes": 1340,
+      "sha256": "680ddc078e9c15621d1fa54217c31477ba557e119a3576b6eef0f577038774f4"
+    },
+    "js/engine.js": {
+      "bytes": 5244,
+      "sha256": "aa5803422a095f283d4ece734fc567a0c3ad0d29d0b0201d39d3d016b6066eef"
+    },
+    "js/rules.js": {
+      "bytes": 235,
+      "sha256": "e38f027adbb4c0ea1e25d8d240f3ab7a5471db8dc1136de7920f6d6ac79dff9a"
+    },
+    "js/ui.js": {
+      "bytes": 6931,
+      "sha256": "8073ccd5b1e87871a1361ac2d49fd843b579829cb41e7d2144d390a8e0250071"
+    },
+    "manual.html": {
+      "bytes": 3651,
+      "sha256": "425c89f9fa6dd639a2c9a8fed73d94016d306137ee006aeedea7fc575c30e42f"
+    }
+  },
+  "title": "Tidewatch: Polar Salvage",
+  "version": "1.0.1"
+}

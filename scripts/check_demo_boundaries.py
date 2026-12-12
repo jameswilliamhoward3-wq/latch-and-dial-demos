@@ -63,7 +63,7 @@ def main() -> int:
         if base.lower() in FORBIDDEN_FILENAMES:
             violations.append((rel, f"forbidden filename: {base}"))
 
-        if any(p.endswith("-preview") for p in parts[:-1]):
+        if any(p.endswith("-preview") or p == "arcane-rift" for p in parts[:-1]):
             _, ext = os.path.splitext(base.lower())
             if ext in PREVIEW_FORBIDDEN_EXTS:
                 violations.append((rel, f"paid master/archive extension forbidden in public preview folder: {ext}"))

@@ -1,0 +1,1 @@
+globalThis.Rules={label:'2-Day Free Demo',days:2,modes:['expedition'],mode:()=> 'expedition',deadline(s,note){if(s.day>2){s.status='lost';note(s,'The two-day demo voyage has ended. Start a fresh voyage to explore another route.');}}};

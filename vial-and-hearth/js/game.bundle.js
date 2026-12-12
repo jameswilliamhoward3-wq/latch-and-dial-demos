@@ -524,11 +524,14 @@ function tickDay(state, dtSec, rand = Math.random, editionConfig = null) {
     }
   }
 
-  state.dayTimeLeft = Math.max(0, state.dayTimeLeft - dtSec);
+  // Let the first guided brew finish before either pressure timer starts.
+  const tutorialPaused = state.mode === 'campaign' && state.day === 1 && state.totalServed < 1;
+  const countdownSec = tutorialPaused ? 0 : dtSec;
+  state.dayTimeLeft = Math.max(0, state.dayTimeLeft - countdownSec);
 
   for (let i = state.customers.length - 1; i >= 0; i--) {
     const c = state.customers[i];
-    c.patience -= dtSec;
+    c.patience -= countdownSec;
     if (c.patience <= 0) {
       state.customers.splice(i, 1);
       state.streak = 0;
