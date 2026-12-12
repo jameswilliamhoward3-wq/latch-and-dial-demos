@@ -1,0 +1,148 @@
+{
+  "treatments": {
+    "v2": {
+      "treatment": "v2",
+      "label": "Legacy v2.0.0 Reference",
+      "renders": {
+        "portal_lifecycle": {
+          "lufs": -16.5,
+          "peak_dbfs": -3.23,
+          "duration_s": 7.2,
+          "craft": "Preserved v2.0.0 procedural AR_15/16/17 stitched to timeline (no spatial mono<->wide aperture choreography)."
+        },
+        "ward_lifecycle": {
+          "lufs": -16.5,
+          "peak_dbfs": -2.77,
+          "duration_s": 6.8,
+          "craft": "Preserved v2.0.0 procedural AR_13/10/14 stitched to timeline (no stressed-shell deflection physics)."
+        },
+        "combat_cast_lifecycle": {
+          "lufs": -15.5,
+          "peak_dbfs": -3.15,
+          "duration_s": 6.2,
+          "craft": "Preserved v2.0.0 procedural AR_05/07/08/11 stitched to timeline."
+        },
+        "restoration_lifecycle": {
+          "lufs": -17.5,
+          "peak_dbfs": -5.1,
+          "duration_s": 5.6,
+          "craft": "Preserved v2.0.0 procedural AR_14/18 stitched to timeline (generic shimmery synth pad)."
+        }
+      }
+    },
+    "t1": {
+      "treatment": "t1",
+      "label": "Treatment 1 \u00b7 Kinetic-Physical Alchemy",
+      "renders": {
+        "portal_lifecycle": {
+          "lufs": -16.5,
+          "peak_dbfs": -5.53,
+          "duration_s": 7.2,
+          "craft": "Mono->wide radial tear, two-space cavernous aperture & rim standing wave, inward contraction & crisp 6.25s vacuum seal."
+        },
+        "ward_lifecycle": {
+          "lufs": -16.52,
+          "peak_dbfs": -1.2,
+          "duration_s": 6.8,
+          "craft": "Pressurized upward shell snap & rigid lock, quiet containment hum, stressed pitch-bend absorption & ricochet deflection at 2.65s."
+        },
+        "combat_cast_lifecycle": {
+          "lufs": -15.5,
+          "peak_dbfs": -1.32,
+          "duration_s": 6.2,
+          "craft": "Wide->center compressed charge with accelerating instability, whip-crack release, narrow Doppler flight & 3.20s physical fracture."
+        },
+        "restoration_lifecycle": {
+          "lufs": -17.5,
+          "peak_dbfs": -3.85,
+          "duration_s": 5.6,
+          "craft": "Warm breath intake, tactile organic knitting & spectral cleanup resolving into grounded wordless low-mid fifth warmth (zero chimes)."
+        }
+      }
+    },
+    "t2": {
+      "treatment": "T2 Resonant-Spectral Mechanics (Claude)",
+      "sample_rate": 48000,
+      "bit_depth": 24,
+      "mp3_bitrate": "256k",
+      "renders": {
+        "portal_lifecycle": {
+          "wav": "renders/t2/portal_lifecycle_t2.wav",
+          "mp3": "renders/t2/portal_lifecycle_t2.mp3",
+          "duration_s": 7.2,
+          "samples": 345600,
+          "target_lufs": -16.5,
+          "lufs": -16.5,
+          "peak_dbfs": -3.52,
+          "nan": false,
+          "clipped_samples": 0,
+          "onset_sync_s": {
+            "0.45": 0.45,
+            "6.25": 6.251
+          },
+          "spatial_checks": {
+            "width_fracture_0.05-0.40": 0.0,
+            "width_open_2.2-4.5": 1.293,
+            "width_contracted_6.10-6.20": 0.09,
+            "post_seal_rms_dbfs_6.5-7.2": -240.0
+          },
+          "description": "Rim-mode membrane pinched high on a mono hairline, ripped open at 0.45s into a 1.6x-wide breathing aperture, then re-stressed, collapsed to mono and sealed with a dry 6.25s pop and hard cutoff."
+        },
+        "ward_lifecycle": {
+          "wav": "renders/t2/ward_lifecycle_t2.wav",
+          "mp3": "renders/t2/ward_lifecycle_t2.mp3",
+          "duration_s": 6.8,
+          "samples": 326400,
+          "target_lufs": -16.5,
+          "lufs": -16.53,
+          "peak_dbfs": -1.3,
+          "nan": false,
+          "clipped_samples": 0,
+          "onset_sync_s": {
+            "0.50": 0.494,
+            "2.65": 2.653
+          },
+          "spatial_checks": {
+            "lr_db_incoming_2.2-2.45": -5.684,
+            "lr_db_ricochet_2.85-3.10": 3.823
+          },
+          "description": "Hexagonal-plate shell modes zip up from the ground and lock at 0.50s, hum quietly, then bend under the 2.65s barrier hit and rebound elastically while the deflected bolt ricochets right, before unwinding downward to silence."
+        },
+        "combat_cast_lifecycle": {
+          "wav": "renders/t2/combat_cast_lifecycle_t2.wav",
+          "mp3": "renders/t2/combat_cast_lifecycle_t2.mp3",
+          "duration_s": 6.2,
+          "samples": 297600,
+          "target_lufs": -15.5,
+          "lufs": -15.51,
+          "peak_dbfs": -1.3,
+          "nan": false,
+          "clipped_samples": 0,
+          "onset_sync_s": {
+            "1.85": 1.85,
+            "3.20": 3.201
+          },
+          "spatial_checks": {
+            "lr_db_launch_1.88-2.05": -14.026,
+            "lr_db_arrival_3.0-3.16": 9.575
+          },
+          "description": "A stiff-bar energy core compresses wide-to-centre with accelerating ticks, whip-cracks free at 1.85s on the left, Doppler-streaks -0.78 to +0.72, pinches for 35ms and fractures an octave down in a seismic 3.20s detonation."
+        },
+        "restoration_lifecycle": {
+          "wav": "renders/t2/restoration_lifecycle_t2.wav",
+          "mp3": "renders/t2/restoration_lifecycle_t2.mp3",
+          "duration_s": 5.6,
+          "samples": 268800,
+          "target_lufs": -17.5,
+          "lufs": -17.5,
+          "peak_dbfs": -6.91,
+          "nan": false,
+          "clipped_samples": 0,
+          "onset_sync_s": {},
+          "spatial_checks": {},
+          "description": "Breath-drawn warmth envelops the listener while inharmonic, beating partials and a flickering 3.2kHz strain band audibly converge onto a clean G2/D3 fifth body with cello grain, then exhale and widen into stillness."
+        }
+      }
+    }
+  }
+}

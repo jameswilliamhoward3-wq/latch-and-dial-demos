@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcane Rift — Event-Led Audiovisual Evaluation Lab · Latch &amp; Dial Audio</title>
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --panel: #131720;
+      --panel-2: #191f2b;
+      --border: #252c3b;
+      --text: #eef1f6;
+      --muted: #9aa4b5;
+      --dim: #667085;
+      --warn-bg: #261e12;
+      --warn-bd: #6b4e1e;
+      --warn-tx: #f4c977;
+      --v2: #98a2b3;
+      --t1: #e5a44d;
+      --t2: #76c7e8;
+      --mute: #6e7788;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .status-banner {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-bd);
+      color: var(--warn-tx);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.03em;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 70ch;
+      font-size: 0.94rem;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .pill strong { color: var(--text); }
+    .pill.link:hover { border-color: #4c576c; color: var(--text); }
+
+    /* Scenario Selector Tabs */
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .scenario-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 500px) { .scenario-tabs { grid-template-columns: 1fr; } }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    button:hover { border-color: #495468; background: var(--panel-2); }
+    button:focus-visible { outline: 2px solid var(--t2); outline-offset: 2px; }
+    .tab-btn {
+      text-align: left;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tab-btn.active {
+      background: #1a2130;
+      border-color: var(--t2);
+      box-shadow: inset 0 0 0 1px var(--t2);
+    }
+    .tab-num { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .tab-name { font-weight: 650; font-size: 0.9rem; }
+    .tab-sub { font-size: 0.77rem; color: var(--muted); }
+
+    /* Main Stage */
+    .stage-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .canvas-wrap {
+      position: relative;
+      background: #07090d;
+      border-bottom: 1px solid var(--border);
+    }
+    canvas#stage {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1000 / 420;
+      display: block;
+    }
+    .stage-overlay-top {
+      position: absolute;
+      top: 12px; left: 14px; right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .badge-live {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(11, 13, 17, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+    }
+    .badge-phase {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(11, 13, 17, 0.82);
+      border: 1px solid rgba(118, 199, 232, 0.45);
+      color: var(--t2);
+    }
+
+    /* Controls Bar */
+    .controls {
+      padding: 16px 18px 18px;
+    }
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .transport-left, .transport-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #1e3148;
+      border-color: #3f6f9e;
+      padding: 8px 16px;
+      font-weight: 650;
+      font-size: 0.9rem;
+    }
+    .btn-primary:hover { background: #26405e; }
+    .btn-sm { padding: 7px 12px; font-size: 0.83rem; font-weight: 550; }
+    .btn-sm.on { border-color: var(--t1); color: var(--t1); background: #231d14; }
+    .time-readout {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 112px;
+    }
+    .vol-wrap {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+    }
+    .vol-wrap input { width: 82px; accent-color: var(--t2); }
+
+    /* Scrub Timeline */
+    .scrubber {
+      position: relative;
+      height: 10px;
+      background: #090b0f;
+      border: 1px solid #202736;
+      border-radius: 99px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--t2);
+    }
+
+    /* Phase Jump Buttons */
+    .phase-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .phase-btn {
+      padding: 8px 10px;
+      text-align: left;
+      background: var(--panel-2);
+      border-radius: 7px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .phase-btn.active {
+      border-color: var(--t2);
+      background: #182534;
+    }
+    .phase-btn .pt { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .phase-btn .pl { font-weight: 600; color: var(--text); }
+
+    /* Audio Treatment Switcher */
+    .treat-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .treat-head h2 { margin: 0; font-size: 0.96rem; font-weight: 650; }
+    .treat-head span { font-size: 0.8rem; color: var(--muted); }
+    .treat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 860px) { .treat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 500px) { .treat-grid { grid-template-columns: 1fr; } }
+    .treat-btn {
+      padding: 11px 12px;
+      text-align: left;
+      border-left: 3px solid var(--accent, var(--v2));
+      background: var(--panel-2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .treat-btn.selected {
+      background: #1f2735;
+      border-color: var(--accent, var(--t2));
+      box-shadow: inset 0 0 0 1px var(--accent, var(--t2));
+    }
+    .treat-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 650;
+      font-size: 0.86rem;
+    }
+    .kbd {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #0d1016;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .treat-meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .treat-craft { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
+
+    /* Functional Criteria & Phenomenon Brief */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+    }
+    .info-box h3 { margin: 0 0 8px; font-size: 0.92rem; font-weight: 650; }
+    .info-box p, .info-box li { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+    .info-box ul { margin: 0; padding-left: 18px; }
+    .scope-mini {
+      width: 100%;
+      height: 44px;
+      display: block;
+      background: #080a0f;
+      border: 1px solid #1e2533;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-banner">
+    UNRELEASED CREATIVE CANDIDATE &mdash; CONTEXTUAL AUDIOVISUAL EVALUATION LAB (NOT THE CURRENT COMMERCIAL RELEASE)
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Latch &amp; Dial Audio &middot; Event-Led Sound Design Lab</div>
+        <h1>Arcane Rift &mdash; Contextual Audiovisual Comparison</h1>
+        <p class="subtitle">
+          Evaluate whether each sound convincingly communicates its physical, spatial, and gameplay event rather than
+          acting as an isolated decorative texture. Watch the synchronized magical lifecycle and switch audio treatments
+          live at exact matched ITU-R BS.1770-4 loudness.
+        </p>
+      </div>
+      <div class="pills">
+        <span class="pill">Keys <strong>0&ndash;3</strong> switch audio live</span>
+        <span class="pill"><strong>Space</strong> Play / Pause</span>
+        <a class="pill link" href="../arcane-rift-lab/">Earlier A/B/C Lab</a>
+        <a class="pill link" href="../arcane-rift/">Preserved v2.0.0</a>
+      </div>
+    </header>
+
+    <nav class="scenario-tabs" id="scenarioTabs" aria-label="Magical lifecycle scenarios"></nav>
+
+    <section class="stage-card">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="1000" height="420" aria-label="Synchronized magical event animation"></canvas>
+        <div class="stage-overlay-top">
+          <span class="badge-live" id="badgeAudio">AUDIO: Treatment 1 &middot; Kinetic-Physical</span>
+          <span class="badge-phase" id="badgePhase">READY</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="transport-row">
+          <div class="transport-left">
+            <button id="btnPlay" class="btn-primary" type="button">Play Scenario</button>
+            <button id="btnRestart" class="btn-sm" type="button">Restart</button>
+            <button id="btnLoop" class="btn-sm on" type="button">Loop: ON</button>
+            <button id="btnBlind" class="btn-sm" type="button" title="Hide treatment names while comparing">Blind Labels: OFF</button>
+            <span class="time-readout" id="timeReadout">0.00s / 7.20s</span>
+          </div>
+          <div class="transport-right">
+            <div class="vol-wrap">
+              <label for="volSlider">GAIN</label>
+              <input id="volSlider" type="range" min="0" max="1" step="0.01" value="0.92" />
+            </div>
+          </div>
+        </div>
+
+        <div class="scrubber" id="scrubber" title="Click to jump to any moment in the event lifecycle">
+          <div class="scrubber-fill" id="scrubberFill"></div>
+        </div>
+
+        <div class="phase-row" id="phaseRow" aria-label="Event lifecycle phases"></div>
+
+        <div class="treat-head">
+          <h2>Synchronized Audio Treatment</h2>
+          <span>Switch mid-playback to hear the exact same visual frames with different sound design</span>
+        </div>
+        <div class="treat-grid" id="treatGrid"></div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-box">
+        <h3 id="briefTitle">What This Event Must Communicate</h3>
+        <p id="briefIntent"></p>
+        <p id="briefPhaseDetail" style="color: var(--text); font-family: var(--mono); font-size: 11.5px;"></p>
+        <canvas id="scope" class="scope-mini" width="600" height="88" aria-label="Live waveform"></canvas>
+      </div>
+      <div class="info-box">
+        <h3>Evaluation Lens (Functional + Aesthetic)</h3>
+        <ul>
+          <li><strong>Event Causality:</strong> Does the sound unmistakably belong to the physical &amp; spatial action on screen?</li>
+          <li><strong>Lifecycle Coherence:</strong> Do activation, sustain, interaction, and termination share one recognizable entity?</li>
+          <li><strong>Gameplay Clarity:</strong> Can you feel anticipation, deflection, movement direction, and closure without reading labels?</li>
+          <li><strong>Repeat Comfort:</strong> Are sustains controlled and non-fatiguing without generic bell/harp clichés?</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>MP3 preview streams only (256 kbps) &middot; Unreleased experimental comparison; existing v1.0.1 commercial listing &amp; v2.0.0 fallback remain unchanged.</div>
+      <div>Verified CC0 1.0 / Public Domain acoustic &amp; Foley sources + custom physical/spectral DSP &middot; Strict ITU-R BS.1770-4 level matching.</div>
+    </footer>
+  </div>
+
+  <script>
+    const SCENARIOS = [
+      {
+        id: 'portal_lifecycle',
+        num: 'SCENARIO 01',
+        short: 'Dimensional Portal',
+        sub: 'Open → Threshold → Close (7.2s)',
+        duration: 7.20,
+        target: '-16.5 LUFS',
+        intent: 'Communicate space tearing open radially from a mono pinpoint into a wide acoustic doorway connecting two spaces, breathing steadily while open, then contracting inward back to mono and sealing shut abruptly at 6.25s.',
+        phases: [
+          { id: 'fracture', label: '1. Fracture', start: 0.00, end: 0.45, cue: 'Pinpoint mono center crackle & spatial tension.' },
+          { id: 'open',     label: '2. Radial Open', start: 0.45, end: 1.95, cue: '0.45s tear rip; mono -> wide stereo aperture expansion.' },
+          { id: 'sustain',  label: '3. Open Threshold', start: 1.95, end: 4.75, cue: 'Stable wide two-space doorway hum & distant realm air.' },
+          { id: 'contract', label: '4. Contraction', start: 4.75, end: 6.21, cue: 'Wide -> mono inward suction & rising membrane strain.' },
+          { id: 'close',    label: '5. Vacuum Seal', start: 6.21, end: 7.20, cue: '40ms dead-air pinch -> 6.25s crisp implosion snap & silence.' },
+        ]
+      },
+      {
+        id: 'ward_lifecycle',
+        num: 'SCENARIO 02',
+        short: 'Protective Ward',
+        sub: 'Form → Deflect → Release (6.8s)',
+        duration: 6.80,
+        target: '-16.5 LUFS',
+        intent: 'Communicate a rigid geometric energy shell snapping upward and locking tight at 0.50s, holding calmly, absorbing & deflecting an incoming projectile at 2.65s so the player hears BLOCKED + RICOCHET, then powering down cleanly.',
+        phases: [
+          { id: 'form',     label: '1. Shell Lock', start: 0.00, end: 0.85, cue: 'Upward tension zip snapping into rigid containment lock at 0.50s.' },
+          { id: 'sustain',  label: '2. Active Dome', start: 0.85, end: 2.15, cue: 'Low-fatigue, close, taut protective presence.' },
+          { id: 'incoming', label: '3. Incoming Bolt', start: 2.15, end: 2.65, cue: 'Hostile bolt approaching rapidly left -> center.' },
+          { id: 'deflect',  label: '4. Absorb & Deflect', start: 2.65, end: 4.50, cue: '2.65s hard contact -> shell bends under load & rebounds + ricochet right!' },
+          { id: 'release',  label: '5. De-Energize', start: 4.95, end: 6.80, cue: 'Controlled downward surface-tension unwind to silence.' },
+        ]
+      },
+      {
+        id: 'combat_cast_lifecycle',
+        num: 'SCENARIO 03',
+        short: 'Combat Spell Cast',
+        sub: 'Charge → Flight → Impact (6.2s)',
+        duration: 6.20,
+        target: '-15.5 LUFS',
+        intent: 'Communicate energy compressing inward from wide space to a trembling focal point, locking ready at 1.75s, whipping free at 1.85s, crossing left-to-right with tight Doppler tracking, and detonating squarely on the target at 3.20s.',
+        phases: [
+          { id: 'charge', label: '1. Gather & Pressurize', start: 0.00, end: 1.68, cue: 'Wide -> center focus tightening with accelerating instability.' },
+          { id: 'ready',  label: '2. Ready Lock', start: 1.68, end: 1.85, cue: 'Brief taut focal hold before release.' },
+          { id: 'cast',   label: '3. Kinetic Release', start: 1.85, end: 2.12, cue: '1.85s whip-crack launch off caster left.' },
+          { id: 'flight', label: '4. Doppler Flight', start: 2.12, end: 3.165, cue: 'Narrow energized core streaking left -> right.' },
+          { id: 'impact', label: '5. Rift Detonation', start: 3.165, end: 6.20, cue: '35ms pinch -> 3.20s physical-arcane fracture & shockwave.' },
+        ]
+      },
+      {
+        id: 'restoration_lifecycle',
+        num: 'SCENARIO 04',
+        short: 'Restorative Mend',
+        sub: 'Envelop → Knit → Calm (5.6s)',
+        duration: 5.60,
+        target: '-17.5 LUFS',
+        intent: 'Communicate gentle organic repair and relief without fairy-chime clichés: enveloping breath intake, tactile mending where rough strain visibly and audibly resolves into grounded low-mid warmth, ending in calm exhale.',
+        phases: [
+          { id: 'envelop', label: '1. Warm Intake', start: 0.00, end: 1.10, cue: 'Soft enveloping breath draw wrapping inward.' },
+          { id: 'mend',    label: '2. Knit & Clear', start: 1.10, end: 3.30, cue: 'Subtle strain clears into warm grounded low-mid fifth clarity.' },
+          { id: 'calm',    label: '3. Warm Exhale', start: 3.30, end: 5.60, cue: 'Relieving exhale settling into calm stillness.' },
+        ]
+      }
+    ];
+
+    const TREATMENTS = [
+      { key: 'mute', label: 'Audio Off (Visual Only)', blindLabel: 'Audio Off', keyNum: '0', color: '#6e7788' },
+      { key: 'v2',   label: 'Legacy v2.0.0 Reference', blindLabel: 'Candidate X', keyNum: '1', color: '#98a2b3' },
+      { key: 't1',   label: 'Treatment 1 · Kinetic-Physical', blindLabel: 'Candidate Y', keyNum: '2', color: '#e5a44d' },
+      { key: 't2',   label: 'Treatment 2 · Resonant-Spectral', blindLabel: 'Candidate Z', keyNum: '3', color: '#76c7e8' },
+    ];
+
+    let manifest = null;
+    let activeScenarioIdx = 0;
+    let activeTreatment = 't1';
+    let loopEnabled = true;
+    let blindMode = false;
+
+    let ctx = null, masterGain = null, analyser = null;
+    const bufferCache = new Map();
+    let audioSource = null;
+
+    let isPlaying = false;
+    let playhead = 0.0;
+    let lastWallMs = 0;
+    let loadSeq = 0;
+
+    // Deterministic visual particle seeds
+    const stars = Array.from({ length: 48 }, (_, i) => ({
+      a: (i * 2.39996) % (Math.PI * 2),
+      r: 0.14 + ((i * 37) % 82) / 100,
+      s: 0.8 + ((i * 19) % 16) / 10,
+      spd: 0.35 + ((i * 13) % 10) / 15,
+    }));
+    const shards = Array.from({ length: 24 }, (_, i) => ({
+      ang: -2.5 + (i / 23) * 5.0,
+      spd: 90 + ((i * 53) % 210),
+      sz: 3 + (i % 5) * 1.4,
+      rot: (i * 1.3),
+    }));
+
+    function curScenario() { return SCENARIOS[activeScenarioIdx]; }
+
+    function ensureAudio() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('volSlider').value);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        masterGain.connect(analyser);
+        analyser.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+
+    async function loadBuffer(scenId, treatKey) {
+      const stem = `${scenId}_${treatKey}`;
+      if (bufferCache.has(stem)) return bufferCache.get(stem);
+      const res = await fetch(`audio/${stem}.mp3`);
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading ${stem}.mp3`);
+      const buf = await ctx.decodeAudioData(await res.arrayBuffer());
+      bufferCache.set(stem, buf);
+      return buf;
+    }
+
+    function stopAudioOnly() {
+      if (audioSource) {
+        try { audioSource.onended = null; audioSource.stop(); } catch (_) {}
+        audioSource.disconnect();
+        audioSource = null;
+      }
+    }
+
+    async function syncAudioFrom(offsetSec) {
+      stopAudioOnly();
+      if (!isPlaying || activeTreatment === 'mute') return;
+      ensureAudio();
+      const mySeq = ++loadSeq;
+      const scen = curScenario();
+      try {
+        const buf = await loadBuffer(scen.id, activeTreatment);
+        if (mySeq !== loadSeq || !isPlaying) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(masterGain);
+        const off = Math.min(Math.max(0, offsetSec), Math.max(0, buf.duration - 0.02));
+        src.start(0, off);
+        audioSource = src;
+        lastWallMs = performance.now();
+        playhead = off;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function startPlayback(fromSec = null) {
+      ensureAudio();
+      const scen = curScenario();
+      if (fromSec !== null) playhead = Math.min(Math.max(0, fromSec), scen.duration - 0.02);
+      else if (playhead >= scen.duration - 0.05) playhead = 0;
+      isPlaying = true;
+      lastWallMs = performance.now();
+      document.getElementById('btnPlay').textContent = 'Pause';
+      syncAudioFrom(playhead);
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      stopAudioOnly();
+      document.getElementById('btnPlay').textContent = 'Play Scenario';
+    }
+
+    function selectScenario(idx) {
+      activeScenarioIdx = idx;
+      playhead = 0;
+      renderTabs();
+      renderPhases();
+      renderTreatments();
+      updateBrief();
+      if (isPlaying) syncAudioFrom(0);
+    }
+
+    function selectTreatment(key) {
+      activeTreatment = key;
+      renderTreatments();
+      updateBadges();
+      if (isPlaying) syncAudioFrom(playhead);
+    }
+
+    function renderTabs() {
+      const el = document.getElementById('scenarioTabs');
+      el.innerHTML = '';
+      SCENARIOS.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn' + (idx === activeScenarioIdx ? ' active' : '');
+        btn.innerHTML = `<span class="tab-num">${s.num} &middot; ${s.target}</span><span class="tab-name">${s.short}</span><span class="tab-sub">${s.sub}</span>`;
+        btn.addEventListener('click', () => selectScenario(idx));
+        el.appendChild(btn);
+      });
+    }
+
+    function renderPhases() {
+      const row = document.getElementById('phaseRow');
+      row.innerHTML = '';
+      curScenario().phases.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'phase-btn';
+        btn.dataset.pid = p.id;
+        btn.innerHTML = `<span class="pt">${p.start.toFixed(2)}s &ndash; ${p.end.toFixed(2)}s</span><span class="pl">${p.label}</span>`;
+        btn.addEventListener('click', () => startPlayback(p.start));
+        row.appendChild(btn);
+      });
+    }
+
+    function renderTreatments() {
+      const grid = document.getElementById('treatGrid');
+      grid.innerHTML = '';
+      const scen = curScenario();
+      TREATMENTS.forEach(tr => {
+        const info = manifest?.treatments?.[tr.key]?.renders?.[scen.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'treat-btn' + (tr.key === activeTreatment ? ' selected' : '');
+        btn.style.setProperty('--accent', tr.color);
+        btn.dataset.tkey = tr.key;
+        const name = blindMode ? tr.blindLabel : tr.label;
+        const meta = tr.key === 'mute'
+          ? 'Silent visual baseline'
+          : (info ? `${info.lufs.toFixed(1)} LUFS · Peak ${info.peak_dbfs.toFixed(1)} dBFS` : scen.target);
+        const craft = tr.key === 'mute'
+          ? 'Watch timing, scale & motion with no audio to judge integration.'
+          : (blindMode ? 'Details hidden in Blind mode — listen purely for event causality.' : (info?.craft || info?.description || ''));
+        btn.innerHTML = `
+          <span class="treat-top"><span>${name}</span><span class="kbd">${tr.keyNum}</span></span>
+          <span class="treat-meta">${meta}</span>
+          <span class="treat-craft">${craft}</span>
+        `;
+        btn.addEventListener('click', () => {
+          selectTreatment(tr.key);
+          if (!isPlaying) startPlayback(playhead);
+        });
+        grid.appendChild(btn);
+      });
+      updateBadges();
+    }
+
+    function updateBrief() {
+      const s = curScenario();
+      document.getElementById('briefTitle').textContent = `${s.short} — Event Communication Goal`;
+      document.getElementById('briefIntent').textContent = s.intent;
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const tr = TREATMENTS.find(x => x.key === activeTreatment);
+      const name = blindMode ? tr.blindLabel : tr.label;
+      document.getElementById('badgeAudio').textContent = `AUDIO: ${name}`;
+    }
+
+    // =========================================================================
+    // 60 FPS FRAME-SYNCHRONIZED VISUAL SCENARIOS (Canvas 2D)
+    // =========================================================================
+    const canvas = document.getElementById('stage');
+    const g = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    function drawChamberBackdrop(tint = '#111827') {
+      const bg = g.createRadialGradient(W * 0.5, H * 0.45, 30, W * 0.5, H * 0.55, W * 0.65);
+      bg.addColorStop(0, tint);
+      bg.addColorStop(1, '#06080c');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+      // Perspective floor plane
+      g.strokeStyle = 'rgba(130, 155, 195, 0.08)';
+      g.lineWidth = 1;
+      const horizonY = 305;
+      g.beginPath();
+      g.moveTo(0, horizonY); g.lineTo(W, horizonY);
+      for (let i = -8; i <= 8; i++) {
+        g.moveTo(W * 0.5 + i * 52, horizonY);
+        g.lineTo(W * 0.5 + i * 175, H);
+      }
+      for (let row = 1; row <= 4; row++) {
+        const y = horizonY + row * row * 7.5;
+        g.moveTo(0, y); g.lineTo(W, y);
+      }
+      g.stroke();
+    }
+
+    function drawSilhouette(cx, baseY, scale = 1.0, glowColor = null) {
+      g.save();
+      g.translate(cx, baseY);
+      g.scale(scale, scale);
+      if (glowColor) {
+        g.shadowColor = glowColor;
+        g.shadowBlur = 18;
+      }
+      g.fillStyle = '#1b2230';
+      g.strokeStyle = 'rgba(170, 195, 230, 0.35)';
+      g.lineWidth = 1.6;
+      // Cloak/torso
+      g.beginPath();
+      g.moveTo(-24, 0);
+      g.lineTo(-16, -78);
+      g.quadraticCurveTo(0, -90, 16, -78);
+      g.lineTo(24, 0);
+      g.closePath();
+      g.fill(); g.stroke();
+      // Head/hood
+      g.beginPath();
+      g.arc(0, -100, 13, 0, Math.PI * 2);
+      g.fill(); g.stroke();
+      g.restore();
+    }
+
+    function drawPortal(t) {
+      drawChamberBackdrop('#0f1626');
+      const cx = W * 0.5, cy = H * 0.45;
+      let r = 0, jitter = 0, crackAlpha = 0, flash = 0;
+
+      if (t < 0.45) {
+        const u = t / 0.45;
+        crackAlpha = u;
+        r = 2 + 6 * u * u;
+      } else if (t < 1.95) {
+        const u = (t - 0.45) / 1.50;
+        r = 8 + 132 * (1 - Math.pow(1 - u, 2.4));
+        if (t < 0.70) flash = (1 - (t - 0.45) / 0.25);
+      } else if (t < 4.75) {
+        r = 140 + 4 * Math.sin((t - 1.95) * 3.4);
+      } else if (t < 6.21) {
+        const u = (t - 4.75) / 1.46;
+        r = Math.max(2, 140 * Math.pow(1 - u, 1.65));
+        jitter = u * 7.5;
+      } else if (t < 6.25) {
+        r = 1.5; // 40ms dead-air vacuum pinch!
+      } else if (t < 6.75) {
+        const u = (t - 6.25) / 0.50;
+        flash = Math.pow(1 - u, 2.6);
+        // Receding dry implosion ring
+        g.strokeStyle = `rgba(215, 238, 255, ${(1 - u) * 0.8})`;
+        g.lineWidth = 2.5 * (1 - u);
+        g.beginPath();
+        g.arc(cx, cy, 6 + u * 85, 0, Math.PI * 2);
+        g.stroke();
+      }
+
+      if (crackAlpha > 0) {
+        g.save();
+        g.strokeStyle = `rgba(170, 225, 255, ${crackAlpha})`;
+        g.lineWidth = 1.5 + crackAlpha * 2;
+        g.shadowColor = '#76c7e8'; g.shadowBlur = 16;
+        g.beginPath();
+        g.moveTo(cx, cy - 38 * crackAlpha);
+        g.lineTo(cx + 3 * Math.sin(t * 90), cy);
+        g.lineTo(cx, cy + 38 * crackAlpha);
+        g.stroke();
+        g.restore();
+      }
+
+      if (r > 3 && t < 6.22) {
+        const rx = r * 0.68 + (Math.sin(t * 48) * jitter * 0.35);
+        const ry = r * 1.06 + (Math.cos(t * 53) * jitter * 0.35);
+        // Outer spatial halo
+        const halo = g.createRadialGradient(cx, cy, rx * 0.5, cx, cy, ry * 1.65);
+        halo.addColorStop(0, 'rgba(92, 180, 232, 0.34)');
+        halo.addColorStop(0.55, 'rgba(65, 120, 210, 0.14)');
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = halo;
+        g.beginPath(); g.arc(cx, cy, ry * 1.65, 0, Math.PI * 2); g.fill();
+
+        // Clipped "other world" deep space interior visible THROUGH aperture!
+        g.save();
+        g.beginPath();
+        g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        g.clip();
+        const inner = g.createRadialGradient(cx + Math.sin(t) * 14, cy - 10, 8, cx, cy, ry * 1.2);
+        inner.addColorStop(0, '#071426');
+        inner.addColorStop(0.6, '#102443');
+        inner.addColorStop(1, '#2a5a8a');
+        g.fillStyle = inner;
+        g.fillRect(cx - rx - 10, cy - ry - 10, rx * 2 + 20, ry * 2 + 20);
+        // Parallax stars drifting in the distant realm
+        stars.forEach(st => {
+          const ang = st.a + t * st.spd * (t > 4.75 ? -2.4 : 0.7);
+          const dist = st.r * (t > 4.75 ? Math.max(0.05, 1 - (t - 4.75) / 1.5) : 1.0);
+          const sx = cx + Math.cos(ang) * rx * dist;
+          const sy = cy + Math.sin(ang) * ry * dist;
+          g.fillStyle = 'rgba(200, 234, 255, 0.78)';
+          g.beginPath(); g.arc(sx, sy, st.s, 0, Math.PI * 2); g.fill();
+        });
+        g.restore();
+
+        // Taut luminous aperture rim
+        g.save();
+        g.strokeStyle = t > 4.75 ? '#c6ecff' : '#8ad2f2';
+        g.lineWidth = 2.6 + (t > 4.75 ? 1.5 : 0);
+        g.shadowColor = '#76c7e8'; g.shadowBlur = 18;
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+        // Rotating rim arc segments
+        for (let k = 0; k < 3; k++) {
+          const a0 = t * (k % 2 ? 1.8 : -1.4) + k * 2.1;
+          g.strokeStyle = 'rgba(220, 245, 255, 0.55)';
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.ellipse(cx, cy, rx + 5, ry + 5, 0, a0, a0 + 0.9);
+          g.stroke();
+        }
+        g.restore();
+      }
+
+      if (flash > 0.01) {
+        const fg = g.createRadialGradient(cx, cy, 2, cx, cy, 95 * flash + 25);
+        fg.addColorStop(0, `rgba(255,255,255,${flash})`);
+        fg.addColorStop(0.4, `rgba(140,220,255,${flash * 0.55})`);
+        fg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = fg;
+        g.beginPath(); g.arc(cx, cy, 120, 0, Math.PI * 2); g.fill();
+      }
+    }
+
+    function drawWard(t) {
+      drawChamberBackdrop('#101722');
+      const cx = W * 0.50, baseY = 335, domeCy = 250, domeR = 112;
+      drawSilhouette(cx, baseY, 1.05, t >= 0.45 && t < 6.2 ? '#76c7e8' : null);
+
+      // Dome formation / sustain / deflection flex / release
+      let formFrac = 0, domeAlpha = 0, lockFlash = 0, impactFlex = 0;
+      if (t < 0.50) {
+        formFrac = t / 0.50;
+        domeAlpha = 0.75 * formFrac;
+      } else if (t < 4.95) {
+        formFrac = 1.0;
+        domeAlpha = 0.42;
+        if (t < 0.80) lockFlash = 1 - (t - 0.50) / 0.30;
+        if (t >= 2.65 && t < 3.65) {
+          const dt = t - 2.65;
+          impactFlex = Math.exp(-dt * 4.2) * Math.cos(dt * 18.0);
+          domeAlpha = 0.42 + 0.45 * Math.exp(-dt * 3.0);
+        }
+      } else if (t < 6.35) {
+        const u = (t - 4.95) / 1.40;
+        formFrac = Math.max(0, 1 - u);
+        domeAlpha = 0.42 * (1 - u);
+      }
+
+      if (domeAlpha > 0.01) {
+        g.save();
+        // Clip bottom-to-top reveal during formation & reverse during release
+        const clipTop = (domeCy + domeR) - (domeR * 2.1) * formFrac;
+        g.beginPath();
+        g.rect(cx - domeR - 30, clipTop, domeR * 2 + 60, domeR * 2.4);
+        g.clip();
+
+        const rx = domeR + impactFlex * 9;
+        const ry = domeR - impactFlex * 6;
+        const fill = g.createRadialGradient(cx, domeCy, domeR * 0.3, cx, domeCy, domeR * 1.05);
+        fill.addColorStop(0, `rgba(90, 195, 235, ${domeAlpha * 0.14})`);
+        fill.addColorStop(0.82, `rgba(118, 199, 232, ${domeAlpha * 0.32})`);
+        fill.addColorStop(1, `rgba(195, 240, 255, ${domeAlpha * 0.85})`);
+        g.fillStyle = fill;
+        g.beginPath(); g.ellipse(cx, domeCy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+
+        // Geometric hex-grid lattice lines inside dome
+        g.strokeStyle = `rgba(170, 230, 255, ${domeAlpha * 0.55 + lockFlash * 0.45})`;
+        g.lineWidth = 1.2 + lockFlash * 1.5;
+        for (let row = -3; row <= 3; row++) {
+          const y = domeCy + row * 28;
+          const span = Math.sqrt(Math.max(0, domeR * domeR - (row * 28) * (row * 28)));
+          g.beginPath(); g.moveTo(cx - span, y); g.lineTo(cx + span, y); g.stroke();
+        }
+        // Crisp taut shell boundary
+        g.strokeStyle = `rgba(205, 242, 255, ${Math.min(1, domeAlpha * 1.5 + lockFlash * 0.5)})`;
+        g.lineWidth = 2.4 + Math.abs(impactFlex) * 3;
+        g.shadowColor = '#76c7e8'; g.shadowBlur = 16 + lockFlash * 18;
+        g.beginPath(); g.ellipse(cx, domeCy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+        g.restore();
+      }
+
+      // Incoming hostile bolt (2.15 -> 2.65s) & DEFLECTED RICOCHET (2.65 -> 3.60s)!
+      const hitX = cx - domeR + 4, hitY = domeCy - 12;
+      if (t >= 2.15 && t <= 2.65) {
+        const u = (t - 2.15) / 0.50;
+        const bx = 24 + (hitX - 24) * u;
+        const by = hitY + (1 - u) * 18;
+        g.save();
+        g.strokeStyle = '#ff6b4a'; g.lineWidth = 5;
+        g.shadowColor = '#ff5733'; g.shadowBlur = 18;
+        g.beginPath(); g.moveTo(bx - 52, by + 3); g.lineTo(bx, by); g.stroke();
+        g.fillStyle = '#fff1d6';
+        g.beginPath(); g.arc(bx, by, 7, 0, Math.PI * 2); g.fill();
+        g.restore();
+      } else if (t > 2.65 && t <= 3.70) {
+        const dt = t - 2.65;
+        const u = dt / 1.05;
+        // Impact shock ripple radiating across shield surface!
+        if (dt < 0.65) {
+          const ru = dt / 0.65;
+          g.strokeStyle = `rgba(255, 232, 175, ${(1 - ru) * 0.9})`;
+          g.lineWidth = 3.5 * (1 - ru);
+          g.beginPath(); g.arc(hitX, hitY, 8 + ru * 95, 0, Math.PI * 2); g.stroke();
+        }
+        // Deflected bolt streaking cleanly UP-AND-RIGHT off the shield!
+        const rx = hitX + u * 640;
+        const ry = hitY - u * 235;
+        g.save();
+        g.strokeStyle = `rgba(255, 140, 82, ${Math.max(0, 1 - u * 0.85)})`;
+        g.lineWidth = 3.5 * (1 - u * 0.5);
+        g.shadowColor = '#ff8b4a'; g.shadowBlur = 14;
+        g.beginPath(); g.moveTo(rx - 44, ry + 16); g.lineTo(rx, ry); g.stroke();
+        g.fillStyle = `rgba(255, 240, 210, ${Math.max(0, 1 - u)})`;
+        g.beginPath(); g.arc(rx, ry, 5, 0, Math.PI * 2); g.fill();
+        g.restore();
+      }
+    }
+
+    function drawCombatCast(t) {
+      let shakeX = 0, shakeY = 0;
+      if (t >= 3.20 && t < 3.75) {
+        const d = Math.exp(-(t - 3.20) * 8.5);
+        shakeX = Math.sin(t * 140) * 11 * d;
+        shakeY = Math.cos(t * 170) * 8 * d;
+      }
+      g.save();
+      g.translate(shakeX, shakeY);
+      drawChamberBackdrop('#16131a');
+
+      const casterX = 165, handX = 202, handY = 232;
+      const targetX = 815, targetY = 240;
+
+      drawSilhouette(casterX, 338, 1.0, t < 1.95 ? '#e5a44d' : null);
+
+      // Stone monolith target on right
+      g.save();
+      g.fillStyle = '#1f232c';
+      g.strokeStyle = t >= 3.20 ? '#e59a4c' : '#3a4254';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(targetX - 30, 338);
+      g.lineTo(targetX - 24, 152);
+      g.lineTo(targetX + 4, 134);
+      g.lineTo(targetX + 28, 158);
+      g.lineTo(targetX + 34, 338);
+      g.closePath();
+      g.fill(); g.stroke();
+      // Glowing impact fracture cracks on monolith after 3.20s!
+      if (t >= 3.20) {
+        const glow = Math.max(0.25, Math.exp(-(t - 3.20) * 0.7));
+        g.strokeStyle = `rgba(255, 172, 78, ${glow})`;
+        g.lineWidth = 2.2;
+        g.shadowColor = '#ff8c3a'; g.shadowBlur = 12;
+        g.beginPath();
+        g.moveTo(targetX - 18, 228); g.lineTo(targetX + 2, 242); g.lineTo(targetX + 18, 210);
+        g.moveTo(targetX + 2, 242); g.lineTo(targetX - 6, 276); g.lineTo(targetX + 14, 296);
+        g.stroke();
+      }
+      g.restore();
+
+      // PHASE 0-1 (0.00 -> 1.85s): Wide -> Focused Charge compression into caster's hands!
+      if (t < 1.86) {
+        const u = Math.min(1, t / 1.75);
+        const pulse = 0.5 + 0.5 * Math.sin(t * (18 + u * 65));
+        const coreR = 6 + 20 * u + (t > 1.68 ? 4 : pulse * 4);
+        // Particles spiraling inward from wide radius!
+        stars.slice(0, 28).forEach(p => {
+          const dist = (1 - u * 0.85) * (90 + p.r * 130);
+          const ang = p.a + t * (1.8 + u * 5.0);
+          const px = handX + Math.cos(ang) * dist;
+          const py = handY + Math.sin(ang) * dist * 0.8;
+          g.fillStyle = `rgba(255, 190, 95, ${0.25 + u * 0.7})`;
+          g.beginPath(); g.arc(px, py, 1.5 + u * 1.5, 0, Math.PI * 2); g.fill();
+        });
+        const cg = g.createRadialGradient(handX, handY, 2, handX, handY, coreR * 2.3);
+        cg.addColorStop(0, '#fff7e0');
+        cg.addColorStop(0.4, 'rgba(245, 165, 66, 0.85)');
+        cg.addColorStop(1, 'rgba(245, 110, 40, 0)');
+        g.fillStyle = cg;
+        g.beginPath(); g.arc(handX, handY, coreR * 2.3, 0, Math.PI * 2); g.fill();
+        // Ready-lock ring (1.68..1.85s)
+        if (t >= 1.68) {
+          g.strokeStyle = '#fff0c2'; g.lineWidth = 2.5;
+          g.beginPath(); g.arc(handX, handY, 28, 0, Math.PI * 2); g.stroke();
+        }
+      }
+
+      // PHASE 2-3 (1.85 -> 3.18s): Decisive Cast Launch + High-Velocity Bolt Flight Left -> Right!
+      if (t >= 1.85 && t < 3.20) {
+        const dt = t - 1.85;
+        if (dt < 0.25) {
+          const lu = dt / 0.25;
+          g.strokeStyle = `rgba(255, 200, 120, ${1 - lu})`;
+          g.lineWidth = 3 * (1 - lu);
+          g.beginPath(); g.arc(handX, handY, 16 + lu * 55, -1.2, 1.2); g.stroke();
+        }
+        const uf = Math.min(1, dt / 1.35);
+        const bx = handX + (targetX - 24 - handX) * uf;
+        const by = handY + Math.sin(uf * Math.PI) * -10;
+        g.save();
+        const trail = g.createLinearGradient(bx - 135, by, bx, by);
+        trail.addColorStop(0, 'rgba(245, 120, 45, 0)');
+        trail.addColorStop(0.65, 'rgba(245, 165, 66, 0.72)');
+        trail.addColorStop(1, '#fff6dc');
+        g.strokeStyle = trail; g.lineWidth = 10; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(Math.max(handX, bx - 135), by); g.lineTo(bx, by); g.stroke();
+        g.fillStyle = '#ffffff'; g.shadowColor = '#ffaa44'; g.shadowBlur = 22;
+        g.beginPath(); g.arc(bx, by, 10, 0, Math.PI * 2); g.fill();
+        g.restore();
+      }
+
+      // PHASE 4 (EXACT 3.20s -> 6.20s): Detonation Shockwave + Flying Shards!
+      if (t >= 3.20) {
+        const dt = t - 3.20;
+        const ix = targetX - 18, iy = targetY - 6;
+        if (dt < 0.9) {
+          const su = dt / 0.9;
+          const rad = 14 + su * 230;
+          const eg = g.createRadialGradient(ix, iy, 4, ix, iy, rad);
+          eg.addColorStop(0, `rgba(255, 248, 220, ${Math.pow(1 - su, 2.2)})`);
+          eg.addColorStop(0.35, `rgba(245, 150, 58, ${Math.pow(1 - su, 1.8) * 0.75})`);
+          eg.addColorStop(1, 'rgba(200, 60, 20, 0)');
+          g.fillStyle = eg;
+          g.beginPath(); g.arc(ix, iy, rad, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = `rgba(255, 215, 150, ${(1 - su) * 0.85})`;
+          g.lineWidth = 3 * (1 - su);
+          g.beginPath(); g.arc(ix, iy, rad * 0.92, 0, Math.PI * 2); g.stroke();
+        }
+        // Flying debris shards obeying gravity
+        shards.forEach(sh => {
+          const px = ix + Math.cos(sh.ang) * sh.spd * dt;
+          const py = Math.min(342, iy + Math.sin(sh.ang) * sh.spd * dt + 220 * dt * dt);
+          const alpha = Math.max(0, 1 - dt / 2.6);
+          g.fillStyle = `rgba(245, 175, 95, ${alpha})`;
+          g.fillRect(px, py, sh.sz, sh.sz * 0.7);
+        });
+      }
+      g.restore();
+    }
+
+    function drawRestoration(t) {
+      drawChamberBackdrop('#101715');
+      const cx = W * 0.50, baseY = 338;
+      // Healing progress 0 -> 1 between 1.0s and 3.4s
+      const heal = Math.min(1, Math.max(0, (t - 1.0) / 2.4));
+      const calm = t > 3.3 ? Math.max(0, 1 - (t - 3.3) / 2.3) : Math.min(1, t / 1.1);
+
+      // Warm low-mid expanding aura behind figure
+      if (t > 0.35) {
+        const auraR = 55 + heal * 115 + (t > 3.3 ? (t - 3.3) * 28 : 0);
+        const aAlpha = calm * (0.20 + heal * 0.25);
+        const ag = g.createRadialGradient(cx, 252, 12, cx, 252, auraR);
+        ag.addColorStop(0, `rgba(235, 206, 138, ${aAlpha * 1.4})`);
+        ag.addColorStop(0.55, `rgba(116, 186, 146, ${aAlpha * 0.8})`);
+        ag.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = ag;
+        g.beginPath(); g.arc(cx, 252, auraR, 0, Math.PI * 2); g.fill();
+      }
+
+      drawSilhouette(cx, baseY, 1.12, heal > 0.2 ? `rgba(235, 206, 138, ${heal * 0.8})` : null);
+
+      // Jagged crimson strain fractures on silhouette that VISIBLY KNIT CLOSED as heal -> 1!
+      const strain = Math.max(0, 1 - heal * 1.15);
+      if (strain > 0.02) {
+        g.save();
+        g.strokeStyle = `rgba(224, 98, 92, ${strain * 0.9})`;
+        g.lineWidth = 2.0 * strain;
+        g.beginPath();
+        g.moveTo(cx - 12, 268); g.lineTo(cx + 3, 282); g.lineTo(cx - 5, 304);
+        g.moveTo(cx + 10, 260); g.lineTo(cx - 2, 275);
+        g.stroke();
+        g.restore();
+      }
+
+      // Gentle rising enveloping organic ribbons (NO flashy sparkles!)
+      for (let k = 0; k < 4; k++) {
+        const phase = t * 1.1 + k * 1.57;
+        const alpha = calm * (0.18 + 0.45 * Math.sin(Math.min(1, t / 4.2) * Math.PI));
+        g.strokeStyle = k % 2 ? `rgba(236, 206, 142, ${alpha})` : `rgba(132, 198, 160, ${alpha})`;
+        g.lineWidth = 2.2;
+        g.beginPath();
+        for (let y = 0; y <= 145; y += 6) {
+          const frac = y / 145;
+          const rad = (58 - frac * 22) * (1 - heal * 0.22 + (t > 3.3 ? (t - 3.3) * 0.25 : 0));
+          const x = cx + Math.sin(phase + frac * 4.5) * rad;
+          const py = baseY - y - (t * 14 % 24);
+          if (y === 0) g.moveTo(x, py); else g.lineTo(x, py);
+        }
+        g.stroke();
+      }
+    }
+
+    function drawMiniScope() {
+      const sc = document.getElementById('scope');
+      const sg = sc.getContext('2d');
+      sg.fillStyle = '#080a0f';
+      sg.fillRect(0, 0, sc.width, sc.height);
+      sg.strokeStyle = '#1b2230'; sg.lineWidth = 1;
+      sg.beginPath(); sg.moveTo(0, sc.height / 2); sg.lineTo(sc.width, sc.height / 2); sg.stroke();
+      if (!analyser) return;
+      const data = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(data);
+      const tr = TREATMENTS.find(x => x.key === activeTreatment);
+      sg.strokeStyle = isPlaying && activeTreatment !== 'mute' ? (tr?.color || '#76c7e8') : '#343e52';
+      sg.lineWidth = 1.8;
+      sg.beginPath();
+      const step = sc.width / data.length;
+      for (let i = 0; i < data.length; i++) {
+        const y = (data[i] / 128.0) * (sc.height / 2);
+        if (i === 0) sg.moveTo(0, y); else sg.lineTo(i * step, y);
+      }
+      sg.stroke();
+    }
+
+    function tick(nowMs) {
+      requestAnimationFrame(tick);
+      const scen = curScenario();
+      if (isPlaying) {
+        const dt = Math.min(0.05, Math.max(0, (nowMs - lastWallMs) / 1000.0));
+        lastWallMs = nowMs;
+        playhead += dt;
+        if (playhead >= scen.duration) {
+          if (loopEnabled) {
+            playhead = 0;
+            syncAudioFrom(0);
+          } else {
+            playhead = scen.duration;
+            pausePlayback();
+          }
+        }
+      }
+
+      // Draw active animated scenario
+      if (scen.id === 'portal_lifecycle') drawPortal(playhead);
+      else if (scen.id === 'ward_lifecycle') drawWard(playhead);
+      else if (scen.id === 'combat_cast_lifecycle') drawCombatCast(playhead);
+      else drawRestoration(playhead);
+
+      // Update timeline UI & active phase badge
+      document.getElementById('timeReadout').textContent = `${playhead.toFixed(2)}s / ${scen.duration.toFixed(2)}s`;
+      document.getElementById('scrubberFill').style.width = `${(playhead / scen.duration) * 100}%`;
+      const activePhase = scen.phases.find(p => playhead >= p.start && playhead < p.end) || scen.phases[scen.phases.length - 1];
+      document.getElementById('badgePhase').textContent = isPlaying ? activePhase.label.toUpperCase() : 'PAUSED · ' + activePhase.label.toUpperCase();
+      document.getElementById('briefPhaseDetail').textContent = `${activePhase.label} (${activePhase.start.toFixed(2)}–${activePhase.end.toFixed(2)}s): ${activePhase.cue}`;
+      document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', b.dataset.pid === activePhase.id));
+      drawMiniScope();
+    }
+
+    // Bind controls
+    document.getElementById('btnPlay').addEventListener('click', () => isPlaying ? pausePlayback() : startPlayback());
+    document.getElementById('btnRestart').addEventListener('click', () => startPlayback(0));
+    document.getElementById('btnLoop').addEventListener('click', e => {
+      loopEnabled = !loopEnabled;
+      e.currentTarget.textContent = loopEnabled ? 'Loop: ON' : 'Loop: OFF';
+      e.currentTarget.classList.toggle('on', loopEnabled);
+    });
+    document.getElementById('btnBlind').addEventListener('click', e => {
+      blindMode = !blindMode;
+      e.currentTarget.textContent = blindMode ? 'Blind Labels: ON' : 'Blind Labels: OFF';
+      e.currentTarget.classList.toggle('on', blindMode);
+      renderTreatments();
+    });
+    document.getElementById('volSlider').addEventListener('input', e => {
+      if (masterGain) masterGain.gain.value = parseFloat(e.target.value);
+    });
+    document.getElementById('scrubber').addEventListener('click', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const frac = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      startPlayback(frac * curScenario().duration);
+    });
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === ' ') { e.preventDefault(); isPlaying ? pausePlayback() : startPlayback(); }
+      else if (['0', '1', '2', '3'].includes(e.key)) {
+        const idx = parseInt(e.key, 10);
+        selectTreatment(TREATMENTS[idx].key);
+        if (!isPlaying) startPlayback(playhead);
+      }
+    });
+
+    fetch('audio/context-manifest.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(m => { manifest = m; renderTabs(); renderPhases(); renderTreatments(); updateBrief(); })
+      .catch(() => { renderTabs(); renderPhases(); renderTreatments(); updateBrief(); });
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
