@@ -16,7 +16,15 @@ FORBIDDEN_FILENAMES = {
     "corin.png",
     "bram.png",
     "lyra.png",
+    "showpatchpacket.html",
+    "coatbrief.html",
+    "spokegate.html",
+    "setsoundreportkit.html",
+    "clipledger.html",
+    "proofgate.html",
 }
+
+PREVIEW_FORBIDDEN_EXTS = {".wav", ".ogg", ".flac", ".zip", ".aiff"}
 
 # Patterns checked on served HTML/JS/CSS/MD files (excluding pre-baked static sample-manifests.js and this script)
 FORBIDDEN_PATTERNS = [
@@ -54,6 +62,11 @@ def main() -> int:
         base = os.path.basename(path)
         if base.lower() in FORBIDDEN_FILENAMES:
             violations.append((rel, f"forbidden filename: {base}"))
+
+        if any(p.endswith("-preview") for p in parts[:-1]):
+            _, ext = os.path.splitext(base.lower())
+            if ext in PREVIEW_FORBIDDEN_EXTS:
+                violations.append((rel, f"paid master/archive extension forbidden in public preview folder: {ext}"))
 
         if base == "sample-manifests.js":
             continue
