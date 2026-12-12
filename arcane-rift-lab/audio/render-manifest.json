@@ -1,0 +1,140 @@
+{
+  "targets_lufs": {
+    "hero1_charge": -16.5,
+    "hero2_cast_flight": -16.5,
+    "hero3_impact": -14.0,
+    "hero4_ward": -17.0,
+    "hero5_portal": -16.0,
+    "seq_gameplay": -16.5
+  },
+  "renders": {
+    "v2": {
+      "hero1_charge": {
+        "lufs": -16.5,
+        "peak_dbfs": -4.04,
+        "duration_s": 2.6
+      },
+      "hero2_cast_flight": {
+        "lufs": -16.5,
+        "peak_dbfs": -1.71,
+        "duration_s": 2.75
+      },
+      "hero3_impact": {
+        "lufs": -14.0,
+        "peak_dbfs": -4.36,
+        "duration_s": 2.8
+      },
+      "hero4_ward": {
+        "lufs": -17.0,
+        "peak_dbfs": -5.19,
+        "duration_s": 2.4
+      },
+      "hero5_portal": {
+        "lufs": -16.0,
+        "peak_dbfs": -4.38,
+        "duration_s": 2.9
+      },
+      "seq_gameplay": {
+        "lufs": -16.5,
+        "peak_dbfs": -2.7,
+        "duration_s": 14.6
+      }
+    },
+    "A": {
+      "hero1_charge": {
+        "lufs": -16.5,
+        "peak_dbfs": -5.99,
+        "duration_s": 2.85
+      },
+      "hero2_cast_flight": {
+        "lufs": -16.5,
+        "peak_dbfs": -3.99,
+        "duration_s": 2.9
+      },
+      "hero3_impact": {
+        "lufs": -14.07,
+        "peak_dbfs": -1.2,
+        "duration_s": 3.2
+      },
+      "hero4_ward": {
+        "lufs": -17.0,
+        "peak_dbfs": -8.12,
+        "duration_s": 2.95
+      },
+      "hero5_portal": {
+        "lufs": -16.0,
+        "peak_dbfs": -4.49,
+        "duration_s": 3.25
+      },
+      "seq_gameplay": {
+        "lufs": -16.51,
+        "peak_dbfs": -1.2,
+        "duration_s": 14.6
+      }
+    },
+    "B": {
+      "hero1_charge": {
+        "lufs": -16.5,
+        "peak_dbfs": -2.72,
+        "duration_s": 2.95
+      },
+      "hero2_cast_flight": {
+        "lufs": -16.5,
+        "peak_dbfs": -1.96,
+        "duration_s": 2.95
+      },
+      "hero3_impact": {
+        "lufs": -14.0,
+        "peak_dbfs": -1.61,
+        "duration_s": 3.3
+      },
+      "hero4_ward": {
+        "lufs": -17.0,
+        "peak_dbfs": -1.57,
+        "duration_s": 3.05
+      },
+      "hero5_portal": {
+        "lufs": -16.0,
+        "peak_dbfs": -4.35,
+        "duration_s": 3.25
+      },
+      "seq_gameplay": {
+        "lufs": -16.5,
+        "peak_dbfs": -1.57,
+        "duration_s": 14.6
+      }
+    },
+    "C": {
+      "hero1_charge": {
+        "lufs": -16.5,
+        "peak_dbfs": -5.57,
+        "duration_s": 2.95
+      },
+      "hero2_cast_flight": {
+        "lufs": -16.5,
+        "peak_dbfs": -4.05,
+        "duration_s": 2.9
+      },
+      "hero3_impact": {
+        "lufs": -14.01,
+        "peak_dbfs": -1.2,
+        "duration_s": 3.45
+      },
+      "hero4_ward": {
+        "lufs": -17.0,
+        "peak_dbfs": -6.93,
+        "duration_s": 3.0
+      },
+      "hero5_portal": {
+        "lufs": -16.0,
+        "peak_dbfs": -1.71,
+        "duration_s": 3.3
+      },
+      "seq_gameplay": {
+        "lufs": -16.5,
+        "peak_dbfs": -3.4,
+        "duration_s": 14.6
+      }
+    }
+  }
+}
