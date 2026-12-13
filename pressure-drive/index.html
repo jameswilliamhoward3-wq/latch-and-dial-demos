@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pressure Drive v2 — Submersible Propulsion &amp; Cavitation SFX Audition | Latch &amp; Dial</title>
+  <meta name="description" content="Audition Pressure Drive v2 in your browser: 42-second submersible throttle showcase, 7 seamless 20-second propulsion, depth, and ballast loops, plus realistic cavitation, bulkhead groans, ballast purge, and muted naval klaxon." />
+  <style>
+    :root {
+      --bg: #070d12;
+      --panel: #0e1821;
+      --panel-2: #14222f;
+      --border: #233749;
+      --text: #eaf3fa;
+      --muted: #93acc2;
+      --sonar: #45c7d9;
+      --warn: #e9a246;
+      --danger: #e45c4b;
+      --ok: #58d49c;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 22% 0%, #0e2536 0%, var(--bg) 56%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 60px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sonar); }
+    h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; }
+    .lead { margin: 0 0 14px; color: var(--muted); max-width: 800px; font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: #cde1f0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 17px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 15px; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn:hover { border-color: #466987; }
+    .btn:focus-visible, .bed-btn:focus-visible, .pad:focus-visible { outline: 2px solid var(--sonar); outline-offset: 2px; }
+    .btn-primary { background: rgba(69, 199, 217, 0.16); border-color: var(--sonar); color: #bdf1f8; }
+    .btn-primary.playing { background: rgba(88, 212, 156, 0.18); border-color: var(--ok); color: #b5f5d6; }
+    .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .progress { flex: 1 1 240px; height: 9px; background: #060a0e; border-radius: 999px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sonar), var(--warn)); }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 84px; text-align: right; }
+    .throttle-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .aux-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 840px) { .throttle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .throttle-grid, .aux-grid { grid-template-columns: 1fr; } }
+    .bed-btn {
+      text-align: left; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bed-btn span { font-family: var(--mono); font-size: 10px; color: var(--sonar); text-transform: uppercase; }
+    .bed-btn strong { font-size: 13.5px; }
+    .bed-btn small { font-size: 11.5px; color: var(--muted); }
+    .bed-btn.on { border-color: var(--ok); background: #102724; box-shadow: inset 0 0 0 1px var(--ok); }
+    .bed-btn.on span { color: var(--ok); }
+    .bed-btn.cav.on { border-color: var(--warn); background: #271f12; box-shadow: inset 0 0 0 1px var(--warn); }
+    .bed-btn.cav.on span { color: var(--warn); }
+    .pad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 820px) { .pad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pad-grid { grid-template-columns: 1fr; } }
+    .pad {
+      text-align: left; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0b131b; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pad:hover { border-color: #466987; background: #12202d; }
+    .pad.fired { border-color: var(--warn); background: #261e13; }
+    .pad .k { font-family: var(--mono); font-size: 10px; color: var(--warn); letter-spacing: 0.06em; }
+    .pad .t { font-size: 13.5px; font-weight: 650; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--sonar); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Latch &amp; Dial Audio &middot; Submersible &amp; Abyssal Audio Audition</div>
+    <h1>Pressure Drive v2 &mdash; Submersible Propulsion &amp; Hull States</h1>
+    <p class="lead">Physical underwater five-blade hydro-throb, electric shaft torque, genuine crackling bubble-collapse cavitation, pressurized steel bulkhead groans, underwater ballast air-plume purges, and compartment-muffled naval depth warnings &mdash; paired with a continuous Godot 4 propulsion controller.</p>
+    <div class="badges">
+      <span class="badge">16 Cues &middot; 48 kHz / 24-bit WAV + OGG</span>
+      <span class="badge">7 Seamless 20s RIFF smpl Loops</span>
+      <span class="badge">6 Throttle &amp; Reverse Transitions</span>
+      <span class="badge">Godot 4 Controller Included</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://latch-and-dial-audio.itch.io/pressure-drive-submersible-propulsion-states-sfx" target="_blank" rel="noopener">Get Pressure Drive on itch.io</a>
+      <a class="btn" href="../">All Latch &amp; Dial Demos</a>
+    </div>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. 42-Second Submersible Throttle &amp; Cavitation Showcase</h2>
+          <div class="sub">Assembled strictly from the 16 shipped v2 WAV masters &mdash; idle &rarr; low &rarr; cruise &rarr; strain &rarr; cavitation &rarr; throttle cut &rarr; ballast purge &rarr; reverse engage.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <button id="btnShowcase" class="btn btn-primary" type="button">Play 42s Showcase</button>
+        <div class="progress" id="progBar" title="Seek showcase"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 0:42</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Interactive Throttle Ladder &amp; Hull Beds (7 Seamless Loops)</h2>
+          <div class="sub">Select a propulsion state (exclusive throttle tier) and layer abyssal depth ambience or ballast pumping underneath.</div>
+        </div>
+        <button id="btnStopBeds" class="btn" type="button">All Stop</button>
+      </div>
+      <div class="throttle-grid" id="throttleGrid"></div>
+      <div class="aux-grid" id="auxGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>3. Throttle Transitions &amp; Deep-Hull Events</h2>
+          <div class="sub">Trigger ramps, reverse clutch engagement, pressurized bulkhead groan, ballast valve air purge, and bulkhead-muffled naval depth klaxon.</div>
+        </div>
+      </div>
+      <div class="pad-grid" id="padGrid"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio &middot; Browser previews are 160 kbps MP3 only; paid pack delivers 16 stereo 48 kHz/24-bit WAV + OGG + Godot 4 script.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    let activeThrottle = null;
+    const activeAux = new Map();
+    let showcaseEl = null, rafId = 0;
+
+    const THROTTLES = [
+      { f: 'PD_01_propulsion_idle_loop',       k: 'TIER 0 · IDLE',   t: 'Reactor & Prop Idle',  d: '42 Hz hull floor, 1.5 Hz slow blade throb' },
+      { f: 'PD_02_propulsion_low_loop',        k: 'TIER 1 · LOW',    t: 'Low Ahead',            d: '52 Hz floor, 3.0 Hz submerged prop bite' },
+      { f: 'PD_03_propulsion_cruise_loop',     k: 'TIER 2 · CRUISE', t: 'Deep Ocean Cruise',    d: '64 Hz floor, smooth 5.0 Hz mass & torque hum' },
+      { f: 'PD_04_propulsion_strain_loop',     k: 'TIER 3 · STRAIN', t: 'Overload Strain',      d: '76 Hz driven core, torque ripple & hull chatter', cls: 'cav' },
+      { f: 'PD_05_propulsion_cavitation_loop', k: 'TIER 4 · CAV',    t: 'Propeller Cavitation', d: '88 Hz + crackling bubble collapse & blade slap', cls: 'cav' },
+    ];
+
+    const AUX_BEDS = [
+      { f: 'PD_06_hull_pressure_depth_ambience_loop', k: 'AUX BED · HULL',    t: 'Abyssal Depth Ambience', d: 'Crushing ocean pressure bed & sparse distant hull flexes' },
+      { f: 'PD_07_ballast_pump_active_loop',          k: 'AUX BED · BALLAST', t: 'Ballast Pump Active',    d: 'Heavy 2.0 Hz hydraulic piston cadence & flooded pipe flow' },
+    ];
+
+    const PADS = [
+      { f: 'PD_08_trans_idle_to_low',             k: 'TRANSITION', t: 'Idle → Low Ramp',         d: '4s weighty throttle engagement into low ahead' },
+      { f: 'PD_09_trans_low_to_cruise',           k: 'TRANSITION', t: 'Low → Cruise Ramp',       d: '4s continuous RPM & shaft torque climb' },
+      { f: 'PD_10_trans_cruise_to_strain',        k: 'TRANSITION', t: 'Cruise → Strain Push',    d: '5s overload surge with mid-ramp hull groan' },
+      { f: 'PD_11_trans_strain_to_cavitation',    k: 'TRANSITION', t: 'Cavitation Threshold',    d: '5s crossover into boiling bubble-collapse fry' },
+      { f: 'PD_12_trans_throttle_cut_decel',      k: 'TRANSITION', t: 'Throttle Cut Spin-Down',  d: '6s heavy hydrodynamic coast-down to quiet idle' },
+      { f: 'PD_13_trans_reverse_thrust_engage',   k: 'TRANSITION', t: 'Reverse Clutch Engage',   d: '5s gear clunk & astern wake-churn thrust grab' },
+      { f: 'PD_14_event_hull_bulkhead_groan',     k: 'EVENT',      t: 'Steel Bulkhead Groan',    d: '6.5s abyssal steel pressure groan & rivet tick' },
+      { f: 'PD_15_event_ballast_valve_purge',     k: 'EVENT',      t: 'Ballast Valve Air Purge', d: '5s valve clunk into surging underwater air plume' },
+      { f: 'PD_16_event_depth_warning_klaxon_muted', k: 'EVENT',   t: 'Muted Depth Klaxon',      d: '4.5s three bulkhead-muffled naval depth horn blasts' },
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(name) {
+      if (cache.has(name)) return cache.get(name);
+      const r = await fetch(`audio/${name}.mp3`);
+      const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+      cache.set(name, buf);
+      return buf;
+    }
+    function stopNode(node) {
+      if (!node) return;
+      try { const t = ctx.currentTime; node.gain.gain.linearRampToValueAtTime(0.0001, t + 0.22); node.src.stop(t + 0.25); } catch (_) {}
+    }
+    function stopAllBeds() {
+      stopNode(activeThrottle); activeThrottle = null;
+      for (const [, n] of activeAux.entries()) stopNode(n);
+      activeAux.clear();
+      document.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('on'));
+    }
+    function pauseShowcase() {
+      if (showcaseEl && !showcaseEl.paused) {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Play 42s Showcase';
+        btnShowcase.classList.remove('playing');
+      }
+    }
+
+    const tGrid = document.getElementById('throttleGrid');
+    THROTTLES.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn' + (item.cls ? ' ' + item.cls : '');
+      btn.innerHTML = `<span>${item.k}</span><strong>${item.t}</strong><small>${item.d}</small>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx(); pauseShowcase();
+        const same = activeThrottle && activeThrottle.f === item.f;
+        stopNode(activeThrottle); activeThrottle = null;
+        tGrid.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('on'));
+        if (!same) {
+          const buf = await loadBuf(item.f);
+          const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.75, ctx.currentTime + 0.28);
+          src.connect(gain).connect(ctx.destination);
+          src.start(0);
+          activeThrottle = { f: item.f, src, gain };
+          btn.classList.add('on');
+        }
+      });
+      tGrid.appendChild(btn);
+    });
+
+    const aGrid = document.getElementById('auxGrid');
+    AUX_BEDS.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn';
+      btn.innerHTML = `<span>${item.k}</span><strong>${item.t}</strong><small>${item.d}</small>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx(); pauseShowcase();
+        if (activeAux.has(item.f)) {
+          stopNode(activeAux.get(item.f)); activeAux.delete(item.f);
+          btn.classList.remove('on');
+        } else {
+          const buf = await loadBuf(item.f);
+          const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.65, ctx.currentTime + 0.28);
+          src.connect(gain).connect(ctx.destination);
+          src.start(0);
+          activeAux.set(item.f, { src, gain });
+          btn.classList.add('on');
+        }
+      });
+      aGrid.appendChild(btn);
+    });
+    document.getElementById('btnStopBeds').addEventListener('click', stopAllBeds);
+
+    const padGrid = document.getElementById('padGrid');
+    PADS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pad';
+      btn.innerHTML = `<span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx(); pauseShowcase();
+        const buf = await loadBuf(p.f);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const g = ctx.createGain(); g.gain.value = 0.90;
+        src.connect(g).connect(ctx.destination);
+        src.start(0);
+        btn.classList.add('fired');
+        setTimeout(() => btn.classList.remove('fired'), 500);
+      });
+      padGrid.appendChild(btn);
+    });
+
+    const btnShowcase = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const timeLabel = document.getElementById('timeLabel');
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tick() {
+      if (!showcaseEl) return;
+      const d = showcaseEl.duration || 42, c = showcaseEl.currentTime || 0;
+      progFill.style.width = `${Math.min(100, (c / d) * 100)}%`;
+      timeLabel.textContent = `${fmt(c)} / ${fmt(d)}`;
+      if (!showcaseEl.paused) rafId = requestAnimationFrame(tick);
+    }
+    btnShowcase.addEventListener('click', () => {
+      stopAllBeds();
+      if (!showcaseEl) {
+        showcaseEl = new Audio('audio/PD_SEQ_42s_submersible_throttle_showcase.mp3');
+        showcaseEl.addEventListener('ended', () => {
+          btnShowcase.textContent = 'Play 42s Showcase';
+          btnShowcase.classList.remove('playing');
+          progFill.style.width = '0%';
+        });
+      }
+      if (showcaseEl.paused) {
+        showcaseEl.play();
+        btnShowcase.textContent = 'Pause Showcase';
+        btnShowcase.classList.add('playing');
+        tick();
+      } else {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Resume Showcase';
+        btnShowcase.classList.remove('playing');
+        cancelAnimationFrame(rafId);
+      }
+    });
+    document.getElementById('progBar').addEventListener('click', e => {
+      if (!showcaseEl || !showcaseEl.duration) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      showcaseEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * showcaseEl.duration;
+      tick();
+    });
+  </script>
+</body>
+</html>

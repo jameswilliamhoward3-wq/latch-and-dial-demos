@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signal Loom v2 — Tactical HUD &amp; Telemetry SFX Audition | Latch &amp; Dial</title>
+  <meta name="description" content="Audition Signal Loom v2 in your browser: 30-second tactical telemetry showcase, 2 seamless console/radar loops, and 16 acoustic-alchemy HUD, relay, panel, telemetry, and breach alert cues." />
+  <style>
+    :root {
+      --bg: #080c11;
+      --panel: #101720;
+      --panel-2: #16202c;
+      --border: #263547;
+      --text: #eef4fa;
+      --muted: #96a9be;
+      --cyan: #57d1e6;
+      --emerald: #52d69b;
+      --amber: #eba948;
+      --red: #e85f52;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 75% 0%, #112432 0%, var(--bg) 54%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 60px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
+    h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; }
+    .lead { margin: 0 0 14px; color: var(--muted); max-width: 820px; font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: #d0dfed; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 17px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 15px; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn:hover { border-color: #496682; }
+    .btn:focus-visible, .bed-btn:focus-visible, .pad:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .btn-primary { background: rgba(87, 209, 230, 0.16); border-color: var(--cyan); color: #bff2fb; }
+    .btn-primary.playing { background: rgba(82, 214, 155, 0.18); border-color: var(--emerald); color: #b5f5d6; }
+    .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .progress { flex: 1 1 240px; height: 9px; background: #070b10; border-radius: 999px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 84px; text-align: right; }
+    .bed-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .bed-grid { grid-template-columns: 1fr; } }
+    .bed-btn {
+      text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bed-btn span { font-family: var(--mono); font-size: 10px; color: var(--cyan); text-transform: uppercase; }
+    .bed-btn strong { font-size: 14px; }
+    .bed-btn small { font-size: 12px; color: var(--muted); }
+    .bed-btn.on { border-color: var(--emerald); background: #10261f; box-shadow: inset 0 0 0 1px var(--emerald); }
+    .bed-btn.on span { color: var(--emerald); }
+    .pad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 900px) { .pad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pad-grid { grid-template-columns: 1fr; } }
+    .pad {
+      text-align: left; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0c121a; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pad:hover { border-color: #496682; background: #131d28; }
+    .pad.fired { border-color: var(--cyan); background: #112630; }
+    .pad.alert .k { color: var(--red); }
+    .pad.alert.fired { border-color: var(--red); background: #2a1516; }
+    .pad .k { font-family: var(--mono); font-size: 10px; color: var(--cyan); letter-spacing: 0.06em; }
+    .pad .t { font-size: 13px; font-weight: 650; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Latch &amp; Dial Audio &middot; Tactical Sci-Fi HUD &amp; Telemetry Audition</div>
+    <h1>Signal Loom v2 &mdash; Tactical HUD &amp; Telemetry Console SFX</h1>
+    <p class="lead">Tactile hardware micro-switches, electromagnetic relay toggles, motorized UI panels, crisp telemetry scan locks, hardware console boot, and urgent breach warnings &mdash; engineered from real physical transients and hardware resonance rather than generic retro sine beeps. <em>Included as the v2.0.0 Tactical HUD Expansion alongside the preserved v1.0.0 Objective, Proximity &amp; Arrival Cue Kit.</em></p>
+    <div class="badges">
+      <span class="badge">18 New v2 Cues &middot; 48 kHz / 24-bit WAV + OGG</span>
+      <span class="badge">2 Seamless RIFF smpl Console &amp; Radar Loops</span>
+      <span class="badge">30s Exact-Product Telemetry Showcase</span>
+      <span class="badge">Includes Legacy v1.0.0 Kit</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://latch-and-dial-audio.itch.io/signal-loom-objective-proximity-arrival-cues" target="_blank" rel="noopener">Get Signal Loom on itch.io</a>
+      <a class="btn" href="../">All Latch &amp; Dial Demos</a>
+    </div>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. 30-Second Tactical Telemetry HUD Showcase</h2>
+          <div class="sub">Assembled strictly from the 18 shipped v2 WAV cues &mdash; hardware boot, navigation, panel articulation, active radar scan, lock, upload, caution, and critical breach.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <button id="btnShowcase" class="btn btn-primary" type="button">Play 30s Showcase</button>
+        <div class="progress" id="progBar" title="Seek showcase"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 0:30</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Seamless Console &amp; Telemetry Loop Beds</h2>
+          <div class="sub">Toggle between quiet standby hardware hum and active sweeping radar telemetry scan, then interact with HUD controls on top.</div>
+        </div>
+        <button id="btnStopBeds" class="btn" type="button">Mute Loops</button>
+      </div>
+      <div class="bed-grid" id="bedGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>3. Interactive Tactical HUD &amp; Telemetry Matrix (16 One-Shots)</h2>
+          <div class="sub">Test rapid hover/focus micro-tactiles, switch relays, confirmations, motorized panel slides, telemetry events, console boot, and alerts.</div>
+        </div>
+      </div>
+      <div class="pad-grid" id="padGrid"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio &middot; Browser previews are 160 kbps MP3 only; paid pack includes v2.0.0 (18 WAV + 18 OGG) plus preserved v1.0.0 Objective/Proximity/Arrival kit.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    const activeBeds = new Map();
+    let showcaseEl = null, rafId = 0;
+
+    const BEDS = [
+      { f: 'SL_17_hud_standby_console_hum_loop',  k: 'LOOP 01 · STANDBY', t: 'Standby Console Hum',   d: 'Quiet, zero-fatigue avionics chassis & cooling floor' },
+      { f: 'SL_18_telemetry_scan_active_loop',    k: 'LOOP 02 · SCANNER', t: 'Active Telemetry Scan', d: 'Articulated rhythmic radar sweep & data-lock pulse bed' },
+    ];
+
+    const PADS = [
+      { f: 'SL_01_ui_hover_micro_tick',       k: 'UI · MICRO',    t: 'Hover Micro-Tick',     d: 'Feather-light crisp tactile cursor tick' },
+      { f: 'SL_02_ui_focus_tab_shift',        k: 'UI · NAV',      t: 'Focus Tab Shift',      d: 'Weighted tab detent & crisp focal settle' },
+      { f: 'SL_03_ui_toggle_engage',          k: 'UI · SWITCH',   t: 'Toggle Engage',        d: 'Mechanical micro-switch snap + crisp upward lock' },
+      { f: 'SL_04_ui_toggle_disengage',       k: 'UI · SWITCH',   t: 'Toggle Disengage',     d: 'Paired switch release & downward detent' },
+      { f: 'SL_05_ui_confirm_primary',        k: 'UI · ACTION',   t: 'Confirm Primary',      d: 'Authoritative hardware latch & crisp verification' },
+      { f: 'SL_06_ui_confirm_secondary',      k: 'UI · ACTION',   t: 'Confirm Secondary',    d: 'Compact sub-menu confirmation transient' },
+      { f: 'SL_07_ui_cancel_back',            k: 'UI · ACTION',   t: 'Cancel / Back',        d: 'Crisp grounded mechanical step-back release' },
+      { f: 'SL_08_ui_panel_open_slide',       k: 'UI · PANEL',    t: 'Panel Open Slide',     d: 'Motorized/pneumatic drawer glide & detent lock' },
+      { f: 'SL_09_ui_panel_close_fold',       k: 'UI · PANEL',    t: 'Panel Close Fold',     d: 'Reverse slide retraction & damped magnetic seat' },
+      { f: 'SL_10_telemetry_scan_lock',       k: 'TELEMETRY',     t: 'Scan Target Lock',     d: 'Rapid sweep convergence into locked reticle ping' },
+      { f: 'SL_11_telemetry_packet_receive',  k: 'TELEMETRY',     t: 'Packet Receive',       d: 'Ultra-tight digital relay burst for data ticks' },
+      { f: 'SL_12_telemetry_upload_complete', k: 'TELEMETRY',     t: 'Upload Complete',      d: 'Sequential transfer finish & clean checksum chime' },
+      { f: 'SL_13_telemetry_signal_loss_drop',k: 'TELEMETRY',     t: 'Signal Loss Drop',     d: 'Carrier collapse, RF dropout & dead relay click' },
+      { f: 'SL_16_console_boot_power_up',     k: 'SYSTEM',        t: 'Console Boot Power-Up',d: 'Relay energize, fan/capacitor rise & self-test OK' },
+      { f: 'SL_14_alert_caution_double_pulse',k: 'ALERT · AMBER', t: 'Caution Double Pulse', d: 'Disciplined two-beat tactical amber warning', cls: 'alert' },
+      { f: 'SL_15_alert_critical_breach_warn',k: 'ALERT · RED',   t: 'Critical Breach Warn', d: 'Urgent pulsing high-priority tactical alarm', cls: 'alert' },
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(name) {
+      if (cache.has(name)) return cache.get(name);
+      const r = await fetch(`audio/${name}.mp3`);
+      const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+      cache.set(name, buf);
+      return buf;
+    }
+    function stopAllBeds() {
+      for (const [, node] of activeBeds.entries()) {
+        try { const t = ctx.currentTime; node.gain.gain.linearRampToValueAtTime(0.0001, t + 0.14); node.src.stop(t + 0.16); } catch (_) {}
+      }
+      activeBeds.clear();
+      document.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('on'));
+    }
+    function pauseShowcase() {
+      if (showcaseEl && !showcaseEl.paused) {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Play 30s Showcase';
+        btnShowcase.classList.remove('playing');
+      }
+    }
+
+    const bedGrid = document.getElementById('bedGrid');
+    BEDS.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn';
+      btn.innerHTML = `<span>${b.k}</span><strong>${b.t}</strong><small>${b.d}</small>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx(); pauseShowcase();
+        if (activeBeds.has(b.f)) {
+          const n = activeBeds.get(b.f);
+          try { const t = ctx.currentTime; n.gain.gain.linearRampToValueAtTime(0.0001, t + 0.14); n.src.stop(t + 0.16); } catch (_) {}
+          activeBeds.delete(b.f); btn.classList.remove('on');
+        } else {
+          const buf = await loadBuf(b.f);
+          const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.65, ctx.currentTime + 0.22);
+          src.connect(gain).connect(ctx.destination);
+          src.start(0);
+          activeBeds.set(b.f, { src, gain }); btn.classList.add('on');
+        }
+      });
+      bedGrid.appendChild(btn);
+    });
+    document.getElementById('btnStopBeds').addEventListener('click', stopAllBeds);
+
+    const padGrid = document.getElementById('padGrid');
+    PADS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pad' + (p.cls ? ' ' + p.cls : '');
+      btn.innerHTML = `<span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx(); pauseShowcase();
+        const buf = await loadBuf(p.f);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const g = ctx.createGain(); g.gain.value = 0.90;
+        src.connect(g).connect(ctx.destination);
+        src.start(0);
+        btn.classList.add('fired');
+        setTimeout(() => btn.classList.remove('fired'), 420);
+      });
+      padGrid.appendChild(btn);
+    });
+
+    const btnShowcase = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const timeLabel = document.getElementById('timeLabel');
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tick() {
+      if (!showcaseEl) return;
+      const d = showcaseEl.duration || 30, c = showcaseEl.currentTime || 0;
+      progFill.style.width = `${Math.min(100, (c / d) * 100)}%`;
+      timeLabel.textContent = `${fmt(c)} / ${fmt(d)}`;
+      if (!showcaseEl.paused) rafId = requestAnimationFrame(tick);
+    }
+    btnShowcase.addEventListener('click', () => {
+      stopAllBeds();
+      if (!showcaseEl) {
+        showcaseEl = new Audio('audio/SL_SEQ_30s_telemetry_hud_showcase.mp3');
+        showcaseEl.addEventListener('ended', () => {
+          btnShowcase.textContent = 'Play 30s Showcase';
+          btnShowcase.classList.remove('playing');
+          progFill.style.width = '0%';
+        });
+      }
+      if (showcaseEl.paused) {
+        showcaseEl.play();
+        btnShowcase.textContent = 'Pause Showcase';
+        btnShowcase.classList.add('playing');
+        tick();
+      } else {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Resume Showcase';
+        btnShowcase.classList.remove('playing');
+        cancelAnimationFrame(rafId);
+      }
+    });
+    document.getElementById('progBar').addEventListener('click', e => {
+      if (!showcaseEl || !showcaseEl.duration) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      showcaseEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * showcaseEl.duration;
+      tick();
+    });
+  </script>
+</body>
+</html>
