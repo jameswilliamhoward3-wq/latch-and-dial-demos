@@ -1,152 +1,144 @@
 {
-  "treatments": {
-    "v2": {
-      "treatment": "v2",
-      "label": "Legacy v2.0.0 Reference",
-      "renders": {
-        "portal_lifecycle": {
-          "lufs": -16.5,
-          "peak_dbfs": -3.23,
-          "duration_s": 7.2,
-          "craft": "Preserved v2.0.0 procedural AR_15/16/17 stitched to timeline (no spatial mono<->wide aperture choreography)."
-        },
-        "ward_lifecycle": {
-          "lufs": -16.5,
-          "peak_dbfs": -2.77,
-          "duration_s": 6.8,
-          "craft": "Preserved v2.0.0 procedural AR_13/10/14 stitched to timeline (no stressed-shell deflection physics)."
-        },
-        "combat_cast_lifecycle": {
-          "lufs": -15.5,
-          "peak_dbfs": -3.15,
-          "duration_s": 6.2,
-          "craft": "Preserved v2.0.0 procedural AR_05/07/08/11 stitched to timeline."
-        },
-        "restoration_lifecycle": {
-          "lufs": -17.5,
-          "peak_dbfs": -5.1,
-          "duration_s": 5.6,
-          "craft": "Preserved v2.0.0 procedural AR_14/18 stitched to timeline (generic shimmery synth pad)."
-        }
-      }
+  "lab_version": "2.1-human-feedback-refinement",
+  "status": "UNRELEASED CREATIVE CANDIDATE",
+  "files": {
+    "ward_v2_t3": {
+      "lufs": -16.55,
+      "peak_dbfs": -1.2,
+      "duration_s": 6.2,
+      "craft": "Luminous plasma-glass protective barrier emerging smoothly, sustaining cleanly at 3.3kHz clarity, flashing & deflecting strikes at 2.45s (zero wooden chimes!), and dissolving cleanly."
     },
-    "t1": {
-      "treatment": "t1",
-      "label": "Treatment 1 \u00b7 Kinetic-Physical Alchemy",
-      "renders": {
-        "portal_lifecycle": {
-          "lufs": -16.5,
-          "peak_dbfs": -3.62,
-          "duration_s": 7.2,
-          "craft": "Mono->wide radial tear, two-space cavernous aperture & rim standing wave, inward contraction & crisp 6.25s vacuum seal."
-        },
-        "ward_lifecycle": {
-          "lufs": -16.52,
-          "peak_dbfs": -1.2,
-          "duration_s": 6.8,
-          "craft": "Pressurized upward shell snap & rigid lock, quiet containment hum, stressed pitch-bend absorption & ricochet deflection at 2.65s."
-        },
-        "combat_cast_lifecycle": {
-          "lufs": -15.5,
-          "peak_dbfs": -1.32,
-          "duration_s": 6.2,
-          "craft": "Wide->center compressed charge with accelerating instability, whip-crack release, narrow Doppler flight & 3.20s physical fracture."
-        },
-        "restoration_lifecycle": {
-          "lufs": -17.42,
-          "peak_dbfs": -1.2,
-          "duration_s": 5.6,
-          "craft": "Warm breath intake, tactile organic knitting & spectral cleanup resolving into grounded wordless low-mid fifth warmth (zero chimes)."
-        }
-      }
+    "combat_v2_t3": {
+      "lufs": -15.03,
+      "peak_dbfs": -1.2,
+      "duration_s": 3.8,
+      "craft": "Snappy 3.80s combat cast: instant 0.00s ignition spark, thrilling 0.82s surging charge, massive 0.95s kinetic launch boom, fast Doppler flight & 1.65s detonation."
     },
-    "t2": {
-      "treatment": "T2 Resonant-Spectral Mechanics (Claude)",
-      "sample_rate": 48000,
-      "bit_depth": 24,
-      "mp3_bitrate": "256k",
-      "renders": {
-        "portal_lifecycle": {
-          "wav": "renders/t2/portal_lifecycle_t2.wav",
-          "mp3": "renders/t2/portal_lifecycle_t2.mp3",
-          "duration_s": 7.2,
-          "samples": 345600,
-          "target_lufs": -16.5,
-          "lufs": -16.5,
-          "peak_dbfs": -3.52,
-          "nan": false,
-          "clipped_samples": 0,
-          "onset_sync_s": {
-            "0.45": 0.45,
-            "6.25": 6.251
-          },
-          "spatial_checks": {
-            "width_fracture_0.05-0.40": 0.0,
-            "width_open_2.2-4.5": 1.293,
-            "width_contracted_6.10-6.20": 0.09,
-            "post_seal_rms_dbfs_6.5-7.2": -240.0
-          },
-          "description": "Rim-mode membrane pinched high on a mono hairline, ripped open at 0.45s into a 1.6x-wide breathing aperture, then re-stressed, collapsed to mono and sealed with a dry 6.25s pop and hard cutoff.",
-          "craft": "Rim-mode membrane pinched high on a mono hairline, ripped open at 0.45s into a 1.6x-wide breathing aperture, then re-stressed, collapsed to mono and sealed with a dry 6.25s pop and hard cutoff."
-        },
-        "ward_lifecycle": {
-          "wav": "renders/t2/ward_lifecycle_t2.wav",
-          "mp3": "renders/t2/ward_lifecycle_t2.mp3",
-          "duration_s": 6.8,
-          "samples": 326400,
-          "target_lufs": -16.5,
-          "lufs": -16.5,
-          "peak_dbfs": -1.87,
-          "nan": false,
-          "clipped_samples": 0,
-          "onset_sync_s": {
-            "0.50": 0.501,
-            "2.65": 2.653
-          },
-          "spatial_checks": {
-            "lr_db_incoming_2.2-2.45": -5.785,
-            "lr_db_ricochet_2.85-3.10": 4.084
-          },
-          "description": "Hexagonal-plate shell modes zip up from the ground and lock at 0.50s, hum quietly, then bend under the 2.65s barrier hit and rebound elastically while the deflected bolt ricochets right, before unwinding downward to silence.",
-          "craft": "Hexagonal-plate shell modes zip up from the ground and lock at 0.50s, hum quietly, then bend under the 2.65s barrier hit and rebound elastically while the deflected bolt ricochets right, before unwinding downward to silence."
-        },
-        "combat_cast_lifecycle": {
-          "wav": "renders/t2/combat_cast_lifecycle_t2.wav",
-          "mp3": "renders/t2/combat_cast_lifecycle_t2.mp3",
-          "duration_s": 6.2,
-          "samples": 297600,
-          "target_lufs": -15.5,
-          "lufs": -15.51,
-          "peak_dbfs": -1.3,
-          "nan": false,
-          "clipped_samples": 0,
-          "onset_sync_s": {
-            "1.85": 1.85,
-            "3.20": 3.201
-          },
-          "spatial_checks": {
-            "lr_db_launch_1.88-2.05": -14.026,
-            "lr_db_arrival_3.0-3.16": 9.575
-          },
-          "description": "A stiff-bar energy core compresses wide-to-centre with accelerating ticks, whip-cracks free at 1.85s on the left, Doppler-streaks -0.78 to +0.72, pinches for 35ms and fractures an octave down in a seismic 3.20s detonation.",
-          "craft": "A stiff-bar energy core compresses wide-to-centre with accelerating ticks, whip-cracks free at 1.85s on the left, Doppler-streaks -0.78 to +0.72, pinches for 35ms and fractures an octave down in a seismic 3.20s detonation."
-        },
-        "restoration_lifecycle": {
-          "wav": "renders/t2/restoration_lifecycle_t2.wav",
-          "mp3": "renders/t2/restoration_lifecycle_t2.mp3",
-          "duration_s": 5.6,
-          "samples": 268800,
-          "target_lufs": -17.5,
-          "lufs": -17.5,
-          "peak_dbfs": -7.07,
-          "nan": false,
-          "clipped_samples": 0,
-          "onset_sync_s": {},
-          "spatial_checks": {},
-          "description": "Breath-drawn warmth envelops the listener while strained beating partials and a flickering 3.2kHz tension band audibly resolve into a clean G2/D3 fifth body, cello, and warm vocal relief, then exhale into stillness.",
-          "craft": "Breath-drawn warmth envelops the listener while strained beating partials and a flickering 3.2kHz tension band audibly resolve into a clean G2/D3 fifth body, cello, and warm vocal relief, then exhale into stillness."
-        }
-      }
+    "restoration_v2_t3": {
+      "lufs": -17.0,
+      "peak_dbfs": -5.03,
+      "duration_s": 4.8,
+      "craft": "Quiet tender crystalline stillness -> smooth rising warm vocal/cello vitality & silk harp glow -> serene 2.40s wholeness completion bloom & peaceful exhale."
+    },
+    "ward_v2_t4": {
+      "lufs": -16.53,
+      "peak_dbfs": -2.36,
+      "duration_s": 6.2,
+      "craft": "Pure radiant crystalline prism dome (PaulStretched acoustic harp, singing bowl & bowed cymbals; zero wood-crackle, zero synth buzz) with crisp refraction deflection at 2.45s."
+    },
+    "combat_v2_t4": {
+      "lufs": -15.03,
+      "peak_dbfs": -1.2,
+      "duration_s": 3.8,
+      "craft": "Storm-Arc Conduit: frame-zero electric crackle ignition, tense rising gong-scrape & wind surge, massive thunder-slam release at 0.95s, acoustic Doppler arc flight & 1.65s thunder-shatter impact."
+    },
+    "restoration_v2_t4": {
+      "lufs": -17.0,
+      "peak_dbfs": -4.57,
+      "duration_s": 4.8,
+      "craft": "Crystalline Seam Renewal: tender high glass stillness -> smooth rising liquid-harp & singing-bowl harmonic convergence -> crisp luminous wholeness seal at 2.40s & calm decay."
+    },
+    "ward_v2_v2": {
+      "lufs": -16.5,
+      "peak_dbfs": -2.86,
+      "duration_s": 6.2,
+      "craft": "Preserved v2.0.0 AR_14/10/12 stitched to timeline (no cohesive shield field)."
+    },
+    "combat_v2_v2": {
+      "lufs": -15.0,
+      "peak_dbfs": -4.36,
+      "duration_s": 3.8,
+      "craft": "Preserved v2.0.0 AR_04/07/08/11 cropped to snappy 3.80s timeline."
+    },
+    "restoration_v2_v2": {
+      "lufs": -17.0,
+      "peak_dbfs": -4.65,
+      "duration_s": 4.8,
+      "craft": "Preserved v2.0.0 AR_14/18 stitched to 4.80s timeline."
+    },
+    "mod_charge_ignite": {
+      "lufs": -16.01,
+      "peak_dbfs": -1.2,
+      "duration_s": 0.88,
+      "loop": false
+    },
+    "mod_charge_loop": {
+      "lufs": -16.5,
+      "peak_dbfs": -6.51,
+      "duration_s": 2.4,
+      "loop": true
+    },
+    "mod_charge_interrupt": {
+      "lufs": -17.5,
+      "peak_dbfs": -7.82,
+      "duration_s": 0.65,
+      "loop": false
+    },
+    "mod_cast_instant": {
+      "lufs": -15.09,
+      "peak_dbfs": -1.2,
+      "duration_s": 0.6,
+      "loop": false
+    },
+    "mod_cast_full_release": {
+      "lufs": -14.5,
+      "peak_dbfs": -1.42,
+      "duration_s": 0.8,
+      "loop": false
+    },
+    "mod_impact_heavy": {
+      "lufs": -13.51,
+      "peak_dbfs": -1.2,
+      "duration_s": 2.15,
+      "loop": false
+    },
+    "mod_ward_activate": {
+      "lufs": -16.0,
+      "peak_dbfs": -6.0,
+      "duration_s": 0.85,
+      "loop": false
+    },
+    "mod_ward_sustain_loop": {
+      "lufs": -20.0,
+      "peak_dbfs": -12.23,
+      "duration_s": 3.0,
+      "loop": true
+    },
+    "mod_ward_deflect": {
+      "lufs": -14.5,
+      "peak_dbfs": -1.89,
+      "duration_s": 1.31,
+      "loop": false
+    },
+    "mod_ward_release": {
+      "lufs": -18.0,
+      "peak_dbfs": -5.42,
+      "duration_s": 1.7,
+      "loop": false
+    },
+    "mod_portal_open": {
+      "lufs": -16.0,
+      "peak_dbfs": -6.06,
+      "duration_s": 2.1,
+      "loop": false
+    },
+    "mod_portal_sustain_loop": {
+      "lufs": -18.5,
+      "peak_dbfs": -8.87,
+      "duration_s": 2.0,
+      "loop": true
+    },
+    "mod_portal_close": {
+      "lufs": -15.5,
+      "peak_dbfs": -1.3,
+      "duration_s": 2.45,
+      "loop": false
+    },
+    "mod_restoration_mend": {
+      "lufs": -17.0,
+      "peak_dbfs": -5.03,
+      "duration_s": 4.8,
+      "loop": false
     }
   }
 }

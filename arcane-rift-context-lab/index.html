@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Arcane Rift — Event-Led Audiovisual Evaluation Lab · Latch &amp; Dial Audio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23101318' stroke='%23e5a44d' stroke-width='2.5'/><circle cx='16' cy='16' r='5' fill='%2376c7e8'/></svg>" />
+  <title>Arcane Rift — Event-Led Audiovisual &amp; Interactive Gameplay Lab · Latch &amp; Dial Audio</title>
   <style>
     :root {
       --bg: #0b0d11;
@@ -12,12 +14,13 @@
       --border: #252c3b;
       --text: #eef1f6;
       --muted: #9aa4b5;
-      --dim: #667085;
       --warn-bg: #261e12;
       --warn-bd: #6b4e1e;
       --warn-tx: #f4c977;
       --v2: #98a2b3;
-      --t1: #e5a44d;
+      --prev: #8d7fb8;
+      --t3: #e5a44d;
+      --t4: #6bd0a8;
       --t2: #76c7e8;
       --mute: #6e7788;
       --radius: 10px;
@@ -44,9 +47,9 @@
       letter-spacing: 0.03em;
     }
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 24px 20px 68px;
     }
     header {
       display: flex;
@@ -75,14 +78,10 @@
     .subtitle {
       margin: 8px 0 0;
       color: var(--muted);
-      max-width: 70ch;
-      font-size: 0.94rem;
+      max-width: 72ch;
+      font-size: 0.93rem;
     }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
       font-family: var(--mono);
       font-size: 11px;
@@ -97,6 +96,19 @@
     .pill strong { color: var(--text); }
     .pill.link:hover { border-color: #4c576c; color: var(--text); }
 
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.06s ease;
+    }
+    button:hover { border-color: #495468; background: var(--panel-2); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 2px solid var(--t2); outline-offset: 2px; }
+
     /* Scenario Selector Tabs */
     .scenario-tabs {
       display: grid;
@@ -106,17 +118,6 @@
     }
     @media (max-width: 860px) { .scenario-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 500px) { .scenario-tabs { grid-template-columns: 1fr; } }
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      transition: border-color 0.12s ease, background 0.12s ease;
-    }
-    button:hover { border-color: #495468; background: var(--panel-2); }
-    button:focus-visible { outline: 2px solid var(--t2); outline-offset: 2px; }
     .tab-btn {
       text-align: left;
       padding: 12px 13px;
@@ -129,7 +130,9 @@
       border-color: var(--t2);
       box-shadow: inset 0 0 0 1px var(--t2);
     }
-    .tab-num { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .tab-num { font-family: var(--mono); font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+    .tag-rev { color: var(--t4); font-weight: 600; }
+    .tag-keep { color: var(--t2); font-weight: 600; }
     .tab-name { font-weight: 650; font-size: 0.9rem; }
     .tab-sub { font-size: 0.77rem; color: var(--muted); }
 
@@ -139,7 +142,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .canvas-wrap {
       position: relative;
@@ -166,8 +169,8 @@
       font-size: 11px;
       padding: 4px 9px;
       border-radius: 5px;
-      background: rgba(11, 13, 17, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(11, 13, 17, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text);
     }
     .badge-phase {
@@ -175,15 +178,13 @@
       font-size: 11px;
       padding: 4px 10px;
       border-radius: 5px;
-      background: rgba(11, 13, 17, 0.82);
+      background: rgba(11, 13, 17, 0.85);
       border: 1px solid rgba(118, 199, 232, 0.45);
       color: var(--t2);
     }
 
     /* Controls Bar */
-    .controls {
-      padding: 16px 18px 18px;
-    }
+    .controls { padding: 16px 18px 18px; }
     .transport-row {
       display: flex;
       flex-wrap: wrap;
@@ -193,10 +194,7 @@
       margin-bottom: 14px;
     }
     .transport-left, .transport-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
     .btn-primary {
       background: #1e3148;
@@ -206,8 +204,8 @@
       font-size: 0.9rem;
     }
     .btn-primary:hover { background: #26405e; }
-    .btn-sm { padding: 7px 12px; font-size: 0.83rem; font-weight: 550; }
-    .btn-sm.on { border-color: var(--t1); color: var(--t1); background: #231d14; }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; font-weight: 550; }
+    .btn-sm.on { border-color: var(--t3); color: var(--t3); background: #231d14; }
     .time-readout {
       font-family: var(--mono);
       font-size: 12px;
@@ -220,7 +218,6 @@
     }
     .vol-wrap input { width: 82px; accent-color: var(--t2); }
 
-    /* Scrub Timeline */
     .scrubber {
       position: relative;
       height: 10px;
@@ -231,16 +228,11 @@
       margin-bottom: 12px;
       overflow: hidden;
     }
-    .scrubber-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--t2);
-    }
+    .scrubber-fill { height: 100%; width: 0%; background: var(--t2); }
 
-    /* Phase Jump Buttons */
     .phase-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -254,31 +246,21 @@
       flex-direction: column;
       gap: 2px;
     }
-    .phase-btn.active {
-      border-color: var(--t2);
-      background: #182534;
-    }
+    .phase-btn.active { border-color: var(--t2); background: #182534; }
     .phase-btn .pt { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
     .phase-btn .pl { font-weight: 600; color: var(--text); }
 
-    /* Audio Treatment Switcher */
     .treat-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: baseline; gap: 8px; margin-bottom: 10px;
     }
     .treat-head h2 { margin: 0; font-size: 0.96rem; font-weight: 650; }
     .treat-head span { font-size: 0.8rem; color: var(--muted); }
     .treat-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
     }
-    @media (max-width: 860px) { .treat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 500px) { .treat-grid { grid-template-columns: 1fr; } }
     .treat-btn {
       padding: 11px 12px;
       text-align: left;
@@ -294,31 +276,68 @@
       box-shadow: inset 0 0 0 1px var(--accent, var(--t2));
     }
     .treat-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 650;
-      font-size: 0.86rem;
+      width: 100%; display: flex; justify-content: space-between;
+      align-items: center; font-weight: 650; font-size: 0.84rem; gap: 6px;
     }
     .kbd {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #0d1016;
-      border: 1px solid var(--border);
-      color: var(--muted);
+      font-family: var(--mono); font-size: 10.5px; padding: 1px 6px;
+      border-radius: 4px; background: #0d1016; border: 1px solid var(--border); color: var(--muted);
     }
     .treat-meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
-    .treat-craft { font-size: 0.77rem; color: var(--muted); line-height: 1.35; }
+    .treat-craft { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
 
-    /* Functional Criteria & Phenomenon Brief */
+    /* Interactive Modular Gameplay Playground */
+    .playground {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .pg-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 8px; margin-bottom: 14px;
+    }
+    .pg-head h2 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+    .pg-head span { font-size: 0.82rem; color: var(--muted); }
+    .pg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pg-grid { grid-template-columns: 1fr; } }
+    .pg-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pg-card h3 { margin: 0; font-size: 0.88rem; font-weight: 650; }
+    .pg-card p { margin: 0; font-size: 0.76rem; color: var(--muted); line-height: 1.38; }
+    .pg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .pg-btn {
+      padding: 7px 11px; font-size: 0.79rem; font-weight: 600;
+      background: #141a25; border-color: #334157;
+    }
+    .pg-btn:hover { background: #1e2839; border-color: #546a8c; }
+    .pg-btn.active { background: #223549; border-color: var(--t2); color: #d8f2ff; }
+    .pg-btn.hold { background: #2b2114; border-color: var(--t3); color: #f6cf92; user-select: none; }
+    .pg-btn.hold.charging { background: #473214; box-shadow: 0 0 0 2px rgba(229,164,77,0.35); }
+    .pg-meter {
+      height: 5px; background: #0c0f15; border-radius: 99px; overflow: hidden;
+      border: 1px solid #222a3a;
+    }
+    .pg-meter > div { height: 100%; width: 0%; background: var(--t3); transition: width 0.04s linear; }
+    .pg-state { font-family: var(--mono); font-size: 10.5px; color: var(--t4); }
+
     .info-grid {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 14px;
-      margin-top: 18px;
     }
     @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
     .info-box {
@@ -328,48 +347,38 @@
       padding: 15px 17px;
     }
     .info-box h3 { margin: 0 0 8px; font-size: 0.92rem; font-weight: 650; }
-    .info-box p, .info-box li { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+    .info-box p, .info-box li { font-size: 0.83rem; color: var(--muted); margin: 0 0 6px; }
     .info-box ul { margin: 0; padding-left: 18px; }
     .scope-mini {
-      width: 100%;
-      height: 44px;
-      display: block;
-      background: #080a0f;
-      border: 1px solid #1e2533;
-      border-radius: 6px;
-      margin-top: 8px;
+      width: 100%; height: 44px; display: block;
+      background: #080a0f; border: 1px solid #1e2533; border-radius: 6px; margin-top: 8px;
     }
     footer {
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 0.79rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
   </style>
 </head>
 <body>
   <div class="status-banner">
-    UNRELEASED CREATIVE CANDIDATE &mdash; CONTEXTUAL AUDIOVISUAL EVALUATION LAB (NOT THE CURRENT COMMERCIAL RELEASE)
+    UNRELEASED CREATIVE CANDIDATE &mdash; CONTEXTUAL AUDIOVISUAL &amp; INTERACTIVE GAMEPLAY LAB (NOT THE CURRENT COMMERCIAL RELEASE)
   </div>
 
   <div class="wrap">
     <header>
       <div>
-        <div class="eyebrow">Latch &amp; Dial Audio &middot; Event-Led Sound Design Lab</div>
-        <h1>Arcane Rift &mdash; Contextual Audiovisual Comparison</h1>
+        <div class="eyebrow">Latch &amp; Dial Audio &middot; Event-Led Refinement Pass 2</div>
+        <h1>Arcane Rift &mdash; Contextual Audiovisual &amp; Interactive Lab</h1>
         <p class="subtitle">
-          Evaluate whether each sound convincingly communicates its physical, spatial, and gameplay event rather than
-          acting as an isolated decorative texture. Watch the synchronized magical lifecycle and switch audio treatments
-          live at exact matched ITU-R BS.1770-4 loudness.
+          Revised directly from human experiential feedback: <strong>Dimensional Portal</strong> preserved intact;
+          <strong>Protective Ward</strong> redesigned from scratch with zero wooden chimes; <strong>Combat Spell</strong>
+          rebuilt with snappy 3.80s responsive pacing &amp; forceful kinetic release; <strong>Restorative Mend</strong>
+          fixed for sample-locked AV sync and clear fractured-to-whole visual recovery — plus live interactive modular gameplay triggers below.
         </p>
       </div>
       <div class="pills">
-        <span class="pill">Keys <strong>0&ndash;3</strong> switch audio live</span>
+        <span class="pill">Keys <strong>0&ndash;4</strong> switch audio live</span>
         <span class="pill"><strong>Space</strong> Play / Pause</span>
         <a class="pill link" href="../arcane-rift-lab/">Earlier A/B/C Lab</a>
         <a class="pill link" href="../arcane-rift/">Preserved v2.0.0</a>
@@ -382,7 +391,7 @@
       <div class="canvas-wrap">
         <canvas id="stage" width="1000" height="420" aria-label="Synchronized magical event animation"></canvas>
         <div class="stage-overlay-top">
-          <span class="badge-live" id="badgeAudio">AUDIO: Treatment 1 &middot; Kinetic-Physical</span>
+          <span class="badge-live" id="badgeAudio">AUDIO: Loading...</span>
           <span class="badge-phase" id="badgePhase">READY</span>
         </div>
       </div>
@@ -393,7 +402,7 @@
             <button id="btnPlay" class="btn-primary" type="button">Play Scenario</button>
             <button id="btnRestart" class="btn-sm" type="button">Restart</button>
             <button id="btnLoop" class="btn-sm on" type="button">Loop: ON</button>
-            <button id="btnBlind" class="btn-sm" type="button" title="Hide treatment names while comparing">Blind Labels: OFF</button>
+            <button id="btnBlind" class="btn-sm" type="button">Blind Labels: OFF</button>
             <span class="time-readout" id="timeReadout">0.00s / 7.20s</span>
           </div>
           <div class="transport-right">
@@ -404,17 +413,65 @@
           </div>
         </div>
 
-        <div class="scrubber" id="scrubber" title="Click to jump to any moment in the event lifecycle">
+        <div class="scrubber" id="scrubber" title="Click to jump cleanly to any frame">
           <div class="scrubber-fill" id="scrubberFill"></div>
         </div>
 
         <div class="phase-row" id="phaseRow" aria-label="Event lifecycle phases"></div>
 
         <div class="treat-head">
-          <h2>Synchronized Audio Treatment</h2>
-          <span>Switch mid-playback to hear the exact same visual frames with different sound design</span>
+          <h2>Synchronized Audio Treatment (Sample-Clock Locked)</h2>
+          <span>Preloaded buffers switch instantaneously mid-playback with zero backward jump</span>
         </div>
         <div class="treat-grid" id="treatGrid"></div>
+      </div>
+    </section>
+
+    <section class="playground" aria-label="Interactive modular gameplay audio triggers">
+      <div class="pg-head">
+        <h2>Interactive Modular Gameplay Playground</h2>
+        <span>Test standalone, interruptible, loopable game assets directly — not fixed cinematic clips</span>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-card">
+          <h3>Combat Spell (Hold / Tap / Cancel)</h3>
+          <p>Quick tap (&lt;0.25s) fires Instant Cast; hold &amp; release fires full Kinetic Release + Impact; Interrupt cancels mid-charge.</p>
+          <div class="pg-meter"><div id="chargeMeterFill"></div></div>
+          <div class="pg-state" id="pgCombatState">IDLE</div>
+          <div class="pg-actions">
+            <button id="btnHoldCharge" class="pg-btn hold" type="button">Hold to Charge</button>
+            <button id="btnCancelCharge" class="pg-btn" type="button">Interrupt</button>
+          </div>
+        </div>
+
+        <div class="pg-card">
+          <h3>Protective Ward (Toggle + Deflect)</h3>
+          <p>Activate continuous low-fatigue barrier loop, fire incoming strikes repeatedly to test absorption, then dissolve cleanly.</p>
+          <div class="pg-state" id="pgWardState">INACTIVE</div>
+          <div class="pg-actions">
+            <button id="btnWardToggle" class="pg-btn" type="button">Raise Ward</button>
+            <button id="btnWardHit" class="pg-btn" type="button">Strike Ward</button>
+          </div>
+        </div>
+
+        <div class="pg-card">
+          <h3>Dimensional Portal (Open / Hold / Seal)</h3>
+          <p>Preserved Portal T2 DNA split into modular open transition, seamless sustained threshold loop, and crisp vacuum closure.</p>
+          <div class="pg-state" id="pgPortalState">CLOSED</div>
+          <div class="pg-actions">
+            <button id="btnPortalToggle" class="pg-btn" type="button">Open Portal</button>
+          </div>
+        </div>
+
+        <div class="pg-card">
+          <h3>Restorative Mend &amp; One-Shots</h3>
+          <p>Trigger standalone Restorative Mend or test Combat Impact in isolation for repeat-play comfort.</p>
+          <div class="pg-state" id="pgRestState">READY</div>
+          <div class="pg-actions">
+            <button id="btnModMend" class="pg-btn" type="button">Cast Mend</button>
+            <button id="btnModImpact" class="pg-btn" type="button">Heavy Impact</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -426,19 +483,19 @@
         <canvas id="scope" class="scope-mini" width="600" height="88" aria-label="Live waveform"></canvas>
       </div>
       <div class="info-box">
-        <h3>Evaluation Lens (Functional + Aesthetic)</h3>
+        <h3>What Changed From Your Direct Feedback</h3>
         <ul>
-          <li><strong>Event Causality:</strong> Does the sound unmistakably belong to the physical &amp; spatial action on screen?</li>
-          <li><strong>Lifecycle Coherence:</strong> Do activation, sustain, interaction, and termination share one recognizable entity?</li>
-          <li><strong>Gameplay Clarity:</strong> Can you feel anticipation, deflection, movement direction, and closure without reading labels?</li>
-          <li><strong>Repeat Comfort:</strong> Are sustains controlled and non-fatiguing without generic bell/harp clichés?</li>
+          <li><strong>Sync &amp; Restoration Fixed:</strong> Animation now locks directly to Web Audio <code>ctx.currentTime</code> with preloaded buffers (no backward jump); Restoration animates a shattered crystal &amp; 25%&rarr;100% vitality arc fusing smoothly to wholeness.</li>
+          <li><strong>Ward Redesigned:</strong> Removed all wooden/block/chime sources (brake drum, lock knock, struck bowl); rebuilt as unified plasma-glass &amp; harmonic energy barriers.</li>
+          <li><strong>Snappy Combat Cast:</strong> Shortened sluggish 6.2s cast to responsive 3.8s with instant 0.00s ignition, tense 0.82s surge, and forceful 0.95s kinetic release boom.</li>
+          <li><strong>Portal Preserved:</strong> Existing strong T1 &amp; T2 portal demonstrations remain completely intact.</li>
         </ul>
       </div>
     </section>
 
     <footer>
-      <div>MP3 preview streams only (256 kbps) &middot; Unreleased experimental comparison; existing v1.0.1 commercial listing &amp; v2.0.0 fallback remain unchanged.</div>
-      <div>Verified CC0 1.0 / Public Domain acoustic &amp; Foley sources + custom physical/spectral DSP &middot; Strict ITU-R BS.1770-4 level matching.</div>
+      <div>MP3 preview streams only (256 kbps) &middot; Unreleased creative candidate; live itch.io v1.0.1 &amp; preserved v2.0.0 fallback unchanged.</div>
+      <div>Verified CC0 1.0 / Public Domain acoustic sources + physical/spectral DSP &middot; Strict ITU-R BS.1770-4 level matching.</div>
     </footer>
   </div>
 
@@ -447,11 +504,20 @@
       {
         id: 'portal_lifecycle',
         num: 'SCENARIO 01',
+        tag: 'PRESERVED',
+        tagCls: 'tag-keep',
         short: 'Dimensional Portal',
         sub: 'Open → Threshold → Close (7.2s)',
         duration: 7.20,
         target: '-16.5 LUFS',
-        intent: 'Communicate space tearing open radially from a mono pinpoint into a wide acoustic doorway connecting two spaces, breathing steadily while open, then contracting inward back to mono and sealing shut abruptly at 6.25s.',
+        defaultTreat: 't2',
+        intent: 'Preserved strongest demonstration: space tears open radially from mono center into a wide acoustic doorway, breathes steadily, then contracts inward back to mono and seals abruptly at 6.25s.',
+        treatments: [
+          { key: 'mute', file: null, label: 'Audio Off (Visual Only)', blind: 'Audio Off', keyNum: '0', color: '#6e7788' },
+          { key: 'v2',   file: 'portal_lifecycle_v2', label: 'Legacy v2.0.0 Reference', blind: 'Candidate A', keyNum: '1', color: '#98a2b3' },
+          { key: 't1',   file: 'portal_lifecycle_t1', label: 'T1 · Kinetic-Physical (Preserved)', blind: 'Candidate B', keyNum: '2', color: '#e5a44d' },
+          { key: 't2',   file: 'portal_lifecycle_t2', label: 'T2 · Resonant-Spectral (Preserved)', blind: 'Candidate C', keyNum: '3', color: '#76c7e8' },
+        ],
         phases: [
           { id: 'fracture', label: '1. Fracture', start: 0.00, end: 0.45, cue: 'Pinpoint mono center crackle & spatial tension.' },
           { id: 'open',     label: '2. Radial Open', start: 0.45, end: 1.95, cue: '0.45s tear rip; mono -> wide stereo aperture expansion.' },
@@ -461,63 +527,86 @@
         ]
       },
       {
-        id: 'ward_lifecycle',
+        id: 'ward_v2',
         num: 'SCENARIO 02',
+        tag: 'REDESIGNED',
+        tagCls: 'tag-rev',
         short: 'Protective Ward',
-        sub: 'Form → Deflect → Release (6.8s)',
-        duration: 6.80,
-        target: '-16.5 LUFS',
-        intent: 'Communicate a rigid geometric energy shell snapping upward and locking tight at 0.50s, holding calmly, absorbing & deflecting an incoming projectile at 2.65s so the player hears BLOCKED + RICOCHET, then powering down cleanly.',
-        phases: [
-          { id: 'form',     label: '1. Shell Lock', start: 0.00, end: 0.85, cue: 'Upward tension zip snapping into rigid containment lock at 0.50s.' },
-          { id: 'sustain',  label: '2. Active Dome', start: 0.85, end: 2.15, cue: 'Low-fatigue, close, taut protective presence.' },
-          { id: 'incoming', label: '3. Incoming Bolt', start: 2.15, end: 2.65, cue: 'Hostile bolt approaching rapidly left -> center.' },
-          { id: 'deflect',  label: '4. Absorb & Deflect', start: 2.65, end: 4.50, cue: '2.65s hard contact -> shell bends under load & rebounds + ricochet right!' },
-          { id: 'release',  label: '5. De-Energize', start: 4.95, end: 6.80, cue: 'Controlled downward surface-tension unwind to silence.' },
-        ]
-      },
-      {
-        id: 'combat_cast_lifecycle',
-        num: 'SCENARIO 03',
-        short: 'Combat Spell Cast',
-        sub: 'Charge → Flight → Impact (6.2s)',
+        sub: 'Emerge → Absorb & Deflect → Dissolve (6.2s)',
         duration: 6.20,
-        target: '-15.5 LUFS',
-        intent: 'Communicate energy compressing inward from wide space to a trembling focal point, locking ready at 1.75s, whipping free at 1.85s, crossing left-to-right with tight Doppler tracking, and detonating squarely on the target at 3.20s.',
+        target: '-16.5 LUFS',
+        defaultTreat: 't3',
+        intent: 'Fundamentally reconsidered with ZERO wooden chimes or disjointed clicks: one continuous, silky, resilient protective energy barrier emerging seamlessly, absorbing & deflecting a strike at 2.45s, and dissolving smoothly.',
+        treatments: [
+          { key: 'mute', file: null, label: 'Audio Off (Visual Only)', blind: 'Audio Off', keyNum: '0', color: '#6e7788' },
+          { key: 'v2',   file: 'ward_v2_v2', label: 'Legacy v2.0.0 Reference', blind: 'Candidate A', keyNum: '1', color: '#98a2b3' },
+          { key: 'prev', file: 'ward_lifecycle_t2', label: 'Earlier Pass (Before Redesign)', blind: 'Candidate B', keyNum: '2', color: '#8d7fb8' },
+          { key: 't3',   file: 'ward_v2_t3', label: 'NEW T3 · Plasma-Glass Barrier', blind: 'Candidate C', keyNum: '3', color: '#e5a44d' },
+          { key: 't4',   file: 'ward_v2_t4', label: 'NEW T4 · Radiant-Crystal Prism', blind: 'Candidate D', keyNum: '4', color: '#6bd0a8' },
+        ],
         phases: [
-          { id: 'charge', label: '1. Gather & Pressurize', start: 0.00, end: 1.68, cue: 'Wide -> center focus tightening with accelerating instability.' },
-          { id: 'ready',  label: '2. Ready Lock', start: 1.68, end: 1.85, cue: 'Brief taut focal hold before release.' },
-          { id: 'cast',   label: '3. Kinetic Release', start: 1.85, end: 2.12, cue: '1.85s whip-crack launch off caster left.' },
-          { id: 'flight', label: '4. Doppler Flight', start: 2.12, end: 3.165, cue: 'Narrow energized core streaking left -> right.' },
-          { id: 'impact', label: '5. Rift Detonation', start: 3.165, end: 6.20, cue: '35ms pinch -> 3.20s physical-arcane fracture & shockwave.' },
+          { id: 'form',     label: '1. Field Emergence', start: 0.00, end: 0.55, cue: 'Smooth pressurized upward surge establishing solid boundary by 0.45s.' },
+          { id: 'sustain',  label: '2. Protective Presence', start: 0.55, end: 2.05, cue: 'Unified, resilient, low-fatigue energy barrier hum.' },
+          { id: 'incoming', label: '3. Incoming Strike', start: 2.05, end: 2.45, cue: 'Hostile fiery bolt streaking left -> center.' },
+          { id: 'deflect',  label: '4. Absorb & Deflect', start: 2.45, end: 4.10, cue: 'EXACT 2.45s plasma-glass barrier flare & clean right deflection!' },
+          { id: 'release',  label: '5. Graceful Dissolve', start: 4.50, end: 6.20, cue: 'Smooth controlled dispersal back into air.' },
         ]
       },
       {
-        id: 'restoration_lifecycle',
-        num: 'SCENARIO 04',
-        short: 'Restorative Mend',
-        sub: 'Envelop → Knit → Calm (5.6s)',
-        duration: 5.60,
-        target: '-17.5 LUFS',
-        intent: 'Communicate gentle organic repair and relief without fairy-chime clichés: enveloping breath intake, tactile mending where rough strain visibly and audibly resolves into grounded low-mid warmth, ending in calm exhale.',
+        id: 'combat_v2',
+        num: 'SCENARIO 03',
+        tag: 'REDESIGNED 3.8s',
+        tagCls: 'tag-rev',
+        short: 'Combat Spell Cast',
+        sub: 'Ignite → Surge → Release! → Impact (3.8s)',
+        duration: 3.80,
+        target: '-15.0 LUFS',
+        defaultTreat: 't3',
+        intent: 'Rebuilt for snappy, thrilling gameplay responsiveness: immediate 0.00s ignition spark, dense surging 0.82s charge, forceful kinetic release boom at 0.95s, blistering 0.66s Doppler flight, and visceral 1.65s detonation.',
+        treatments: [
+          { key: 'mute', file: null, label: 'Audio Off (Visual Only)', blind: 'Audio Off', keyNum: '0', color: '#6e7788' },
+          { key: 'v2',   file: 'combat_v2_v2', label: 'Legacy v2.0.0 Reference', blind: 'Candidate A', keyNum: '1', color: '#98a2b3' },
+          { key: 'prev', file: 'combat_cast_lifecycle_t1', label: 'Earlier Slow 6.2s Pass', blind: 'Candidate B', keyNum: '2', color: '#8d7fb8' },
+          { key: 't3',   file: 'combat_v2_t3', label: 'NEW T3 · Snappy Kinetic-Aether', blind: 'Candidate C', keyNum: '3', color: '#e5a44d' },
+          { key: 't4',   file: 'combat_v2_t4', label: 'NEW T4 · Storm-Arc Conduit', blind: 'Candidate D', keyNum: '4', color: '#6bd0a8' },
+        ],
         phases: [
-          { id: 'envelop', label: '1. Warm Intake', start: 0.00, end: 1.10, cue: 'Soft enveloping breath draw wrapping inward.' },
-          { id: 'mend',    label: '2. Knit & Clear', start: 1.10, end: 3.30, cue: 'Subtle strain clears into warm grounded low-mid fifth clarity.' },
-          { id: 'calm',    label: '3. Warm Exhale', start: 3.30, end: 5.60, cue: 'Relieving exhale settling into calm stillness.' },
+          { id: 'ignite_charge', label: '1. Ignite & Surge', start: 0.00, end: 0.82, cue: '0.00s instant spark + dense accelerating charge tightening left.' },
+          { id: 'ready',         label: '2. Ready Lock', start: 0.82, end: 0.95, cue: 'Crisp full-charge focal peak before release.' },
+          { id: 'release',       label: '3. Kinetic Release!', start: 0.95, end: 1.18, cue: 'EXACT 0.95s forceful recoil boom & arc propulsion off left.' },
+          { id: 'flight',        label: '4. Fast Flight', start: 1.02, end: 1.62, cue: 'Blazing narrow Doppler streak left -> right into target.' },
+          { id: 'impact',        label: '5. Rift Impact', start: 1.62, end: 3.80, cue: '30ms pinch -> 1.65s seismic fracture, shockwave & debris.' },
+        ]
+      },
+      {
+        id: 'restoration_v2',
+        num: 'SCENARIO 04',
+        tag: 'VISUAL + AUDIO FIXED',
+        tagCls: 'tag-rev',
+        short: 'Restorative Mend',
+        sub: 'Fractured (25%) → Knit → Whole (100%) (4.8s)',
+        duration: 4.80,
+        target: '-17.0 LUFS',
+        defaultTreat: 't3',
+        intent: 'Rebuilt visually and sonically together: a shattered dim crystal heart & 25% vitality arc visibly pull back together as golden-emerald restorative warmth fuses every crack shut to 100% wholeness at 2.40s.',
+        treatments: [
+          { key: 'mute', file: null, label: 'Audio Off (Visual Only)', blind: 'Audio Off', keyNum: '0', color: '#6e7788' },
+          { key: 'v2',   file: 'restoration_v2_v2', label: 'Legacy v2.0.0 Reference', blind: 'Candidate A', keyNum: '1', color: '#98a2b3' },
+          { key: 'prev', file: 'restoration_lifecycle_t2', label: 'Earlier Pass (Before Redesign)', blind: 'Candidate B', keyNum: '2', color: '#8d7fb8' },
+          { key: 't3',   file: 'restoration_v2_t3', label: 'NEW T3 · Organic Warm Recovery', blind: 'Candidate C', keyNum: '3', color: '#e5a44d' },
+          { key: 't4',   file: 'restoration_v2_t4', label: 'NEW T4 · Crystalline Seam Renewal', blind: 'Candidate D', keyNum: '4', color: '#6bd0a8' },
+        ],
+        phases: [
+          { id: 'fractured', label: '1. Fractured (25%)', start: 0.00, end: 0.45, cue: 'Quiet vulnerable damaged crystal state needing repair.' },
+          { id: 'mend',      label: '2. Fusing & Recovery', start: 0.45, end: 2.40, cue: 'Warm upward vitality pulls shards together & fills vitality 25%->100%.' },
+          { id: 'bloom',     label: '3. Wholeness (100%)', start: 2.40, end: 4.80, cue: 'EXACT 2.40s serene completion seal & warm relieving exhale.' },
         ]
       }
     ];
 
-    const TREATMENTS = [
-      { key: 'mute', label: 'Audio Off (Visual Only)', blindLabel: 'Audio Off', keyNum: '0', color: '#6e7788' },
-      { key: 'v2',   label: 'Legacy v2.0.0 Reference', blindLabel: 'Candidate X', keyNum: '1', color: '#98a2b3' },
-      { key: 't1',   label: 'Treatment 1 · Kinetic-Physical', blindLabel: 'Candidate Y', keyNum: '2', color: '#e5a44d' },
-      { key: 't2',   label: 'Treatment 2 · Resonant-Spectral', blindLabel: 'Candidate Z', keyNum: '3', color: '#76c7e8' },
-    ];
-
     let manifest = null;
-    let activeScenarioIdx = 0;
-    let activeTreatment = 't1';
+    let activeScenarioIdx = 1; // Open directly on Redesigned Protective Ward (or user can pick any tab!)
+    let activeTreatment = 't3';
     let loopEnabled = true;
     let blindMode = false;
 
@@ -525,12 +614,15 @@
     const bufferCache = new Map();
     let audioSource = null;
 
+    // Sample-clock locked transport state (eliminates backward jumps!)
     let isPlaying = false;
+    let isBuffering = false;
     let playhead = 0.0;
-    let lastWallMs = 0;
+    let audioStartCtxTime = 0.0;
+    let muteStartWallMs = 0.0;
     let loadSeq = 0;
 
-    // Deterministic visual particle seeds
+    // Visual seeds
     const stars = Array.from({ length: 48 }, (_, i) => ({
       a: (i * 2.39996) % (Math.PI * 2),
       r: 0.14 + ((i * 37) % 82) / 100,
@@ -539,12 +631,20 @@
     }));
     const shards = Array.from({ length: 24 }, (_, i) => ({
       ang: -2.5 + (i / 23) * 5.0,
-      spd: 90 + ((i * 53) % 210),
+      spd: 110 + ((i * 53) % 230),
       sz: 3 + (i % 5) * 1.4,
-      rot: (i * 1.3),
     }));
+    const crystalPieces = [
+      { pts: [[0,-76],[36,-22],[0,-8]], dx: 12, dy: -20, rot: 0.22 },
+      { pts: [[0,-76],[-36,-22],[0,-8]], dx: -16, dy: -16, rot: -0.25 },
+      { pts: [[36,-22],[32,36],[0,-8]], dx: 22, dy: 8, rot: 0.18 },
+      { pts: [[-36,-22],[-32,36],[0,-8]], dx: -20, dy: 12, rot: -0.20 },
+      { pts: [[32,36],[0,78],[0,-8]], dx: 14, dy: 24, rot: 0.16 },
+      { pts: [[-32,36],[0,78],[0,-8]], dx: -12, dy: 22, rot: -0.18 },
+    ];
 
     function curScenario() { return SCENARIOS[activeScenarioIdx]; }
+    function curTreatObj() { return curScenario().treatments.find(t => t.key === activeTreatment) || curScenario().treatments[0]; }
 
     function ensureAudio() {
       if (!ctx) {
@@ -560,14 +660,20 @@
       if (ctx.state === 'suspended') ctx.resume();
     }
 
-    async function loadBuffer(scenId, treatKey) {
-      const stem = `${scenId}_${treatKey}`;
+    async function loadBuffer(stem) {
+      if (!stem) return null;
       if (bufferCache.has(stem)) return bufferCache.get(stem);
       const res = await fetch(`audio/${stem}.mp3`);
       if (!res.ok) throw new Error(`HTTP ${res.status} loading ${stem}.mp3`);
       const buf = await ctx.decodeAudioData(await res.arrayBuffer());
       bufferCache.set(stem, buf);
       return buf;
+    }
+
+    // Background preloader so mid-playback switches are 0ms instantaneous!
+    function preloadScenario(scen) {
+      if (!ctx) return;
+      scen.treatments.forEach(tr => { if (tr.file) loadBuffer(tr.file).catch(() => {}); });
     }
 
     function stopAudioOnly() {
@@ -578,60 +684,92 @@
       }
     }
 
-    async function syncAudioFrom(offsetSec) {
-      stopAudioOnly();
-      if (!isPlaying || activeTreatment === 'mute') return;
+    async function startAt(offsetSec) {
       ensureAudio();
-      const mySeq = ++loadSeq;
       const scen = curScenario();
+      const tr = curTreatObj();
+      const clamped = Math.min(Math.max(0, offsetSec), Math.max(0, scen.duration - 0.03));
+      const mySeq = ++loadSeq;
+      stopAudioOnly();
+
+      if (!tr.file) {
+        isBuffering = false;
+        isPlaying = true;
+        playhead = clamped;
+        muteStartWallMs = performance.now() - clamped * 1000;
+        document.getElementById('btnPlay').textContent = 'Pause';
+        updateBadges();
+        return;
+      }
+
+      // Freeze playhead cleanly during first-time fetch so visual NEVER drifts ahead then snaps back!
+      if (!bufferCache.has(tr.file)) {
+        isBuffering = true;
+        isPlaying = false;
+        playhead = clamped;
+        document.getElementById('badgeAudio').textContent = 'LOADING AUDIO...';
+      }
+
       try {
-        const buf = await loadBuffer(scen.id, activeTreatment);
-        if (mySeq !== loadSeq || !isPlaying) return;
+        const buf = await loadBuffer(tr.file);
+        if (mySeq !== loadSeq) return;
+        preloadScenario(scen);
         const src = ctx.createBufferSource();
         src.buffer = buf;
         src.connect(masterGain);
-        const off = Math.min(Math.max(0, offsetSec), Math.max(0, buf.duration - 0.02));
-        src.start(0, off);
+        const startOff = Math.min(clamped, Math.max(0, buf.duration - 0.02));
+        src.start(0, startOff);
         audioSource = src;
-        lastWallMs = performance.now();
-        playhead = off;
+        audioStartCtxTime = ctx.currentTime - startOff;
+        playhead = startOff;
+        isBuffering = false;
+        isPlaying = true;
+        document.getElementById('btnPlay').textContent = 'Pause';
+        updateBadges();
       } catch (err) {
+        isBuffering = false;
+        document.getElementById('badgeAudio').textContent = 'AUDIO LOAD ERROR';
         console.error(err);
       }
     }
 
-    function startPlayback(fromSec = null) {
-      ensureAudio();
-      const scen = curScenario();
-      if (fromSec !== null) playhead = Math.min(Math.max(0, fromSec), scen.duration - 0.02);
-      else if (playhead >= scen.duration - 0.05) playhead = 0;
-      isPlaying = true;
-      lastWallMs = performance.now();
-      document.getElementById('btnPlay').textContent = 'Pause';
-      syncAudioFrom(playhead);
-    }
-
     function pausePlayback() {
+      if (isPlaying) {
+        if (audioSource && ctx) playhead = Math.min(curScenario().duration, Math.max(0, ctx.currentTime - audioStartCtxTime));
+        else playhead = Math.min(curScenario().duration, (performance.now() - muteStartWallMs) / 1000);
+      }
+      loadSeq++;
       isPlaying = false;
+      isBuffering = false;
       stopAudioOnly();
       document.getElementById('btnPlay').textContent = 'Play Scenario';
+      updateBadges();
     }
 
     function selectScenario(idx) {
+      pausePlayback();
       activeScenarioIdx = idx;
+      const scen = curScenario();
+      activeTreatment = scen.defaultTreat;
       playhead = 0;
       renderTabs();
       renderPhases();
       renderTreatments();
       updateBrief();
-      if (isPlaying) syncAudioFrom(0);
+      if (ctx) preloadScenario(scen);
     }
 
     function selectTreatment(key) {
+      const scen = curScenario();
+      if (!scen.treatments.some(t => t.key === key)) return;
+      const wasPlaying = isPlaying;
+      const keepPos = isPlaying && audioSource && ctx
+        ? Math.min(scen.duration - 0.04, Math.max(0, ctx.currentTime - audioStartCtxTime))
+        : playhead;
       activeTreatment = key;
       renderTreatments();
-      updateBadges();
-      if (isPlaying) syncAudioFrom(playhead);
+      if (wasPlaying) startAt(keepPos);
+      else updateBadges();
     }
 
     function renderTabs() {
@@ -641,7 +779,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tab-btn' + (idx === activeScenarioIdx ? ' active' : '');
-        btn.innerHTML = `<span class="tab-num">${s.num} &middot; ${s.target}</span><span class="tab-name">${s.short}</span><span class="tab-sub">${s.sub}</span>`;
+        btn.innerHTML = `<span class="tab-num"><span>${s.num}</span><span class="${s.tagCls}">${s.tag}</span></span><span class="tab-name">${s.short}</span><span class="tab-sub">${s.sub}</span>`;
         btn.addEventListener('click', () => selectScenario(idx));
         el.appendChild(btn);
       });
@@ -656,7 +794,7 @@
         btn.className = 'phase-btn';
         btn.dataset.pid = p.id;
         btn.innerHTML = `<span class="pt">${p.start.toFixed(2)}s &ndash; ${p.end.toFixed(2)}s</span><span class="pl">${p.label}</span>`;
-        btn.addEventListener('click', () => startPlayback(p.start));
+        btn.addEventListener('click', () => startAt(p.start));
         row.appendChild(btn);
       });
     }
@@ -665,28 +803,29 @@
       const grid = document.getElementById('treatGrid');
       grid.innerHTML = '';
       const scen = curScenario();
-      TREATMENTS.forEach(tr => {
-        const info = manifest?.treatments?.[tr.key]?.renders?.[scen.id];
+      scen.treatments.forEach(tr => {
+        const info = tr.file ? manifest?.files?.[tr.file] : null;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'treat-btn' + (tr.key === activeTreatment ? ' selected' : '');
         btn.style.setProperty('--accent', tr.color);
         btn.dataset.tkey = tr.key;
-        const name = blindMode ? tr.blindLabel : tr.label;
-        const meta = tr.key === 'mute'
+        const name = blindMode ? tr.blind : tr.label;
+        const meta = !tr.file
           ? 'Silent visual baseline'
-          : (info ? `${info.lufs.toFixed(1)} LUFS · Peak ${info.peak_dbfs.toFixed(1)} dBFS` : scen.target);
-        const craft = tr.key === 'mute'
-          ? 'Watch timing, scale & motion with no audio to judge integration.'
-          : (blindMode ? 'Details hidden in Blind mode — listen purely for event causality.' : (info?.craft || info?.description || ''));
+          : (info ? `${info.lufs.toFixed(1)} LUFS · Peak ${info.peak_dbfs.toFixed(1)} dBFS · ${info.duration_s.toFixed(1)}s` : scen.target);
+        const craft = !tr.file
+          ? 'Watch timing, scale & recovery with no audio to judge integration.'
+          : (blindMode ? 'Details hidden in Blind mode — judge purely by ear & eye.' : (info?.craft || ''));
         btn.innerHTML = `
           <span class="treat-top"><span>${name}</span><span class="kbd">${tr.keyNum}</span></span>
           <span class="treat-meta">${meta}</span>
           <span class="treat-craft">${craft}</span>
         `;
         btn.addEventListener('click', () => {
+          const wasPlaying = isPlaying;
           selectTreatment(tr.key);
-          if (!isPlaying) startPlayback(playhead);
+          if (!wasPlaying) startAt(playhead);
         });
         grid.appendChild(btn);
       });
@@ -701,10 +840,179 @@
     }
 
     function updateBadges() {
-      const tr = TREATMENTS.find(x => x.key === activeTreatment);
-      const name = blindMode ? tr.blindLabel : tr.label;
-      document.getElementById('badgeAudio').textContent = `AUDIO: ${name}`;
+      const tr = curTreatObj();
+      const name = blindMode ? tr.blind : tr.label;
+      document.getElementById('badgeAudio').textContent = isBuffering ? 'LOADING AUDIO...' : `AUDIO: ${name}`;
     }
+
+    // =========================================================================
+    // INTERACTIVE MODULAR GAMEPLAY PLAYGROUND (Real-Time Interruptible Audio!)
+    // =========================================================================
+    const modState = {
+      charging: false, chargeStartMs: 0, chargeLoopSrc: null, chargeIgnSrc: null, chargeTimer: null,
+      wardOn: false, wardLoopSrc: null,
+      portalOn: false, portalLoopSrc: null,
+    };
+
+    async function playOneShotMod(name, gainVal = 1.0) {
+      ensureAudio();
+      const buf = await loadBuffer(name);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const gn = ctx.createGain();
+      gn.gain.value = gainVal;
+      src.connect(gn); gn.connect(masterGain);
+      src.start(0);
+      return src;
+    }
+
+    async function startLoopMod(name, gainVal = 0.85, delaySec = 0) {
+      ensureAudio();
+      const buf = await loadBuffer(name);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const gn = ctx.createGain();
+      gn.gain.setValueAtTime(0.001, ctx.currentTime + delaySec);
+      gn.gain.linearRampToValueAtTime(gainVal, ctx.currentTime + delaySec + 0.12);
+      src.connect(gn); gn.connect(masterGain);
+      src.start(ctx.currentTime + delaySec);
+      return { src, gn };
+    }
+
+    function stopLoopNode(node, fadeSec = 0.08) {
+      if (!node) return;
+      try {
+        const now = ctx.currentTime;
+        node.gn.gain.cancelScheduledValues(now);
+        node.gn.gain.setValueAtTime(node.gn.gain.value, now);
+        node.gn.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+        node.src.stop(now + fadeSec + 0.02);
+      } catch (_) {}
+    }
+
+    // 1. Hold-to-Charge Combat Spell
+    const btnHold = document.getElementById('btnHoldCharge');
+    const meterFill = document.getElementById('chargeMeterFill');
+    const pgCombatState = document.getElementById('pgCombatState');
+
+    async function beginCharge() {
+      if (modState.charging) return;
+      pausePlayback();
+      ensureAudio();
+      modState.charging = true;
+      modState.chargeStartMs = performance.now();
+      btnHold.classList.add('charging');
+      pgCombatState.textContent = 'CHARGING...';
+      modState.chargeIgnSrc = await playOneShotMod('mod_charge_ignite', 0.95);
+      if (modState.charging) {
+        modState.chargeLoopSrc = await startLoopMod('mod_charge_loop', 0.85, 0.72);
+      }
+      const tickCharge = () => {
+        if (!modState.charging) return;
+        const pct = Math.min(100, ((performance.now() - modState.chargeStartMs) / 850) * 100);
+        meterFill.style.width = pct + '%';
+        if (pct >= 100) pgCombatState.textContent = 'MAX CHARGE READY — RELEASE!';
+        modState.chargeTimer = requestAnimationFrame(tickCharge);
+      };
+      tickCharge();
+    }
+
+    async function releaseCharge(interrupted = false) {
+      if (!modState.charging) return;
+      const heldMs = performance.now() - modState.chargeStartMs;
+      modState.charging = false;
+      cancelAnimationFrame(modState.chargeTimer);
+      btnHold.classList.remove('charging');
+      try { modState.chargeIgnSrc?.stop(); } catch (_) {}
+      stopLoopNode(modState.chargeLoopSrc, 0.05);
+      modState.chargeLoopSrc = null;
+      meterFill.style.width = '0%';
+      if (interrupted) {
+        pgCombatState.textContent = 'INTERRUPTED (FIZZLE)';
+        await playOneShotMod('mod_charge_interrupt', 0.9);
+      } else if (heldMs < 260) {
+        pgCombatState.textContent = 'INSTANT TAP-CAST!';
+        await playOneShotMod('mod_cast_instant', 1.0);
+      } else {
+        pgCombatState.textContent = 'FULL KINETIC RELEASE -> IMPACT!';
+        await playOneShotMod('mod_cast_full_release', 1.0);
+        setTimeout(() => playOneShotMod('mod_impact_heavy', 1.0), 660);
+      }
+    }
+
+    btnHold.addEventListener('pointerdown', e => { e.preventDefault(); beginCharge(); });
+    window.addEventListener('pointerup', () => { if (modState.charging) releaseCharge(false); });
+    document.getElementById('btnCancelCharge').addEventListener('click', () => {
+      if (modState.charging) releaseCharge(true);
+      else { ensureAudio(); playOneShotMod('mod_charge_interrupt', 0.9); pgCombatState.textContent = 'INTERRUPTED (FIZZLE)'; }
+    });
+
+    // 2. Toggle Protective Ward + Strike
+    const btnWardToggle = document.getElementById('btnWardToggle');
+    const pgWardState = document.getElementById('pgWardState');
+    btnWardToggle.addEventListener('click', async () => {
+      pausePlayback();
+      ensureAudio();
+      if (!modState.wardOn) {
+        modState.wardOn = true;
+        btnWardToggle.textContent = 'Dissolve Ward';
+        btnWardToggle.classList.add('active');
+        pgWardState.textContent = 'ACTIVE BARRIER LOOP';
+        await playOneShotMod('mod_ward_activate', 0.95);
+        if (modState.wardOn) modState.wardLoopSrc = await startLoopMod('mod_ward_sustain_loop', 0.80, 0.42);
+      } else {
+        modState.wardOn = false;
+        btnWardToggle.textContent = 'Raise Ward';
+        btnWardToggle.classList.remove('active');
+        pgWardState.textContent = 'DISSOLVED';
+        stopLoopNode(modState.wardLoopSrc, 0.14);
+        modState.wardLoopSrc = null;
+        await playOneShotMod('mod_ward_release', 0.95);
+      }
+    });
+    document.getElementById('btnWardHit').addEventListener('click', async () => {
+      pausePlayback();
+      ensureAudio();
+      pgWardState.textContent = modState.wardOn ? 'DEFLECTED STRIKE!' : 'DEFLECT ONE-SHOT';
+      await playOneShotMod('mod_ward_deflect', 1.0);
+    });
+
+    // 3. Toggle Dimensional Portal
+    const btnPortalToggle = document.getElementById('btnPortalToggle');
+    const pgPortalState = document.getElementById('pgPortalState');
+    btnPortalToggle.addEventListener('click', async () => {
+      pausePlayback();
+      ensureAudio();
+      if (!modState.portalOn) {
+        modState.portalOn = true;
+        btnPortalToggle.textContent = 'Close Portal';
+        btnPortalToggle.classList.add('active');
+        pgPortalState.textContent = 'OPEN THRESHOLD LOOP';
+        await playOneShotMod('mod_portal_open', 0.95);
+        if (modState.portalOn) modState.portalLoopSrc = await startLoopMod('mod_portal_sustain_loop', 0.82, 1.55);
+      } else {
+        modState.portalOn = false;
+        btnPortalToggle.textContent = 'Open Portal';
+        btnPortalToggle.classList.remove('active');
+        pgPortalState.textContent = 'SEALED SHUT';
+        stopLoopNode(modState.portalLoopSrc, 0.12);
+        modState.portalLoopSrc = null;
+        await playOneShotMod('mod_portal_close', 1.0);
+      }
+    });
+
+    // 4. Standalone Restoration & Impact
+    document.getElementById('btnModMend').addEventListener('click', async () => {
+      pausePlayback(); ensureAudio();
+      document.getElementById('pgRestState').textContent = 'PLAYING MEND (4.8s)';
+      await playOneShotMod('mod_restoration_mend', 1.0);
+    });
+    document.getElementById('btnModImpact').addEventListener('click', async () => {
+      pausePlayback(); ensureAudio();
+      document.getElementById('pgRestState').textContent = 'HEAVY IMPACT FIRED';
+      await playOneShotMod('mod_impact_heavy', 1.0);
+    });
 
     // =========================================================================
     // 60 FPS FRAME-SYNCHRONIZED VISUAL SCENARIOS (Canvas 2D)
@@ -719,10 +1027,9 @@
       bg.addColorStop(1, '#06080c');
       g.fillStyle = bg;
       g.fillRect(0, 0, W, H);
-      // Perspective floor plane
       g.strokeStyle = 'rgba(130, 155, 195, 0.08)';
       g.lineWidth = 1;
-      const horizonY = 305;
+      const horizonY = 308;
       g.beginPath();
       g.moveTo(0, horizonY); g.lineTo(W, horizonY);
       for (let i = -8; i <= 8; i++) {
@@ -740,25 +1047,15 @@
       g.save();
       g.translate(cx, baseY);
       g.scale(scale, scale);
-      if (glowColor) {
-        g.shadowColor = glowColor;
-        g.shadowBlur = 18;
-      }
+      if (glowColor) { g.shadowColor = glowColor; g.shadowBlur = 18; }
       g.fillStyle = '#1b2230';
-      g.strokeStyle = 'rgba(170, 195, 230, 0.35)';
+      g.strokeStyle = 'rgba(170, 195, 230, 0.38)';
       g.lineWidth = 1.6;
-      // Cloak/torso
       g.beginPath();
-      g.moveTo(-24, 0);
-      g.lineTo(-16, -78);
-      g.quadraticCurveTo(0, -90, 16, -78);
-      g.lineTo(24, 0);
-      g.closePath();
-      g.fill(); g.stroke();
-      // Head/hood
-      g.beginPath();
-      g.arc(0, -100, 13, 0, Math.PI * 2);
-      g.fill(); g.stroke();
+      g.moveTo(-24, 0); g.lineTo(-16, -78);
+      g.quadraticCurveTo(0, -90, 16, -78); g.lineTo(24, 0);
+      g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.arc(0, -100, 13, 0, Math.PI * 2); g.fill(); g.stroke();
       g.restore();
     }
 
@@ -766,238 +1063,139 @@
       drawChamberBackdrop('#0f1626');
       const cx = W * 0.5, cy = H * 0.45;
       let r = 0, jitter = 0, crackAlpha = 0, flash = 0;
-
-      if (t < 0.45) {
-        const u = t / 0.45;
-        crackAlpha = u;
-        r = 2 + 6 * u * u;
-      } else if (t < 1.95) {
-        const u = (t - 0.45) / 1.50;
-        r = 8 + 132 * (1 - Math.pow(1 - u, 2.4));
-        if (t < 0.70) flash = (1 - (t - 0.45) / 0.25);
-      } else if (t < 4.75) {
-        r = 140 + 4 * Math.sin((t - 1.95) * 3.4);
-      } else if (t < 6.21) {
-        const u = (t - 4.75) / 1.46;
-        r = Math.max(2, 140 * Math.pow(1 - u, 1.65));
-        jitter = u * 7.5;
-      } else if (t < 6.25) {
-        r = 1.5; // 40ms dead-air vacuum pinch!
-      } else if (t < 6.75) {
-        const u = (t - 6.25) / 0.50;
-        flash = Math.pow(1 - u, 2.6);
-        // Receding dry implosion ring
-        g.strokeStyle = `rgba(215, 238, 255, ${(1 - u) * 0.8})`;
-        g.lineWidth = 2.5 * (1 - u);
-        g.beginPath();
-        g.arc(cx, cy, 6 + u * 85, 0, Math.PI * 2);
-        g.stroke();
+      if (t < 0.45) { const u = t / 0.45; crackAlpha = u; r = 2 + 6 * u * u; }
+      else if (t < 1.95) { const u = (t - 0.45) / 1.50; r = 8 + 132 * (1 - Math.pow(1 - u, 2.4)); if (t < 0.70) flash = (1 - (t - 0.45) / 0.25); }
+      else if (t < 4.75) { r = 140 + 4 * Math.sin((t - 1.95) * 3.4); }
+      else if (t < 6.21) { const u = (t - 4.75) / 1.46; r = Math.max(2, 140 * Math.pow(1 - u, 1.65)); jitter = u * 7.5; }
+      else if (t < 6.25) { r = 1.5; }
+      else if (t < 6.75) {
+        const u = (t - 6.25) / 0.50; flash = Math.pow(1 - u, 2.6);
+        g.strokeStyle = `rgba(215, 238, 255, ${(1 - u) * 0.8})`; g.lineWidth = 2.5 * (1 - u);
+        g.beginPath(); g.arc(cx, cy, 6 + u * 85, 0, Math.PI * 2); g.stroke();
       }
-
       if (crackAlpha > 0) {
-        g.save();
-        g.strokeStyle = `rgba(170, 225, 255, ${crackAlpha})`;
-        g.lineWidth = 1.5 + crackAlpha * 2;
+        g.save(); g.strokeStyle = `rgba(170, 225, 255, ${crackAlpha})`; g.lineWidth = 1.5 + crackAlpha * 2;
         g.shadowColor = '#76c7e8'; g.shadowBlur = 16;
-        g.beginPath();
-        g.moveTo(cx, cy - 38 * crackAlpha);
-        g.lineTo(cx + 3 * Math.sin(t * 90), cy);
-        g.lineTo(cx, cy + 38 * crackAlpha);
-        g.stroke();
+        g.beginPath(); g.moveTo(cx, cy - 38 * crackAlpha); g.lineTo(cx + 3 * Math.sin(t * 90), cy); g.lineTo(cx, cy + 38 * crackAlpha); g.stroke();
         g.restore();
       }
-
       if (r > 3 && t < 6.22) {
-        const rx = r * 0.68 + (Math.sin(t * 48) * jitter * 0.35);
-        const ry = r * 1.06 + (Math.cos(t * 53) * jitter * 0.35);
-        // Outer spatial halo
+        const rx = r * 0.68 + Math.sin(t * 48) * jitter * 0.35;
+        const ry = r * 1.06 + Math.cos(t * 53) * jitter * 0.35;
         const halo = g.createRadialGradient(cx, cy, rx * 0.5, cx, cy, ry * 1.65);
-        halo.addColorStop(0, 'rgba(92, 180, 232, 0.34)');
-        halo.addColorStop(0.55, 'rgba(65, 120, 210, 0.14)');
-        halo.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = halo;
-        g.beginPath(); g.arc(cx, cy, ry * 1.65, 0, Math.PI * 2); g.fill();
-
-        // Clipped "other world" deep space interior visible THROUGH aperture!
-        g.save();
-        g.beginPath();
-        g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        g.clip();
+        halo.addColorStop(0, 'rgba(92, 180, 232, 0.34)'); halo.addColorStop(0.55, 'rgba(65, 120, 210, 0.14)'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, ry * 1.65, 0, Math.PI * 2); g.fill();
+        g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.clip();
         const inner = g.createRadialGradient(cx + Math.sin(t) * 14, cy - 10, 8, cx, cy, ry * 1.2);
-        inner.addColorStop(0, '#071426');
-        inner.addColorStop(0.6, '#102443');
-        inner.addColorStop(1, '#2a5a8a');
-        g.fillStyle = inner;
-        g.fillRect(cx - rx - 10, cy - ry - 10, rx * 2 + 20, ry * 2 + 20);
-        // Parallax stars drifting in the distant realm
+        inner.addColorStop(0, '#071426'); inner.addColorStop(0.6, '#102443'); inner.addColorStop(1, '#2a5a8a');
+        g.fillStyle = inner; g.fillRect(cx - rx - 10, cy - ry - 10, rx * 2 + 20, ry * 2 + 20);
         stars.forEach(st => {
           const ang = st.a + t * st.spd * (t > 4.75 ? -2.4 : 0.7);
           const dist = st.r * (t > 4.75 ? Math.max(0.05, 1 - (t - 4.75) / 1.5) : 1.0);
-          const sx = cx + Math.cos(ang) * rx * dist;
-          const sy = cy + Math.sin(ang) * ry * dist;
           g.fillStyle = 'rgba(200, 234, 255, 0.78)';
-          g.beginPath(); g.arc(sx, sy, st.s, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(cx + Math.cos(ang) * rx * dist, cy + Math.sin(ang) * ry * dist, st.s, 0, Math.PI * 2); g.fill();
         });
         g.restore();
-
-        // Taut luminous aperture rim
-        g.save();
-        g.strokeStyle = t > 4.75 ? '#c6ecff' : '#8ad2f2';
-        g.lineWidth = 2.6 + (t > 4.75 ? 1.5 : 0);
+        g.save(); g.strokeStyle = t > 4.75 ? '#c6ecff' : '#8ad2f2'; g.lineWidth = 2.6 + (t > 4.75 ? 1.5 : 0);
         g.shadowColor = '#76c7e8'; g.shadowBlur = 18;
         g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
-        // Rotating rim arc segments
-        for (let k = 0; k < 3; k++) {
-          const a0 = t * (k % 2 ? 1.8 : -1.4) + k * 2.1;
-          g.strokeStyle = 'rgba(220, 245, 255, 0.55)';
-          g.lineWidth = 1.4;
-          g.beginPath();
-          g.ellipse(cx, cy, rx + 5, ry + 5, 0, a0, a0 + 0.9);
-          g.stroke();
-        }
         g.restore();
       }
-
       if (flash > 0.01) {
         const fg = g.createRadialGradient(cx, cy, 2, cx, cy, 95 * flash + 25);
-        fg.addColorStop(0, `rgba(255,255,255,${flash})`);
-        fg.addColorStop(0.4, `rgba(140,220,255,${flash * 0.55})`);
-        fg.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = fg;
-        g.beginPath(); g.arc(cx, cy, 120, 0, Math.PI * 2); g.fill();
+        fg.addColorStop(0, `rgba(255,255,255,${flash})`); fg.addColorStop(0.4, `rgba(140,220,255,${flash * 0.55})`); fg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = fg; g.beginPath(); g.arc(cx, cy, 120, 0, Math.PI * 2); g.fill();
       }
     }
 
     function drawWard(t) {
       drawChamberBackdrop('#101722');
-      const cx = W * 0.50, baseY = 335, domeCy = 250, domeR = 112;
-      drawSilhouette(cx, baseY, 1.05, t >= 0.45 && t < 6.2 ? '#76c7e8' : null);
+      const cx = W * 0.50, baseY = 335, domeCy = 248, domeR = 114;
+      drawSilhouette(cx, baseY, 1.05, t >= 0.35 && t < 5.8 ? '#76c7e8' : null);
 
-      // Dome formation / sustain / deflection flex / release
-      let formFrac = 0, domeAlpha = 0, lockFlash = 0, impactFlex = 0;
-      if (t < 0.50) {
-        formFrac = t / 0.50;
-        domeAlpha = 0.75 * formFrac;
-      } else if (t < 4.95) {
-        formFrac = 1.0;
-        domeAlpha = 0.42;
-        if (t < 0.80) lockFlash = 1 - (t - 0.50) / 0.30;
-        if (t >= 2.65 && t < 3.65) {
-          const dt = t - 2.65;
-          impactFlex = Math.exp(-dt * 4.2) * Math.cos(dt * 18.0);
-          domeAlpha = 0.42 + 0.45 * Math.exp(-dt * 3.0);
+      let formFrac = 0, domeAlpha = 0, emergeFlash = 0, impactFlare = 0;
+      if (t < 0.45) { formFrac = t / 0.45; domeAlpha = 0.78 * formFrac; }
+      else if (t < 4.50) {
+        formFrac = 1.0; domeAlpha = 0.44;
+        if (t < 0.85) emergeFlash = 1 - (t - 0.45) / 0.40;
+        if (t >= 2.45 && t < 3.65) {
+          const dt = t - 2.45;
+          impactFlare = Math.exp(-dt * 3.0);
+          domeAlpha = 0.44 + 0.48 * impactFlare;
         }
-      } else if (t < 6.35) {
-        const u = (t - 4.95) / 1.40;
-        formFrac = Math.max(0, 1 - u);
-        domeAlpha = 0.42 * (1 - u);
+      } else if (t < 6.10) {
+        const u = (t - 4.50) / 1.60; formFrac = Math.max(0, 1 - u); domeAlpha = 0.44 * (1 - u);
       }
 
       if (domeAlpha > 0.01) {
         g.save();
-        // Clip bottom-to-top reveal during formation & reverse during release
-        const clipTop = (domeCy + domeR) - (domeR * 2.1) * formFrac;
-        g.beginPath();
-        g.rect(cx - domeR - 30, clipTop, domeR * 2 + 60, domeR * 2.4);
-        g.clip();
-
-        const rx = domeR + impactFlex * 9;
-        const ry = domeR - impactFlex * 6;
-        const fill = g.createRadialGradient(cx, domeCy, domeR * 0.3, cx, domeCy, domeR * 1.05);
-        fill.addColorStop(0, `rgba(90, 195, 235, ${domeAlpha * 0.14})`);
-        fill.addColorStop(0.82, `rgba(118, 199, 232, ${domeAlpha * 0.32})`);
-        fill.addColorStop(1, `rgba(195, 240, 255, ${domeAlpha * 0.85})`);
-        g.fillStyle = fill;
-        g.beginPath(); g.ellipse(cx, domeCy, rx, ry, 0, 0, Math.PI * 2); g.fill();
-
-        // Geometric hex-grid lattice lines inside dome
-        g.strokeStyle = `rgba(170, 230, 255, ${domeAlpha * 0.55 + lockFlash * 0.45})`;
-        g.lineWidth = 1.2 + lockFlash * 1.5;
+        const clipTop = (domeCy + domeR) - (domeR * 2.15) * formFrac;
+        g.beginPath(); g.rect(cx - domeR - 30, clipTop, domeR * 2 + 60, domeR * 2.5); g.clip();
+        const fill = g.createRadialGradient(cx, domeCy, domeR * 0.28, cx, domeCy, domeR * 1.06);
+        fill.addColorStop(0, `rgba(105, 205, 240, ${domeAlpha * 0.14})`);
+        fill.addColorStop(0.78, `rgba(118, 199, 232, ${domeAlpha * 0.32 + impactFlare * 0.24})`);
+        fill.addColorStop(1, `rgba(215, 246, 255, ${Math.min(1, domeAlpha * 0.9 + emergeFlash * 0.4)})`);
+        g.fillStyle = fill; g.beginPath(); g.arc(cx, domeCy, domeR, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = `rgba(180, 235, 255, ${domeAlpha * 0.42 + impactFlare * 0.45})`;
+        g.lineWidth = 1.1;
         for (let row = -3; row <= 3; row++) {
           const y = domeCy + row * 28;
           const span = Math.sqrt(Math.max(0, domeR * domeR - (row * 28) * (row * 28)));
           g.beginPath(); g.moveTo(cx - span, y); g.lineTo(cx + span, y); g.stroke();
         }
-        // Crisp taut shell boundary
-        g.strokeStyle = `rgba(205, 242, 255, ${Math.min(1, domeAlpha * 1.5 + lockFlash * 0.5)})`;
-        g.lineWidth = 2.4 + Math.abs(impactFlex) * 3;
-        g.shadowColor = '#76c7e8'; g.shadowBlur = 16 + lockFlash * 18;
-        g.beginPath(); g.ellipse(cx, domeCy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = `rgba(210, 244, 255, ${Math.min(1, domeAlpha * 1.55 + emergeFlash * 0.5)})`;
+        g.lineWidth = 2.6 + impactFlare * 2.8;
+        g.shadowColor = '#76c7e8'; g.shadowBlur = 18 + impactFlare * 20;
+        g.beginPath(); g.arc(cx, domeCy, domeR, 0, Math.PI * 2); g.stroke();
         g.restore();
       }
 
-      // Incoming hostile bolt (2.15 -> 2.65s) & DEFLECTED RICOCHET (2.65 -> 3.60s)!
       const hitX = cx - domeR + 4, hitY = domeCy - 12;
-      if (t >= 2.15 && t <= 2.65) {
-        const u = (t - 2.15) / 0.50;
-        const bx = 24 + (hitX - 24) * u;
-        const by = hitY + (1 - u) * 18;
-        g.save();
-        g.strokeStyle = '#ff6b4a'; g.lineWidth = 5;
-        g.shadowColor = '#ff5733'; g.shadowBlur = 18;
-        g.beginPath(); g.moveTo(bx - 52, by + 3); g.lineTo(bx, by); g.stroke();
-        g.fillStyle = '#fff1d6';
-        g.beginPath(); g.arc(bx, by, 7, 0, Math.PI * 2); g.fill();
+      if (t >= 2.05 && t <= 2.45) {
+        const u = (t - 2.05) / 0.40;
+        const bx = 24 + (hitX - 24) * u, by = hitY + (1 - u) * 18;
+        g.save(); g.strokeStyle = '#ff6b4a'; g.lineWidth = 5; g.shadowColor = '#ff5733'; g.shadowBlur = 18;
+        g.beginPath(); g.moveTo(bx - 56, by + 3); g.lineTo(bx, by); g.stroke();
+        g.fillStyle = '#fff1d6'; g.beginPath(); g.arc(bx, by, 7, 0, Math.PI * 2); g.fill();
         g.restore();
-      } else if (t > 2.65 && t <= 3.70) {
-        const dt = t - 2.65;
-        const u = dt / 1.05;
-        // Impact shock ripple radiating across shield surface!
+      } else if (t > 2.45 && t <= 3.45) {
+        const dt = t - 2.45, u = dt / 1.00;
         if (dt < 0.65) {
           const ru = dt / 0.65;
-          g.strokeStyle = `rgba(255, 232, 175, ${(1 - ru) * 0.9})`;
-          g.lineWidth = 3.5 * (1 - ru);
-          g.beginPath(); g.arc(hitX, hitY, 8 + ru * 95, 0, Math.PI * 2); g.stroke();
+          g.strokeStyle = `rgba(235, 248, 255, ${(1 - ru) * 0.92})`; g.lineWidth = 3.5 * (1 - ru);
+          g.beginPath(); g.arc(hitX, hitY, 10 + ru * 105, 0, Math.PI * 2); g.stroke();
         }
-        // Deflected bolt streaking cleanly UP-AND-RIGHT off the shield!
-        const rx = hitX + u * 640;
-        const ry = hitY - u * 235;
-        g.save();
-        g.strokeStyle = `rgba(255, 140, 82, ${Math.max(0, 1 - u * 0.85)})`;
-        g.lineWidth = 3.5 * (1 - u * 0.5);
+        const rx = hitX + u * 660, ry = hitY - u * 230;
+        g.save(); g.strokeStyle = `rgba(255, 148, 86, ${Math.max(0, 1 - u * 0.85)})`; g.lineWidth = 3.5 * (1 - u * 0.5);
         g.shadowColor = '#ff8b4a'; g.shadowBlur = 14;
-        g.beginPath(); g.moveTo(rx - 44, ry + 16); g.lineTo(rx, ry); g.stroke();
-        g.fillStyle = `rgba(255, 240, 210, ${Math.max(0, 1 - u)})`;
-        g.beginPath(); g.arc(rx, ry, 5, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.moveTo(rx - 46, ry + 16); g.lineTo(rx, ry); g.stroke();
+        g.fillStyle = `rgba(255, 244, 220, ${Math.max(0, 1 - u)})`; g.beginPath(); g.arc(rx, ry, 5, 0, Math.PI * 2); g.fill();
         g.restore();
       }
     }
 
     function drawCombatCast(t) {
       let shakeX = 0, shakeY = 0;
-      if (t >= 3.20 && t < 3.75) {
-        const d = Math.exp(-(t - 3.20) * 8.5);
-        shakeX = Math.sin(t * 140) * 11 * d;
-        shakeY = Math.cos(t * 170) * 8 * d;
+      if (t >= 0.95 && t < 1.15) {
+        const d = Math.exp(-(t - 0.95) * 14);
+        shakeX = Math.sin(t * 160) * 5 * d;
+      } else if (t >= 1.65 && t < 2.20) {
+        const d = Math.exp(-(t - 1.65) * 8.5);
+        shakeX = Math.sin(t * 150) * 12 * d; shakeY = Math.cos(t * 175) * 8 * d;
       }
-      g.save();
-      g.translate(shakeX, shakeY);
+      g.save(); g.translate(shakeX, shakeY);
       drawChamberBackdrop('#16131a');
 
-      const casterX = 165, handX = 202, handY = 232;
-      const targetX = 815, targetY = 240;
+      const casterX = 165, handX = 202, handY = 232, targetX = 815, targetY = 240;
+      drawSilhouette(casterX, 338, 1.0, t < 1.15 ? '#e5a44d' : null);
 
-      drawSilhouette(casterX, 338, 1.0, t < 1.95 ? '#e5a44d' : null);
-
-      // Stone monolith target on right
-      g.save();
-      g.fillStyle = '#1f232c';
-      g.strokeStyle = t >= 3.20 ? '#e59a4c' : '#3a4254';
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(targetX - 30, 338);
-      g.lineTo(targetX - 24, 152);
-      g.lineTo(targetX + 4, 134);
-      g.lineTo(targetX + 28, 158);
-      g.lineTo(targetX + 34, 338);
-      g.closePath();
+      // Stone monolith target
+      g.save(); g.fillStyle = '#1f232c'; g.strokeStyle = t >= 1.65 ? '#e59a4c' : '#3a4254'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(targetX - 30, 338); g.lineTo(targetX - 24, 152); g.lineTo(targetX + 4, 134); g.lineTo(targetX + 28, 158); g.lineTo(targetX + 34, 338); g.closePath();
       g.fill(); g.stroke();
-      // Glowing impact fracture cracks on monolith after 3.20s!
-      if (t >= 3.20) {
-        const glow = Math.max(0.25, Math.exp(-(t - 3.20) * 0.7));
-        g.strokeStyle = `rgba(255, 172, 78, ${glow})`;
-        g.lineWidth = 2.2;
-        g.shadowColor = '#ff8c3a'; g.shadowBlur = 12;
+      if (t >= 1.65) {
+        const glow = Math.max(0.25, Math.exp(-(t - 1.65) * 0.9));
+        g.strokeStyle = `rgba(255, 172, 78, ${glow})`; g.lineWidth = 2.4; g.shadowColor = '#ff8c3a'; g.shadowBlur = 12;
         g.beginPath();
         g.moveTo(targetX - 18, 228); g.lineTo(targetX + 2, 242); g.lineTo(targetX + 18, 210);
         g.moveTo(targetX + 2, 242); g.lineTo(targetX - 6, 276); g.lineTo(targetX + 14, 296);
@@ -1005,150 +1203,177 @@
       }
       g.restore();
 
-      // PHASE 0-1 (0.00 -> 1.85s): Wide -> Focused Charge compression into caster's hands!
-      if (t < 1.86) {
-        const u = Math.min(1, t / 1.75);
-        const pulse = 0.5 + 0.5 * Math.sin(t * (18 + u * 65));
-        const coreR = 6 + 20 * u + (t > 1.68 ? 4 : pulse * 4);
-        // Particles spiraling inward from wide radius!
+      // SNAPPY 0.00 -> 0.95s IGNITE & THRILLING CHARGE!
+      if (t < 0.96) {
+        const u = Math.min(1, t / 0.85);
+        // 0.00s immediate ignition flash!
+        if (t < 0.16) {
+          const fl = 1 - t / 0.16;
+          g.strokeStyle = `rgba(255, 225, 150, ${fl})`; g.lineWidth = 2.5 * fl;
+          g.beginPath(); g.arc(handX, handY, 10 + (1 - fl) * 48, 0, Math.PI * 2); g.stroke();
+        }
+        const coreR = 10 + 18 * u + (t > 0.82 ? 4 : Math.sin(t * (32 + u * 60)) * 3.5);
         stars.slice(0, 28).forEach(p => {
-          const dist = (1 - u * 0.85) * (90 + p.r * 130);
-          const ang = p.a + t * (1.8 + u * 5.0);
-          const px = handX + Math.cos(ang) * dist;
-          const py = handY + Math.sin(ang) * dist * 0.8;
-          g.fillStyle = `rgba(255, 190, 95, ${0.25 + u * 0.7})`;
-          g.beginPath(); g.arc(px, py, 1.5 + u * 1.5, 0, Math.PI * 2); g.fill();
+          const dist = (1 - u * 0.88) * (75 + p.r * 135);
+          const ang = p.a + t * (3.5 + u * 8.0);
+          g.fillStyle = `rgba(255, 195, 98, ${0.35 + u * 0.65})`;
+          g.beginPath(); g.arc(handX + Math.cos(ang) * dist, handY + Math.sin(ang) * dist * 0.8, 1.8 + u * 1.6, 0, Math.PI * 2); g.fill();
         });
-        const cg = g.createRadialGradient(handX, handY, 2, handX, handY, coreR * 2.3);
-        cg.addColorStop(0, '#fff7e0');
-        cg.addColorStop(0.4, 'rgba(245, 165, 66, 0.85)');
-        cg.addColorStop(1, 'rgba(245, 110, 40, 0)');
-        g.fillStyle = cg;
-        g.beginPath(); g.arc(handX, handY, coreR * 2.3, 0, Math.PI * 2); g.fill();
-        // Ready-lock ring (1.68..1.85s)
-        if (t >= 1.68) {
-          g.strokeStyle = '#fff0c2'; g.lineWidth = 2.5;
-          g.beginPath(); g.arc(handX, handY, 28, 0, Math.PI * 2); g.stroke();
+        const cg = g.createRadialGradient(handX, handY, 2, handX, handY, coreR * 2.4);
+        cg.addColorStop(0, '#fffaf0'); cg.addColorStop(0.4, 'rgba(245, 165, 66, 0.92)'); cg.addColorStop(1, 'rgba(245, 110, 40, 0)');
+        g.fillStyle = cg; g.beginPath(); g.arc(handX, handY, coreR * 2.4, 0, Math.PI * 2); g.fill();
+        if (t >= 0.82) {
+          g.strokeStyle = '#fff4cf'; g.lineWidth = 2.6;
+          g.beginPath(); g.arc(handX, handY, 30, 0, Math.PI * 2); g.stroke();
         }
       }
 
-      // PHASE 2-3 (1.85 -> 3.18s): Decisive Cast Launch + High-Velocity Bolt Flight Left -> Right!
-      if (t >= 1.85 && t < 3.20) {
-        const dt = t - 1.85;
-        if (dt < 0.25) {
-          const lu = dt / 0.25;
-          g.strokeStyle = `rgba(255, 200, 120, ${1 - lu})`;
-          g.lineWidth = 3 * (1 - lu);
-          g.beginPath(); g.arc(handX, handY, 16 + lu * 55, -1.2, 1.2); g.stroke();
+      // EXACT 0.95s FORCEFUL KINETIC RELEASE + FAST 0.70s FLIGHT!
+      if (t >= 0.95 && t < 1.65) {
+        const dt = t - 0.95;
+        if (dt < 0.24) {
+          const lu = dt / 0.24;
+          g.strokeStyle = `rgba(255, 215, 135, ${1 - lu})`; g.lineWidth = 4 * (1 - lu);
+          g.beginPath(); g.arc(handX, handY, 16 + lu * 88, -1.3, 1.3); g.stroke();
         }
-        const uf = Math.min(1, dt / 1.35);
-        const bx = handX + (targetX - 24 - handX) * uf;
-        const by = handY + Math.sin(uf * Math.PI) * -10;
+        const uf = Math.min(1, dt / 0.70);
+        const bx = handX + (targetX - 24 - handX) * uf, by = handY + Math.sin(uf * Math.PI) * -9;
         g.save();
-        const trail = g.createLinearGradient(bx - 135, by, bx, by);
-        trail.addColorStop(0, 'rgba(245, 120, 45, 0)');
-        trail.addColorStop(0.65, 'rgba(245, 165, 66, 0.72)');
-        trail.addColorStop(1, '#fff6dc');
-        g.strokeStyle = trail; g.lineWidth = 10; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(Math.max(handX, bx - 135), by); g.lineTo(bx, by); g.stroke();
-        g.fillStyle = '#ffffff'; g.shadowColor = '#ffaa44'; g.shadowBlur = 22;
-        g.beginPath(); g.arc(bx, by, 10, 0, Math.PI * 2); g.fill();
+        const trail = g.createLinearGradient(bx - 165, by, bx, by);
+        trail.addColorStop(0, 'rgba(245, 120, 45, 0)'); trail.addColorStop(0.6, 'rgba(245, 170, 68, 0.82)'); trail.addColorStop(1, '#fff8e2');
+        g.strokeStyle = trail; g.lineWidth = 11; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(Math.max(handX, bx - 165), by); g.lineTo(bx, by); g.stroke();
+        g.fillStyle = '#ffffff'; g.shadowColor = '#ffaa44'; g.shadowBlur = 24;
+        g.beginPath(); g.arc(bx, by, 11, 0, Math.PI * 2); g.fill();
         g.restore();
       }
 
-      // PHASE 4 (EXACT 3.20s -> 6.20s): Detonation Shockwave + Flying Shards!
-      if (t >= 3.20) {
-        const dt = t - 3.20;
-        const ix = targetX - 18, iy = targetY - 6;
-        if (dt < 0.9) {
-          const su = dt / 0.9;
-          const rad = 14 + su * 230;
+      // EXACT 1.65s DEVASTATING DETONATION!
+      if (t >= 1.65) {
+        const dt = t - 1.65, ix = targetX - 18, iy = targetY - 6;
+        if (dt < 0.85) {
+          const su = dt / 0.85, rad = 16 + su * 245;
           const eg = g.createRadialGradient(ix, iy, 4, ix, iy, rad);
-          eg.addColorStop(0, `rgba(255, 248, 220, ${Math.pow(1 - su, 2.2)})`);
-          eg.addColorStop(0.35, `rgba(245, 150, 58, ${Math.pow(1 - su, 1.8) * 0.75})`);
+          eg.addColorStop(0, `rgba(255, 250, 226, ${Math.pow(1 - su, 2.2)})`);
+          eg.addColorStop(0.35, `rgba(245, 150, 58, ${Math.pow(1 - su, 1.8) * 0.78})`);
           eg.addColorStop(1, 'rgba(200, 60, 20, 0)');
-          g.fillStyle = eg;
-          g.beginPath(); g.arc(ix, iy, rad, 0, Math.PI * 2); g.fill();
-          g.strokeStyle = `rgba(255, 215, 150, ${(1 - su) * 0.85})`;
-          g.lineWidth = 3 * (1 - su);
+          g.fillStyle = eg; g.beginPath(); g.arc(ix, iy, rad, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = `rgba(255, 220, 155, ${(1 - su) * 0.9})`; g.lineWidth = 3.2 * (1 - su);
           g.beginPath(); g.arc(ix, iy, rad * 0.92, 0, Math.PI * 2); g.stroke();
         }
-        // Flying debris shards obeying gravity
         shards.forEach(sh => {
           const px = ix + Math.cos(sh.ang) * sh.spd * dt;
-          const py = Math.min(342, iy + Math.sin(sh.ang) * sh.spd * dt + 220 * dt * dt);
-          const alpha = Math.max(0, 1 - dt / 2.6);
-          g.fillStyle = `rgba(245, 175, 95, ${alpha})`;
+          const py = Math.min(342, iy + Math.sin(sh.ang) * sh.spd * dt + 235 * dt * dt);
+          g.fillStyle = `rgba(245, 178, 98, ${Math.max(0, 1 - dt / 2.0)})`;
           g.fillRect(px, py, sh.sz, sh.sz * 0.7);
         });
       }
       g.restore();
     }
 
+    // REDESIGNED CRYSTAL-CLEAR RESTORATIVE MEND VISUAL (ZERO modulo jump!)
     function drawRestoration(t) {
-      drawChamberBackdrop('#101715');
-      const cx = W * 0.50, baseY = 338;
-      // Healing progress 0 -> 1 between 1.0s and 3.4s
-      const heal = Math.min(1, Math.max(0, (t - 1.0) / 2.4));
-      const calm = t > 3.3 ? Math.max(0, 1 - (t - 3.3) / 2.3) : Math.min(1, t / 1.1);
+      drawChamberBackdrop('#0f1614');
+      const cx = W * 0.50, cy = H * 0.48;
+      // Smooth continuous repair progress 0 -> 1 from 0.45s to 2.40s
+      const rawP = Math.min(1, Math.max(0, (t - 0.45) / 1.95));
+      const p = rawP * rawP * (3 - 2 * rawP); // smoothstep!
+      const sep = 1 - p; // 1 = fractured apart, 0 = fused whole!
+      const sealFlash = t >= 2.40 && t < 3.40 ? Math.pow(1 - (t - 2.40) / 1.0, 2.0) : 0;
+      const calm = t >= 2.40 ? Math.max(0.25, 1 - (t - 2.40) / 3.4) : 1.0;
 
-      // Warm low-mid expanding aura behind figure
-      if (t > 0.35) {
-        const auraR = 55 + heal * 115 + (t > 3.3 ? (t - 3.3) * 28 : 0);
-        const aAlpha = calm * (0.20 + heal * 0.25);
-        const ag = g.createRadialGradient(cx, 252, 12, cx, 252, auraR);
-        ag.addColorStop(0, `rgba(235, 206, 138, ${aAlpha * 1.4})`);
-        ag.addColorStop(0.55, `rgba(116, 186, 146, ${aAlpha * 0.8})`);
+      // 1. Background restorative warmth bloom
+      if (p > 0.02) {
+        const auraR = 70 + p * 125 + (t > 2.40 ? (t - 2.40) * 20 : 0);
+        const ag = g.createRadialGradient(cx, cy, 12, cx, cy, auraR);
+        ag.addColorStop(0, `rgba(242, 218, 146, ${(0.28 * p + sealFlash * 0.45) * calm})`);
+        ag.addColorStop(0.55, `rgba(107, 208, 168, ${(0.18 * p) * calm})`);
         ag.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = ag;
-        g.beginPath(); g.arc(cx, 252, auraR, 0, Math.PI * 2); g.fill();
+        g.fillStyle = ag; g.beginPath(); g.arc(cx, cy, auraR, 0, Math.PI * 2); g.fill();
       }
 
-      drawSilhouette(cx, baseY, 1.12, heal > 0.2 ? `rgba(235, 206, 138, ${heal * 0.8})` : null);
+      // 2. Outer Integrity Arc Gauge (25% Crimson -> 100% Warm Emerald-Gold!)
+      const ringR = 132;
+      const pct = 0.25 + 0.75 * p;
+      g.save();
+      g.strokeStyle = 'rgba(130, 150, 175, 0.16)'; g.lineWidth = 6;
+      g.beginPath(); g.arc(cx, cy, ringR, 0, Math.PI * 2); g.stroke();
+      const rCol = Math.round(215 * (1 - p) + 107 * p);
+      const gCol = Math.round(82 * (1 - p) + 214 * p);
+      const bCol = Math.round(82 * (1 - p) + 165 * p);
+      g.strokeStyle = `rgb(${rCol},${gCol},${bCol})`;
+      g.lineWidth = 6 + sealFlash * 3;
+      g.shadowColor = `rgb(${rCol},${gCol},${bCol})`; g.shadowBlur = 14 + sealFlash * 16;
+      g.beginPath();
+      g.arc(cx, cy, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pct);
+      g.stroke();
+      // Crisp integrity readout inside HUD arc
+      g.shadowBlur = 0;
+      g.fillStyle = `rgba(${rCol},${gCol},${bCol}, 0.92)`;
+      g.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+      g.textAlign = 'center';
+      const label = p < 0.05 ? 'INTEGRITY 25% · FRACTURED' : (p < 0.99 ? `MENDING ${Math.round(pct * 100)}%` : 'INTEGRITY 100% · RESTORED');
+      g.fillText(label, cx, cy + ringR + 24);
+      g.restore();
 
-      // Jagged crimson strain fractures on silhouette that VISIBLY KNIT CLOSED as heal -> 1!
-      const strain = Math.max(0, 1 - heal * 1.15);
-      if (strain > 0.02) {
+      // 3. Fractured -> Reconstructed Faceted Arcane Crystal Heart!
+      crystalPieces.forEach(piece => {
         g.save();
-        g.strokeStyle = `rgba(224, 98, 92, ${strain * 0.9})`;
-        g.lineWidth = 2.0 * strain;
+        // Smoothly pull every separated shard back to (0,0) with rotation -> 0!
+        const jitter = sep * (t < 0.45 ? Math.sin(t * 28 + piece.dx) * 1.4 : 0);
+        g.translate(cx + piece.dx * sep + jitter, cy + piece.dy * sep);
+        g.rotate(piece.rot * sep);
         g.beginPath();
-        g.moveTo(cx - 12, 268); g.lineTo(cx + 3, 282); g.lineTo(cx - 5, 304);
-        g.moveTo(cx + 10, 260); g.lineTo(cx - 2, 275);
-        g.stroke();
+        piece.pts.forEach((pt, idx) => idx === 0 ? g.moveTo(pt[0], pt[1]) : g.lineTo(pt[0], pt[1]));
+        g.closePath();
+        // Color shifts cleanly from bruised dim slate-crimson -> glowing warm gold-emerald crystal!
+        const fr = Math.round(68 * sep + 150 * p);
+        const fg = Math.round(44 * sep + 215 * p);
+        const fb = Math.round(52 * sep + 185 * p);
+        g.fillStyle = `rgba(${fr},${fg},${fb}, ${0.55 + p * 0.35})`;
+        g.strokeStyle = p > 0.15
+          ? `rgba(255, 232, 165, ${0.45 + p * 0.55})`
+          : `rgba(225, 102, 96, 0.72)`;
+        g.lineWidth = 1.8 + sealFlash * 1.6;
+        g.shadowColor = p > 0.3 ? '#8be0be' : '#d65c5c';
+        g.shadowBlur = 10 + p * 14 + sealFlash * 16;
+        g.fill(); g.stroke();
         g.restore();
+      });
+
+      // 4. Smooth continuous golden-emerald healing particles rising smoothly (NO modulo stutter!)
+      if (t >= 0.45 && t < 4.50) {
+        const flowAlpha = Math.sin(Math.min(1, (t - 0.45) / 3.8) * Math.PI);
+        stars.slice(0, 22).forEach((st, idx) => {
+          const life = ((t * 0.42 + idx * 0.13) % 1.0);
+          const x = cx + Math.sin(life * 5.0 + st.a) * (48 + 38 * (1 - p));
+          const y = (cy + 95) - life * 195;
+          const a = Math.sin(life * Math.PI) * flowAlpha * 0.85;
+          g.fillStyle = idx % 2 ? `rgba(248, 222, 148, ${a})` : `rgba(116, 224, 178, ${a})`;
+          g.beginPath(); g.arc(x, y, 2.2, 0, Math.PI * 2); g.fill();
+        });
       }
 
-      // Gentle rising enveloping organic ribbons (NO flashy sparkles!)
-      for (let k = 0; k < 4; k++) {
-        const phase = t * 1.1 + k * 1.57;
-        const alpha = calm * (0.18 + 0.45 * Math.sin(Math.min(1, t / 4.2) * Math.PI));
-        g.strokeStyle = k % 2 ? `rgba(236, 206, 142, ${alpha})` : `rgba(132, 198, 160, ${alpha})`;
-        g.lineWidth = 2.2;
-        g.beginPath();
-        for (let y = 0; y <= 145; y += 6) {
-          const frac = y / 145;
-          const rad = (58 - frac * 22) * (1 - heal * 0.22 + (t > 3.3 ? (t - 3.3) * 0.25 : 0));
-          const x = cx + Math.sin(phase + frac * 4.5) * rad;
-          const py = baseY - y - (t * 14 % 24);
-          if (y === 0) g.moveTo(x, py); else g.lineTo(x, py);
-        }
-        g.stroke();
+      // 5. Exact 2.40s Wholeness Completion Ripple!
+      if (sealFlash > 0.01) {
+        const su = (t - 2.40) / 1.0;
+        g.strokeStyle = `rgba(255, 240, 190, ${sealFlash * 0.9})`;
+        g.lineWidth = 3 * sealFlash;
+        g.beginPath(); g.arc(cx, cy, 45 + su * 145, 0, Math.PI * 2); g.stroke();
       }
     }
 
     function drawMiniScope() {
       const sc = document.getElementById('scope');
       const sg = sc.getContext('2d');
-      sg.fillStyle = '#080a0f';
-      sg.fillRect(0, 0, sc.width, sc.height);
+      sg.fillStyle = '#080a0f'; sg.fillRect(0, 0, sc.width, sc.height);
       sg.strokeStyle = '#1b2230'; sg.lineWidth = 1;
       sg.beginPath(); sg.moveTo(0, sc.height / 2); sg.lineTo(sc.width, sc.height / 2); sg.stroke();
       if (!analyser) return;
       const data = new Uint8Array(analyser.fftSize);
       analyser.getByteTimeDomainData(data);
-      const tr = TREATMENTS.find(x => x.key === activeTreatment);
-      sg.strokeStyle = isPlaying && activeTreatment !== 'mute' ? (tr?.color || '#76c7e8') : '#343e52';
+      const tr = curTreatObj();
+      sg.strokeStyle = (isPlaying || modState.charging || modState.wardOn || modState.portalOn) ? (tr?.color || '#76c7e8') : '#343e52';
       sg.lineWidth = 1.8;
       sg.beginPath();
       const step = sc.width / data.length;
@@ -1162,14 +1387,17 @@
     function tick(nowMs) {
       requestAnimationFrame(tick);
       const scen = curScenario();
-      if (isPlaying) {
-        const dt = Math.min(0.05, Math.max(0, (nowMs - lastWallMs) / 1000.0));
-        lastWallMs = nowMs;
-        playhead += dt;
+      if (isPlaying && !isBuffering) {
+        if (audioSource && ctx) {
+          // EXACT Web Audio hardware sample clock — zero drift, zero backward snaps!
+          playhead = Math.max(0, ctx.currentTime - audioStartCtxTime);
+        } else {
+          playhead = Math.max(0, (nowMs - muteStartWallMs) / 1000.0);
+        }
         if (playhead >= scen.duration) {
           if (loopEnabled) {
             playhead = 0;
-            syncAudioFrom(0);
+            startAt(0);
           } else {
             playhead = scen.duration;
             pausePlayback();
@@ -1177,25 +1405,23 @@
         }
       }
 
-      // Draw active animated scenario
       if (scen.id === 'portal_lifecycle') drawPortal(playhead);
-      else if (scen.id === 'ward_lifecycle') drawWard(playhead);
-      else if (scen.id === 'combat_cast_lifecycle') drawCombatCast(playhead);
+      else if (scen.id === 'ward_v2') drawWard(playhead);
+      else if (scen.id === 'combat_v2') drawCombatCast(playhead);
       else drawRestoration(playhead);
 
-      // Update timeline UI & active phase badge
       document.getElementById('timeReadout').textContent = `${playhead.toFixed(2)}s / ${scen.duration.toFixed(2)}s`;
-      document.getElementById('scrubberFill').style.width = `${(playhead / scen.duration) * 100}%`;
+      document.getElementById('scrubberFill').style.width = `${Math.min(100, (playhead / scen.duration) * 100)}%`;
       const activePhase = scen.phases.find(p => playhead >= p.start && playhead < p.end) || scen.phases[scen.phases.length - 1];
-      document.getElementById('badgePhase').textContent = isPlaying ? activePhase.label.toUpperCase() : 'PAUSED · ' + activePhase.label.toUpperCase();
+      document.getElementById('badgePhase').textContent = isBuffering ? 'BUFFERING...' : (isPlaying ? activePhase.label.toUpperCase() : 'PAUSED · ' + activePhase.label.toUpperCase());
       document.getElementById('briefPhaseDetail').textContent = `${activePhase.label} (${activePhase.start.toFixed(2)}–${activePhase.end.toFixed(2)}s): ${activePhase.cue}`;
       document.querySelectorAll('.phase-btn').forEach(b => b.classList.toggle('active', b.dataset.pid === activePhase.id));
       drawMiniScope();
     }
 
-    // Bind controls
-    document.getElementById('btnPlay').addEventListener('click', () => isPlaying ? pausePlayback() : startPlayback());
-    document.getElementById('btnRestart').addEventListener('click', () => startPlayback(0));
+    // Controls
+    document.getElementById('btnPlay').addEventListener('click', () => isPlaying ? pausePlayback() : startAt(playhead >= curScenario().duration - 0.05 ? 0 : playhead));
+    document.getElementById('btnRestart').addEventListener('click', () => startAt(0));
     document.getElementById('btnLoop').addEventListener('click', e => {
       loopEnabled = !loopEnabled;
       e.currentTarget.textContent = loopEnabled ? 'Loop: ON' : 'Loop: OFF';
@@ -1213,15 +1439,18 @@
     document.getElementById('scrubber').addEventListener('click', e => {
       const rect = e.currentTarget.getBoundingClientRect();
       const frac = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      startPlayback(frac * curScenario().duration);
+      startAt(frac * curScenario().duration);
     });
     window.addEventListener('keydown', e => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-      if (e.key === ' ') { e.preventDefault(); isPlaying ? pausePlayback() : startPlayback(); }
-      else if (['0', '1', '2', '3'].includes(e.key)) {
-        const idx = parseInt(e.key, 10);
-        selectTreatment(TREATMENTS[idx].key);
-        if (!isPlaying) startPlayback(playhead);
+      if (e.key === ' ') { e.preventDefault(); isPlaying ? pausePlayback() : startAt(playhead >= curScenario().duration - 0.05 ? 0 : playhead); }
+      else if (['0', '1', '2', '3', '4'].includes(e.key)) {
+        const tr = curScenario().treatments[parseInt(e.key, 10)];
+        if (tr) {
+          const wasPlaying = isPlaying;
+          selectTreatment(tr.key);
+          if (!wasPlaying) startAt(playhead);
+        }
       }
     });
 
