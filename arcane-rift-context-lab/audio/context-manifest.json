@@ -1,5 +1,5 @@
 {
-  "lab_version": "2.1-human-feedback-refinement",
+  "lab_version": "2.2-ward-pass3-zero-shimmer",
   "status": "UNRELEASED CREATIVE CANDIDATE",
   "files": {
     "ward_v2_t3": {
@@ -139,6 +139,30 @@
       "peak_dbfs": -5.03,
       "duration_s": 4.8,
       "loop": false
+    },
+    "ward_v2_t5": {
+      "lufs": -17.11,
+      "active_lufs": -14.55,
+      "sustain_rms_db": -40.0,
+      "peak_dbfs": -1.2,
+      "duration_s": 6.2,
+      "craft": "Crisp pressurized air-dome establishment -> near-silent steady passive containment (-37 dB, zero shimmer/whir!) -> immovable cushioned shock-absorber impact & right deflection -> clean unseal."
+    },
+    "ward_v2_t6": {
+      "lufs": -18.16,
+      "active_lufs": -14.55,
+      "sustain_rms_db": -32.7,
+      "peak_dbfs": -1.2,
+      "duration_s": 6.2,
+      "craft": "Grounded warm low-mid containment embrace (<360 Hz, zero shimmer/LFO!) -> ultra-restrained restful shelter -> dense damped kinetic absorption & rebound -> calm settle."
+    },
+    "ward_v2_t7": {
+      "lufs": -17.15,
+      "active_lufs": -14.54,
+      "sustain_rms_db": -52.7,
+      "peak_dbfs": -1.2,
+      "duration_s": 6.2,
+      "craft": "Crisp solid boundary lock -> truly near-silent passive state (zero continuous drone!) -> punchy reactive armored impact deflection ONLY when struck -> crisp unseal."
     }
   }
 }

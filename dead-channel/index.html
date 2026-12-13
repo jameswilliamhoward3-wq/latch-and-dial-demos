@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101318'/><circle cx='16' cy='16' r='8' fill='%23d95032'/></svg>" />
+  <title>Dead Channel — Building PA &amp; Intercom Failure SFX · Latch &amp; Dial Audio</title>
+  <style>
+    :root {
+      --bg: #0c0e12; --panel: #141820; --panel-2: #1b212c; --border: #283040;
+      --text: #eef1f6; --muted: #98a2b3; --amber: #e5a44d; --red: #e05242;
+      --green: #58c98a; --cyan: #6ec4e8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--amber); text-transform: uppercase; margin-bottom: 8px; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.02em; line-height: 1.1; }
+    .lead { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border); color: #cfd6e2; }
+    .cover-box { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+    .cover-box img { display: block; width: 100%; height: auto; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .card-hd { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+    .sub { font-size: 12.5px; color: var(--muted); }
+    .showcase-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .btn { appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-family: var(--sans); font-weight: 600; font-size: 13px; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: 120ms ease; }
+    .btn:hover { border-color: #4b5873; background: #222a38; }
+    .btn-primary { background: rgba(229,164,77,0.16); border-color: var(--amber); color: #ffdca8; }
+    .btn-primary:hover { background: rgba(229,164,77,0.26); }
+    .progress { flex: 1; min-width: 180px; height: 10px; background: #0d1016; border: 1px solid var(--border); border-radius: 99px; overflow: hidden; cursor: pointer; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), var(--red)); transition: width 60ms linear; }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 92px; text-align: right; }
+    .acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .act { background: #10141c; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; color: var(--muted); }
+    .act strong { display: block; color: var(--text); font-size: 12px; margin-bottom: 2px; }
+    .act.on { border-color: var(--amber); background: rgba(229,164,77,0.09); }
+    .console-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 12px 14px; background: #0f131a; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; }
+    .led-wrap { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; }
+    .led { width: 12px; height: 12px; border-radius: 50%; background: #3b4252; box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); transition: 160ms ease; }
+    .led.normal { background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .led.degrade { background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+    .led.emergency { background: var(--red); box-shadow: 0 0 14px var(--red); }
+    .led.dead { background: #4a2323; box-shadow: none; }
+    .led.restore { background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .state-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .state-btn { text-align: left; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: #11151d; color: var(--text); cursor: pointer; }
+    .state-btn span { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+    .state-btn strong { font-size: 13px; }
+    .state-btn.active { border-color: var(--amber); background: rgba(229,164,77,0.12); }
+    .pad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .pad { text-align: left; padding: 12px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; transition: 100ms ease; }
+    .pad:hover { border-color: #546482; background: #232b3a; }
+    .pad.firing { border-color: var(--amber); background: rgba(229,164,77,0.18); }
+    .pad .k { font-family: var(--mono); font-size: 10.5px; color: var(--amber); margin-bottom: 3px; }
+    .pad .t { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .spec { background: #10141c; border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 12.5px; color: var(--muted); }
+    .spec strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+    footer { margin-top: 26px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .acts, .state-grid, .pad-grid, .spec-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .acts, .state-grid, .pad-grid, .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Latch &amp; Dial Audio · Interactive Browser Audition</div>
+        <h1>Dead Channel</h1>
+        <p class="lead"><strong>Building PA &amp; Emergency Intercom Failure SFX.</strong> 36 wordless, state-driven cues crafted through 70V ceiling-speaker horn filtering, concrete hallway reflections, 60 Hz AC door-entry buzzers, and tactile mechanical switches — spanning <em>Normal → Degrading → Emergency → Dead Air → Restore</em>.</p>
+        <div class="pills">
+          <span class="pill">36 Cues · 48 kHz / 24-bit WAV + OGG</span>
+          <span class="pill">100% Wordless</span>
+          <span class="pill">8 Seamless smpl Loops</span>
+          <span class="pill">4 Narrative Chains</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener">Latch &amp; Dial Storefront</a>
+          <a class="btn" href="../">All Interactive Demos</a>
+        </div>
+      </div>
+      <div class="cover-box">
+        <img src="cover.jpg" alt="Dead Channel weathered wall-mounted building PA speaker and intercom unit with glowing fault jewel" width="1280" height="720" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>60-Second Exact-Product Narrative Showcase</h2>
+          <div class="sub">Assembled strictly from the shipped library cues — zero external stems, zero speech.</div>
+        </div>
+      </div>
+      <div class="showcase-bar">
+        <button id="btnShowcase" class="btn btn-primary" type="button">Play 60s Showcase</button>
+        <div class="progress" id="progBar" title="Click to seek"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 1:00</div>
+      </div>
+      <div class="acts" id="actsRow">
+        <div class="act" data-a="0" data-b="14"><strong>0:00–0:14 Normal Ops</strong>Handset, intercom ring, door buzzer &amp; clean 2-tone PA chime</div>
+        <div class="act" data-a="14" data-b="28.5"><strong>0:14–0:28 Degradation</strong>Brownout-warped chime, wiring crackle, dropout &amp; feedback cut</div>
+        <div class="act" data-a="28.5" data-b="47"><strong>0:28–0:47 Emergency Cut</strong>Alert pre-tone stutter, lockdown horn cut-dead &amp; corridor silence</div>
+        <div class="act" data-a="47" data-b="60"><strong>0:47–1:00 Restore</strong>Amp power-on thump, idle hum settling &amp; clean 3-tone restore</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>Interactive Building PA State Console</h2>
+          <div class="sub">Switch live operational states to audition seamless speaker/corridor beds, then trigger individual cues on top.</div>
+        </div>
+        <button id="btnStopAll" class="btn" type="button">Stop Console</button>
+      </div>
+      <div class="console-top">
+        <div class="led-wrap"><span id="sysLed" class="led"></span><span id="sysStatus">SYSTEM STANDBY — SELECT A STATE OR TRIGGER A CUE</span></div>
+        <div style="font-family:var(--mono); font-size:11px; color:var(--muted);">256 kbps MP3 Preview · Paid pack delivers 48 kHz/24-bit WAV + OGG</div>
+      </div>
+      <div class="state-grid" id="stateGrid">
+        <button class="state-btn" data-state="normal" type="button"><span>State 01</span><strong>Normal Ops</strong></button>
+        <button class="state-btn" data-state="degrade" type="button"><span>State 02</span><strong>Degrading Line</strong></button>
+        <button class="state-btn" data-state="emergency" type="button"><span>State 03</span><strong>Emergency Pulse</strong></button>
+        <button class="state-btn" data-state="dead" type="button"><span>State 04</span><strong>Dead Air</strong></button>
+        <button class="state-btn" data-state="restore" type="button"><span>State 05</span><strong>Restore Online</strong></button>
+      </div>
+      <div class="pad-grid" id="padGrid"></div>
+    </section>
+
+    <section class="spec-grid">
+      <div class="spec"><strong>What Ships in v1.0.0</strong>36 cues in 48 kHz / 24-bit stereo WAV + matching Vorbis OGG, 60s audition, CUE_SHEET.csv, Source &amp; Disclosure Ledger, SHA256SUMS.txt, and royalty-free commercial game/media license.</div>
+      <div class="spec"><strong>Built for Horror, Thriller &amp; Sim</strong>Zero dialogue or copyrighted melodies — drop clean paging, brownout failure, door entry buzzers, feedback cuts, and corridor dead-air straight into Godot, Unity, Unreal, or film timelines.</div>
+      <div class="spec"><strong>Engine-Ready Seamless Loops</strong>All 8 speaker &amp; corridor ambience beds carry embedded RIFF <code>smpl</code> loop bounds (<code>0..N-1</code>) and verified equal-power crossfades (<code>dRMS &lt;= 1.10 dB</code>).</div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio · Preview streams are 256 kbps MP3 only; paid masters remain private.</span>
+      <a href="../">Back to Latch &amp; Dial Interactive Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    let showcaseAudio = null, showcaseRaf = 0;
+    let bedSrc = null, bedGain = null, activeState = null;
+
+    const STATES = {
+      normal:    { led: 'normal',    label: 'NORMAL OPS — 70V WALL SPEAKER IDLE HUM (LOOP)',    bed: 'DC_25_pa_speaker_idle_hum_close_loop',            cue: 'DC_09_pa_chime_two_tone_clean' },
+      degrade:   { led: 'degrade',   label: 'DEGRADING LINE — INTERMITTENT GROUND CRACKLE',      bed: 'DC_28_intercom_failing_intermittent_crackle_loop', cue: 'DC_11_pa_chime_warped_brownout' },
+      emergency: { led: 'emergency', label: 'EMERGENCY — STANDBY PULSE IN VACANT CORRIDOR',      bed: 'DC_30_emergency_standby_tone_pulse_loop',          cue: 'DC_13_emergency_alert_pre_tone_clean' },
+      dead:      { led: 'dead',      label: 'DEAD AIR — POST-CUTOUT EMPTY CORRIDOR ROOM TONE',   bed: 'DC_31_dead_air_corridor_post_cutout_loop',         cue: 'DC_24_alarm_to_dead_silence_cut' },
+      restore:   { led: 'restore',   label: 'RESTORING ONLINE — AMP POWER THUMP & IDLE HUM',     bed: 'DC_25_pa_speaker_idle_hum_close_loop',            cue: 'DC_22_amp_power_restore_thump' },
+    };
+
+    const PADS = [
+      { file: 'DC_01_call_button_press',              k: 'CONTROL',   t: 'Call Button Press',         d: 'Desk intercom switch & carrier open pop' },
+      { file: 'DC_07_door_entry_buzzer_short',        k: 'ACCESS',    t: 'Door Entry Buzzer',         d: '60 Hz AC electromagnetic door strike' },
+      { file: 'DC_09_pa_chime_two_tone_clean',        k: 'NORMAL',    t: '2-Tone PA Chime (Clean)',   d: '70V ceiling speaker in tiled hallway' },
+      { file: 'DC_11_pa_chime_warped_brownout',       k: 'DEGRADE',   t: 'Brownout Sag Chime',        d: 'Voltage-drooping paging chime distortion' },
+      { file: 'DC_13_emergency_alert_pre_tone_clean', k: 'EMERGENCY', t: 'Emergency Pre-Tone',        d: 'Wordless 3-pulse institutional alert' },
+      { file: 'DC_18_speaker_feedback_runaway_cut',   k: 'FAULT',     t: 'Runaway Feedback Cut',      d: 'Escalating PA howl severed by relay' },
+      { file: 'DC_24_alarm_to_dead_silence_cut',      k: 'BLACKOUT',  t: 'Lockdown Horn Cut-Dead',    d: 'Industrial horn killed mid-blast' },
+      { file: 'DC_22_amp_power_restore_thump',        k: 'RESTORE',   t: 'Amp Power Restore',         d: 'Relay clack, speaker cone thump & hum' },
+      { file: 'DC_03_mic_key_open_thump',             k: 'PAGING',    t: 'PA Mic Key Open Thump',     d: 'Gooseneck mic key-up & live hallway air' },
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function getBuf(name) {
+      if (cache.has(name)) return cache.get(name);
+      const r = await fetch(`audio/${name}.mp3`);
+      const ab = await r.arrayBuffer();
+      const buf = await ctx.decodeAudioData(ab);
+      cache.set(name, buf);
+      return buf;
+    }
+    async function playShot(name, gain = 0.92) {
+      ensureCtx();
+      const buf = await getBuf(name);
+      const src = ctx.createBufferSource();
+      const g = ctx.createGain();
+      g.gain.value = gain;
+      src.buffer = buf;
+      src.connect(g).connect(ctx.destination);
+      src.start();
+    }
+    function stopBed() {
+      if (bedSrc) { try { bedSrc.stop(); } catch (_) {} bedSrc = null; }
+      activeState = null;
+      document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sysLed').className = 'led';
+      document.getElementById('sysStatus').textContent = 'SYSTEM STANDBY — SELECT A STATE OR TRIGGER A CUE';
+    }
+    async function setState(key) {
+      ensureCtx();
+      if (showcaseAudio && !showcaseAudio.paused) showcaseAudio.pause();
+      if (activeState === key) { stopBed(); return; }
+      stopBed();
+      activeState = key;
+      const st = STATES[key];
+      document.querySelector(`.state-btn[data-state="${key}"]`).classList.add('active');
+      document.getElementById('sysLed').className = `led ${st.led}`;
+      document.getElementById('sysStatus').textContent = st.label;
+      playShot(st.cue, 0.90);
+      const buf = await getBuf(st.bed);
+      if (activeState !== key) return;
+      bedSrc = ctx.createBufferSource();
+      bedSrc.buffer = buf;
+      bedSrc.loop = true;
+      bedGain = ctx.createGain();
+      bedGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      bedGain.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.35);
+      bedSrc.connect(bedGain).connect(ctx.destination);
+      bedSrc.start();
+    }
+
+    // Build individual pads
+    const padGrid = document.getElementById('padGrid');
+    PADS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pad';
+      btn.innerHTML = `<div class="k">${p.k}</div><div class="t">${p.t}</div><div class="d">${p.d}</div>`;
+      btn.onclick = () => {
+        btn.classList.add('firing');
+        setTimeout(() => btn.classList.remove('firing'), 260);
+        playShot(p.file, 0.95);
+      };
+      padGrid.appendChild(btn);
+    });
+    document.querySelectorAll('.state-btn').forEach(b => b.onclick = () => setState(b.dataset.state));
+    document.getElementById('btnStopAll').onclick = () => { stopBed(); if (showcaseAudio) { showcaseAudio.pause(); showcaseAudio.currentTime = 0; } };
+
+    // 60s Showcase player
+    const btnShow = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const timeLabel = document.getElementById('timeLabel');
+    const acts = Array.from(document.querySelectorAll('.act'));
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tickShow() {
+      if (!showcaseAudio) return;
+      const cur = showcaseAudio.currentTime || 0, dur = showcaseAudio.duration || 60;
+      progFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+      timeLabel.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+      acts.forEach(a => a.classList.toggle('on', cur >= +a.dataset.a && cur < +a.dataset.b && !showcaseAudio.paused));
+      if (!showcaseAudio.paused) showcaseRaf = requestAnimationFrame(tickShow);
+    }
+    btnShow.onclick = () => {
+      stopBed();
+      if (!showcaseAudio) {
+        showcaseAudio = new Audio('audio/Dead-Channel-Audition-60s.mp3');
+        showcaseAudio.onended = () => { btnShow.textContent = 'Play 60s Showcase'; acts.forEach(a => a.classList.remove('on')); };
+        showcaseAudio.onpause = () => { btnShow.textContent = 'Play 60s Showcase'; };
+      }
+      if (showcaseAudio.paused) { showcaseAudio.play(); btnShow.textContent = 'Pause Showcase'; tickShow(); }
+      else { showcaseAudio.pause(); }
+    };
+    document.getElementById('progBar').onclick = e => {
+      if (!showcaseAudio) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      showcaseAudio.currentTime = frac * (showcaseAudio.duration || 60);
+      tickShow();
+    };
+  </script>
+</body>
+</html>

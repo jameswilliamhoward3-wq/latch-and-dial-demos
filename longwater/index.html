@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d151c'/><path d='M4 18 Q10 12 16 18 T28 18' stroke='%235ec4d4' stroke-width='3' fill='none'/></svg>" />
+  <title>Longwater v3 — Interactive River &amp; Bridge Acoustic Demo · Latch &amp; Dial Audio</title>
+  <style>
+    :root {
+      --bg: #0a1016; --panel: #121b24; --panel-2: #182430; --border: #253647;
+      --text: #edf4f8; --muted: #93aab9; --teal: #5ec4d4; --amber: #e2a856; --green: #6ad19c;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 64px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--teal); text-transform: uppercase; margin-bottom: 8px; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.02em; }
+    .lead { margin: 0 0 16px; color: var(--muted); max-width: 780px; font-size: 14.5px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border); color: #cde0ec; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 16.5px; }
+    .sub { font-size: 12.5px; color: var(--muted); }
+    .btn { appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-weight: 600; font-size: 13px; padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: 120ms ease; }
+    .btn:hover { border-color: #4b6c88; background: #203040; }
+    .btn-primary { background: rgba(94,196,212,0.16); border-color: var(--teal); color: #c7f3fa; }
+    .btn-primary.on { background: rgba(106,209,156,0.22); border-color: var(--green); color: #d1fae5; }
+    .btn-bridge.on { background: rgba(226,168,86,0.22); border-color: var(--amber); color: #ffe2b3; }
+    .river-box { background: #0d151d; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .river-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .slider-wrap { margin: 10px 0 8px; }
+    input[type=range] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+    .zones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .zone { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #101922; font-size: 11.5px; color: var(--muted); }
+    .zone strong { display: block; color: var(--text); font-size: 12.5px; }
+    .zone .pct { font-family: var(--mono); font-size: 11px; color: var(--teal); }
+    .readout { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--border); margin-top: 12px; }
+    .persp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pbtn { text-align: left; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: #101922; color: var(--text); cursor: pointer; }
+    .pbtn span { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .pbtn strong { font-size: 13px; }
+    .pbtn.on { border-color: var(--teal); background: rgba(94,196,212,0.14); }
+    .shot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .shot { text-align: left; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; transition: 100ms ease; }
+    .shot:hover { border-color: #547999; background: #1f2f3f; }
+    .shot.hit { border-color: var(--teal); background: rgba(94,196,212,0.2); }
+    .shot .t { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+    .shot .d { font-size: 11.5px; color: var(--muted); }
+    footer { margin-top: 24px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+    a { color: var(--teal); text-decoration: none; }
+    @media (max-width: 820px) { .zones, .persp-row, .shot-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .zones, .persp-row, .shot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Latch &amp; Dial Audio · Live Interactive River &amp; Bridge Simulator</div>
+    <h1>Longwater v3 — Naturalistic River &amp; Water Ambiences</h1>
+    <p class="lead">Built from verified real-water field recordings (zero synthetic Minnaert sine bloops). Walk continuously along the river to experience live equal-power crossfading and real-time stone-bridge low-pass occlusion — mirroring the included Godot 4.6.2-verified <code>LongwaterRiverZone.gd</code> controller.</p>
+    <div class="pills">
+      <span class="pill">24 Cues · 48 kHz / 24-bit WAV + OGG</span>
+      <span class="pill">12 Seamless smpl Loops</span>
+      <span class="pill">12 Interactive Water One-Shots</span>
+      <span class="pill">Godot 4.6.2 Verified (104/104)</span>
+    </div>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. Interactive River Walk &amp; Under-Bridge Occlusion</h2>
+          <div class="sub">Start the seamless river beds, drag the distance slider from tranquil brook to heavy cascade, and toggle the stone bridge filter.</div>
+        </div>
+      </div>
+      <div class="river-box">
+        <div class="river-controls">
+          <button id="btnStartRiver" class="btn btn-primary" type="button">Start River Walk</button>
+          <button id="btnBridge" class="btn btn-bridge" type="button">Under Stone Bridge: OFF (20.5 kHz)</button>
+          <span id="riverStatus" style="font-family:var(--mono); font-size:11.5px; color:var(--muted);">READY — CLICK START RIVER WALK</span>
+        </div>
+        <div class="slider-wrap">
+          <label for="flowSlider" style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-bottom:4px;">
+            <span>UPSTREAM FOREST BROOK (0%)</span>
+            <span id="flowPct" style="color:var(--teal);">FLOW INTENSITY: 20%</span>
+            <span>HEAVY CASCADE ROAR (100%)</span>
+          </label>
+          <input id="flowSlider" type="range" min="0" max="100" value="20" />
+        </div>
+        <div class="zones">
+          <div class="zone"><strong>LW_101 Forest Brook</strong><span class="pct" id="g0">85%</span></div>
+          <div class="zone"><strong>LW_102 Cobble Stream</strong><span class="pct" id="g1">53%</span></div>
+          <div class="zone"><strong>LW_103 Wide River</strong><span class="pct" id="g2">0%</span></div>
+          <div class="zone"><strong>LW_106 Heavy Cascade</strong><span class="pct" id="g3">0%</span></div>
+        </div>
+        <div class="readout">
+          <span id="filterReadout">BUS LOW-PASS CUTOFF: 20,500 Hz (OPEN AIR)</span>
+          <span>EQUAL-POWER CROSSFADE · SEAMLESS REAL-WATER LOOPS</span>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;"><strong>Layer Acoustic Perspective Bed (Optional):</strong></div>
+        <div class="persp-row" id="perspRow">
+          <button class="pbtn on" data-p="none" type="button"><span>Default</span><strong>Open Riverbank</strong></button>
+          <button class="pbtn" data-p="LW_202_wooden_dock_lap_loop" type="button"><span>LW_202</span><strong>Wooden Dock Lap</strong></button>
+          <button class="pbtn" data-p="LW_203_reed_bank_rustle_flow_loop" type="button"><span>LW_203</span><strong>Reed-Bank Rustle</strong></button>
+          <button class="pbtn" data-p="LW_205_rain_on_river_surface_loop" type="button"><span>LW_205</span><strong>Rain on River</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Interactive Water One-Shots (Play Over Active River)</h2>
+          <div class="sub">Test how the physical one-shots sit naturally over the flowing river beds.</div>
+        </div>
+      </div>
+      <div class="shot-grid" id="shotGrid"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio · Preview streams are 192 kbps MP3 only; paid buyer ZIP includes 24 WAV (RIFF smpl) + 24 OGG + Godot 4.6.2 controller.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null, riverRunning = false, underBridge = false, activePersp = 'none';
+    const cache = new Map();
+    const MAIN_FILES = [
+      'LW_101_gentle_forest_brook_loop',
+      'LW_102_rocky_cobble_stream_loop',
+      'LW_103_wide_river_current_loop',
+      'LW_106_heavy_cascade_roar_loop',
+    ];
+    let busFilter = null, masterGain = null;
+    let mainNodes = [], bridgeNode = null, perspNode = null;
+
+    const SHOTS = [
+      { f: 'LW_301_footstep_shallow_splash_a', t: 'Shallow Footstep', d: 'Ankle-deep step & pebble shift' },
+      { f: 'LW_303_footstep_deep_wade',        t: 'Deep Wade Slosh',  d: 'Knee-deep displaced swell' },
+      { f: 'LW_304_paddle_stroke_dip',         t: 'Paddle Dip',       d: 'Oar blade entering water' },
+      { f: 'LW_305_paddle_stroke_pull',        t: 'Paddle Pull',      d: 'Swirl pull & exit drips' },
+      { f: 'LW_306_stone_skip_skim',           t: 'Stone Skip Skim',  d: 'Six accelerating skips & plop' },
+      { f: 'LW_308_stone_splash_heavy',        t: 'Heavy Rock Splash',d: 'Deep plunge & falling spray' },
+      { f: 'LW_309_bucket_dip_and_fill',       t: 'Bucket Dip & Fill',d: 'Glugging fill, lift & drips' },
+      { f: 'LW_310_wooden_bridge_creak_over_water', t: 'Bridge Timber Creak', d: 'Weight shift over water laps' },
+    ];
+
+    function ensureCtx() {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        busFilter = ctx.createBiquadFilter();
+        busFilter.type = 'lowpass';
+        busFilter.frequency.value = 20500;
+        busFilter.Q.value = 0.7;
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.88;
+        busFilter.connect(masterGain).connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(name) {
+      if (cache.has(name)) return cache.get(name);
+      const r = await fetch(`audio/${name}.mp3`);
+      const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+      cache.set(name, buf);
+      return buf;
+    }
+
+    function updateMix() {
+      const val = Number(document.getElementById('flowSlider').value);
+      document.getElementById('flowPct').textContent = `FLOW INTENSITY: ${val}%`;
+      const pos = (val / 100) * 3.0; // 0..3 across 4 beds
+      const weights = [0, 1, 2, 3].map(i => {
+        const d = Math.abs(pos - i);
+        if (d >= 1.0) return 0;
+        return Math.cos(d * Math.PI * 0.5); // equal-power curve
+      });
+      weights.forEach((w, i) => {
+        document.getElementById(`g${i}`).textContent = `${Math.round(w * 100)}%`;
+        if (mainNodes[i]) mainNodes[i].gain.gain.setTargetAtTime(w * 0.78, ctx.currentTime, 0.08);
+      });
+      if (busFilter) {
+        const targetHz = underBridge ? 1800 : 20500;
+        busFilter.frequency.setTargetAtTime(targetHz, ctx.currentTime, 0.14);
+        busFilter.Q.setTargetAtTime(underBridge ? 1.4 : 0.7, ctx.currentTime, 0.14);
+      }
+      if (bridgeNode) {
+        bridgeNode.gain.gain.setTargetAtTime(underBridge ? 0.58 : 0.0001, ctx.currentTime, 0.16);
+      }
+      document.getElementById('filterReadout').textContent = underBridge
+        ? 'BUS LOW-PASS CUTOFF: 1,800 Hz (UNDER STONE BRIDGE + LW_201 CAVERN LAYER)'
+        : 'BUS LOW-PASS CUTOFF: 20,500 Hz (OPEN AIR)';
+    }
+
+    async function startRiver() {
+      ensureCtx();
+      const btn = document.getElementById('btnStartRiver');
+      if (riverRunning) {
+        mainNodes.forEach(n => { try { n.src.stop(); } catch (_) {} });
+        mainNodes = [];
+        if (bridgeNode) { try { bridgeNode.src.stop(); } catch (_) {} bridgeNode = null; }
+        if (perspNode) { try { perspNode.src.stop(); } catch (_) {} perspNode = null; }
+        riverRunning = false;
+        btn.classList.remove('on');
+        btn.textContent = 'Start River Walk';
+        document.getElementById('riverStatus').textContent = 'PAUSED';
+        return;
+      }
+      document.getElementById('riverStatus').textContent = 'LOADING REAL-WATER BEDS...';
+      const bufs = await Promise.all([...MAIN_FILES, 'LW_201_under_bridge_cavern_water_loop'].map(loadBuf));
+      mainNodes = bufs.slice(0, 4).map(buf => {
+        const src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        const gain = ctx.createGain(); gain.gain.value = 0.0001;
+        src.connect(gain).connect(busFilter);
+        src.start();
+        return { src, gain };
+      });
+      const bSrc = ctx.createBufferSource();
+      bSrc.buffer = bufs[4]; bSrc.loop = true;
+      const bGain = ctx.createGain(); bGain.gain.value = 0.0001;
+      bSrc.connect(bGain).connect(masterGain);
+      bSrc.start();
+      bridgeNode = { src: bSrc, gain: bGain };
+      riverRunning = true;
+      btn.classList.add('on');
+      btn.textContent = 'Stop River Walk';
+      document.getElementById('riverStatus').textContent = 'LIVE — DRAG SLIDER OR TOGGLE STONE BRIDGE';
+      updateMix();
+      if (activePersp !== 'none') setPersp(activePersp);
+    }
+
+    async function setPersp(p) {
+      activePersp = p;
+      document.querySelectorAll('.pbtn').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+      if (perspNode) { try { perspNode.src.stop(); } catch (_) {} perspNode = null; }
+      if (p === 'none') return;
+      ensureCtx();
+      const buf = await loadBuf(p);
+      if (activePersp !== p) return;
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const gain = ctx.createGain(); gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.62, ctx.currentTime + 0.35);
+      src.connect(gain).connect(busFilter);
+      src.start();
+      perspNode = { src, gain };
+    }
+
+    document.getElementById('btnStartRiver').onclick = startRiver;
+    document.getElementById('flowSlider').oninput = updateMix;
+    document.getElementById('btnBridge').onclick = () => {
+      underBridge = !underBridge;
+      const b = document.getElementById('btnBridge');
+      b.classList.toggle('on', underBridge);
+      b.textContent = underBridge ? 'Under Stone Bridge: ON (1,800 Hz LPF)' : 'Under Stone Bridge: OFF (20.5 kHz)';
+      updateMix();
+    };
+    document.querySelectorAll('.pbtn').forEach(b => b.onclick = () => setPersp(b.dataset.p));
+
+    const sg = document.getElementById('shotGrid');
+    SHOTS.forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'shot';
+      btn.innerHTML = `<div class="t">${s.t}</div><div class="d">${s.d}</div>`;
+      btn.onclick = async () => {
+        ensureCtx();
+        btn.classList.add('hit');
+        setTimeout(() => btn.classList.remove('hit'), 260);
+        const buf = await loadBuf(s.f);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const g = ctx.createGain(); g.gain.value = 0.92;
+        src.connect(g).connect(busFilter);
+        src.start();
+      };
+      sg.appendChild(btn);
+    });
+    updateMix();
+  </script>
+</body>
+</html>
