@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Titanlock v3 — Armored Vault, Hydraulic &amp; Electromechanical SFX Audition | Latch &amp; Dial</title>
+  <meta name="description" content="Audition Titanlock v3 in your browser: 28-second armored vault activation showcase, 3 seamless facility bay loops, and 13 physical mechanical, pneumatic, and electromechanical cues." />
+  <style>
+    :root {
+      --bg: #0b0e12;
+      --panel: #131820;
+      --panel-2: #1a212c;
+      --border: #2a3444;
+      --text: #eef3f9;
+      --muted: #9aa7b8;
+      --steel: #68b8e8;
+      --amber: #e6a34a;
+      --ok: #5cd4a0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #152231 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 60px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+    h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; }
+    .lead { margin: 0 0 14px; color: var(--muted); max-width: 780px; font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: #d1dce8; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 17px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 15px; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer;
+    }
+    .btn:hover { border-color: #4b5d76; }
+    .btn-primary { background: rgba(104, 184, 232, 0.16); border-color: var(--steel); color: #bae3fa; }
+    .btn-primary.playing { background: rgba(92, 212, 160, 0.16); border-color: var(--ok); color: #aff2d4; }
+    .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .progress { flex: 1 1 240px; height: 9px; background: #090c10; border-radius: 999px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--steel), var(--ok)); }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 82px; text-align: right; }
+    .bed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 720px) { .bed-grid { grid-template-columns: 1fr; } }
+    .bed-btn {
+      text-align: left; padding: 12px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bed-btn span { font-family: var(--mono); font-size: 10px; color: var(--steel); text-transform: uppercase; }
+    .bed-btn strong { font-size: 14px; }
+    .bed-btn small { font-size: 12px; color: var(--muted); }
+    .bed-btn.on { border-color: var(--ok); background: #132520; box-shadow: inset 0 0 0 1px var(--ok); }
+    .bed-btn.on span { color: var(--ok); }
+    .pad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 800px) { .pad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pad-grid { grid-template-columns: 1fr; } }
+    .pad {
+      text-align: left; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0f141b; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pad:hover { border-color: #4f637e; background: #161d27; }
+    .pad.fired { border-color: var(--amber); background: #231e15; }
+    .pad .k { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: 0.06em; }
+    .pad .t { font-size: 13.5px; font-weight: 650; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--steel); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Latch &amp; Dial Audio &middot; Industrial &amp; Sci-Fi Mechanism Audition</div>
+    <h1>Titanlock v3 &mdash; Armored Vault &amp; Heavy Mechanical SFX</h1>
+    <p class="lead">Grounded heavy mechanical bolts, pneumatic blast doors, rotary vault ratchets, tactile security card-reader confirmation, and geared electromechanical servos &mdash; engineered for tactile physical weight rather than generic sci-fi bloops.</p>
+    <div class="badges">
+      <span class="badge">16 Cues &middot; 48 kHz / 24-bit WAV + OGG</span>
+      <span class="badge">3 Seamless RIFF smpl Bay Loops</span>
+      <span class="badge">13 Modular Mechanical &amp; Servo Cues</span>
+      <span class="badge">28s Vault Activation Showcase</span>
+    </div>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. 28-Second Armored Vault Activation Showcase</h2>
+          <div class="sub">Assembled strictly from the 16 shipped v3 cues &mdash; card scan, rotary wheel, servo spool, pneumatic airlock, and bulkhead seal.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <button id="btnShowcase" class="btn btn-primary" type="button">Play 28s Showcase</button>
+        <div class="progress" id="progBar" title="Seek showcase"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 0:28</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Seamless Facility Bay Ambience Beds</h2>
+          <div class="sub">Activate one or more seamless environment loops, then operate vault mechanisms live on top.</div>
+        </div>
+        <button id="btnStopBeds" class="btn" type="button">Mute All Loops</button>
+      </div>
+      <div class="bed-grid" id="bedGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>3. Interactive Vault, Pneumatic &amp; Electromechanical Console</h2>
+          <div class="sub">Test individual lock, terminal, geared servo, pressure release, and bulkhead states.</div>
+        </div>
+      </div>
+      <div class="pad-grid" id="padGrid"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio &middot; Preview streams are MP3 only; paid buyer ZIP delivers 16 WAV (RIFF smpl) + 16 OGG + 28s showcase.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    const activeBeds = new Map();
+    let showcaseEl = null, rafId = 0;
+
+    const BEDS = [
+      { f: 'TLK_01_reactor_turbine_idle_loop',     k: 'LOOP 01 · REACTOR',  t: 'Reactor Turbine Idle',    d: 'Steady low industrial shaft hum & air draw' },
+      { f: 'TLK_02_hydraulic_pressurized_bay_loop',k: 'LOOP 02 · BAY',      t: 'Hydraulic Pressurized Bay', d: 'Pressurized fluid line resonance & pump idle' },
+      { f: 'TLK_03_airlock_magnetic_field_hum_loop',k: 'LOOP 03 · AIRLOCK', t: 'Airlock Magnetic Seal',   d: 'Containment coil hum & sealed chamber air' },
+    ];
+
+    const PADS = [
+      { f: 'TLK_04_armored_bolt_latch_engage',     k: 'LOCKING',   t: 'Armored Bolt Engage',    d: 'Heavy hardened steel throw & deadbolt thud' },
+      { f: 'TLK_05_armored_bolt_latch_release',    k: 'LOCKING',   t: 'Armored Bolt Release',   d: 'Spring retraction & heavy latch unseat' },
+      { f: 'TLK_06_rotary_vault_wheel_ratchet',    k: 'MECHANISM', t: 'Rotary Vault Wheel',     d: 'Weighted iron gear clicks & pawl lock' },
+      { f: 'TLK_07_security_card_terminal_confirm',k: 'ACCESS',    t: 'Security Card Confirm',  d: 'Physical mag-stripe swipe, relay click & piezo chirp' },
+      { f: 'TLK_08_servo_spool_up_ready',          k: 'ACTUATOR',  t: 'Geared Servo Spool-Up',  d: 'DC brushless gear whine ramping to locked torque' },
+      { f: 'TLK_09_servo_power_down_spin',         k: 'ACTUATOR',  t: 'Geared Servo Power-Down',d: 'Decelerating gear wind-down & brake click' },
+      { f: 'TLK_10_heavy_blast_door_slide_open',   k: 'DOOR',      t: 'Blast Door Slide Open',  d: 'Pneumatic unseal & multi-ton track roll' },
+      { f: 'TLK_11_heavy_blast_door_seal_shut',    k: 'DOOR',      t: 'Blast Door Seal Shut',   d: 'Weighted steel slam & airtight clamp lock' },
+      { f: 'TLK_12_pneumatic_airlock_depressurize',k: 'PRESSURE',  t: 'Airlock Depressurize',   d: 'High-pressure chamber purge & equalization' },
+      { f: 'TLK_13_steam_manifold_relief_hiss',    k: 'PRESSURE',  t: 'Steam Manifold Relief',  d: 'Sharp exhaust valve crack & pressurized vent' },
+      { f: 'TLK_14_bulkhead_heavy_mech_impact',    k: 'IMPACT',    t: 'Bulkhead Heavy Impact',  d: 'Massive structural strike & resonant hull boom' },
+      { f: 'TLK_15_chassis_metal_stress_groan',    k: 'STRESS',    t: 'Chassis Metal Groan',    d: 'Loaded steel frame torsion & rivet creak' },
+      { f: 'TLK_16_emergency_lockdown_clamps_drop',k: 'LOCKDOWN',  t: 'Emergency Clamps Drop',  d: 'Sequential hydraulic slam & dead-stop lock' },
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(name) {
+      if (cache.has(name)) return cache.get(name);
+      const r = await fetch(`audio/${name}.mp3`);
+      const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+      cache.set(name, buf);
+      return buf;
+    }
+
+    function stopAllBeds() {
+      for (const [, node] of activeBeds.entries()) {
+        try { const t = ctx.currentTime; node.gain.gain.linearRampToValueAtTime(0.0001, t + 0.14); node.src.stop(t + 0.16); } catch (_) {}
+      }
+      activeBeds.clear();
+      document.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('on'));
+    }
+
+    const bedGrid = document.getElementById('bedGrid');
+    BEDS.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn';
+      btn.innerHTML = `<span>${b.k}</span><strong>${b.t}</strong><small>${b.d}</small>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx();
+        if (showcaseEl && !showcaseEl.paused) { showcaseEl.pause(); btnShowcase.textContent = 'Play 28s Showcase'; btnShowcase.classList.remove('playing'); }
+        if (activeBeds.has(b.f)) {
+          const n = activeBeds.get(b.f);
+          try { const t = ctx.currentTime; n.gain.gain.linearRampToValueAtTime(0.0001, t + 0.14); n.src.stop(t + 0.16); } catch (_) {}
+          activeBeds.delete(b.f);
+          btn.classList.remove('on');
+        } else {
+          const buf = await loadBuf(b.f);
+          const src = ctx.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.62, ctx.currentTime + 0.25);
+          src.connect(gain).connect(ctx.destination);
+          src.start(0);
+          activeBeds.set(b.f, { src, gain });
+          btn.classList.add('on');
+        }
+      });
+      bedGrid.appendChild(btn);
+    });
+    document.getElementById('btnStopBeds').addEventListener('click', stopAllBeds);
+
+    const padGrid = document.getElementById('padGrid');
+    PADS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pad';
+      btn.innerHTML = `<span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx();
+        if (showcaseEl && !showcaseEl.paused) { showcaseEl.pause(); btnShowcase.textContent = 'Play 28s Showcase'; btnShowcase.classList.remove('playing'); }
+        const buf = await loadBuf(p.f);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const g = ctx.createGain(); g.gain.value = 0.92;
+        src.connect(g).connect(ctx.destination);
+        src.start(0);
+        btn.classList.add('fired');
+        setTimeout(() => btn.classList.remove('fired'), 500);
+      });
+      padGrid.appendChild(btn);
+    });
+
+    const btnShowcase = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const timeLabel = document.getElementById('timeLabel');
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tick() {
+      if (!showcaseEl) return;
+      const d = showcaseEl.duration || 28, c = showcaseEl.currentTime || 0;
+      progFill.style.width = `${Math.min(100, (c / d) * 100)}%`;
+      timeLabel.textContent = `${fmt(c)} / ${fmt(d)}`;
+      if (!showcaseEl.paused) rafId = requestAnimationFrame(tick);
+    }
+    btnShowcase.addEventListener('click', () => {
+      stopAllBeds();
+      if (!showcaseEl) {
+        showcaseEl = new Audio('audio/TLK_SEQ_28s_vault_activation_showcase.mp3');
+        showcaseEl.addEventListener('ended', () => {
+          btnShowcase.textContent = 'Play 28s Showcase';
+          btnShowcase.classList.remove('playing');
+          progFill.style.width = '0%';
+        });
+      }
+      if (showcaseEl.paused) {
+        showcaseEl.play();
+        btnShowcase.textContent = 'Pause Showcase';
+        btnShowcase.classList.add('playing');
+        tick();
+      } else {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Resume Showcase';
+        btnShowcase.classList.remove('playing');
+        cancelAnimationFrame(rafId);
+      }
+    });
+    document.getElementById('progBar').addEventListener('click', e => {
+      if (!showcaseEl || !showcaseEl.duration) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      showcaseEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * showcaseEl.duration;
+      tick();
+    });
+  </script>
+</body>
+</html>
