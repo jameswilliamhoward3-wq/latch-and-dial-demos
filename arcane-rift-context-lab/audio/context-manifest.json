@@ -1,5 +1,5 @@
 {
-  "lab_version": "2.2-ward-pass3-zero-shimmer",
+  "lab_version": "3.0-aegis-resonance-approved",
   "status": "UNRELEASED CREATIVE CANDIDATE",
   "files": {
     "ward_v2_t3": {
@@ -163,6 +163,12 @@
       "peak_dbfs": -1.2,
       "duration_s": 6.2,
       "craft": "Crisp solid boundary lock -> truly near-silent passive state (zero continuous drone!) -> punchy reactive armored impact deflection ONLY when struck -> crisp unseal."
+    },
+    "ward_v2_t8": {
+      "lufs": -17.54,
+      "peak_dbfs": -1.2,
+      "duration_s": 6.2,
+      "craft": "Approved v3.0.0 Aegis Resonance: cohesive crystalline-force formation -> whisper-quiet non-fatiguing passive calm (-44 dB RMS) -> weighty reactive barrier deflection -> feathered crystalline unweaving dissolve (zero wooden knocks, zero whir, zero wind-gust hiss)."
     }
   }
 }

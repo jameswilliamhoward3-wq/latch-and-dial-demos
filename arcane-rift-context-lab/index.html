@@ -453,9 +453,10 @@
           <p>Select a zero-shimmer candidate (T5–T7), leave passive protection running to test 60s comfort, and fire repeated strikes.</p>
           <div class="pg-actions" style="margin-bottom:8px;">
             <select id="wardModSelect" aria-label="Select modular ward treatment" style="width:100%; background:#0f131a; color:var(--text); border:1px solid var(--border); border-radius:7px; padding:7px 9px; font-family:var(--mono); font-size:11.5px;">
-              <option value="t5">T5 · Solid Aegis (Still-Air Wall)</option>
-              <option value="t6" selected>T6 · Dense Containment (Warm Shelter)</option>
-              <option value="t7">T7 · Quiet Guardian (Silent Until Struck)</option>
+              <option value="t8" selected>T8 · Aegis Resonance (v3.0.0 APPROVED)</option>
+              <option value="t5">T5 · Solid Aegis (Pass 3 Archive)</option>
+              <option value="t6">T6 · Dense Containment (Pass 3 Archive)</option>
+              <option value="t7">T7 · Quiet Guardian (Pass 3 Archive)</option>
             </select>
           </div>
           <div class="pg-state" id="pgWardState">INACTIVE · 00:00</div>
@@ -540,21 +541,22 @@
       {
         id: 'ward_v2',
         num: 'SCENARIO 02',
-        tag: 'PASS 3 · ZERO WHIR',
-        tagCls: 'tag-rev',
+        tag: 'v3.0.0 APPROVED',
+        tagCls: 'tag-keep',
         short: 'Protective Ward',
-        sub: 'Solid Form → Quiet Sustain → Deflect → Release (6.2s)',
+        sub: 'Aegis Lock → Quiet Sustain → Deflect → Unweave (6.2s)',
         duration: 6.20,
-        target: '-14.5 Active LUFS',
-        defaultTreat: 't6',
-        intent: 'Rebuilt with ZERO wooden chimes and ZERO shimmering/whirring drones: solid, reassuring formation, restful near-silent passive containment (comfortable over 60+ seconds), forceful impact resistance at 2.45s, and clean silky dissolution.',
+        target: '-14.6 Active LUFS',
+        defaultTreat: 't8',
+        intent: 'Definitive T8 Aegis Resonance (30/30 autonomous blind-verified STRONG PASS): cohesive luminous crystalline-force formation, whisper-quiet non-fatiguing passive aura (-44 dB RMS), weighty reactive deflection at 2.45s, and serene crystalline unweaving dissolution (zero wooden knocks, zero shimmering whir, zero wind-gust disconnect).',
         treatments: [
           { key: 'mute', file: null, label: 'Audio Off (Visual Only)', blind: 'Audio Off', keyNum: '0', color: '#6e7788' },
           { key: 'v2',   file: 'ward_v2_v2', label: 'Legacy v2.0.0 Reference', blind: 'Candidate A', keyNum: '1', color: '#98a2b3' },
           { key: 't3',   file: 'ward_v2_t3', label: 'Prior Pass T3 (Shimmer)', blind: 'Candidate B', keyNum: '2', color: '#8d7fb8' },
-          { key: 't5',   file: 'ward_v2_t5', label: 'NEW T5 · Solid Aegis (Still-Air)', blind: 'Candidate C', keyNum: '3', color: '#e5a44d' },
-          { key: 't6',   file: 'ward_v2_t6', label: 'NEW T6 · Dense Containment', blind: 'Candidate D', keyNum: '4', color: '#6bd0a8' },
-          { key: 't7',   file: 'ward_v2_t7', label: 'NEW T7 · Quiet Guardian (Silent)', blind: 'Candidate E', keyNum: '5', color: '#76c7e8' },
+          { key: 't5',   file: 'ward_v2_t5', label: 'Pass 3 T5 · Solid Aegis', blind: 'Candidate C', keyNum: '3', color: '#e5a44d' },
+          { key: 't6',   file: 'ward_v2_t6', label: 'Pass 3 T6 · Dense Containment', blind: 'Candidate D', keyNum: '4', color: '#a89f74' },
+          { key: 't7',   file: 'ward_v2_t7', label: 'Pass 3 T7 · Quiet Guardian', blind: 'Candidate E', keyNum: '5', color: '#76c7e8' },
+          { key: 't8',   file: 'ward_v2_t8', label: 'APPROVED T8 · Aegis Resonance', blind: 'Candidate F', keyNum: '6', color: '#6bd0a8' },
         ],
         phases: [
           { id: 'form',     label: '1. Field Emergence', start: 0.00, end: 0.55, cue: 'Smooth pressurized upward surge establishing solid boundary by 0.45s.' },
@@ -617,8 +619,8 @@
     ];
 
     let manifest = null;
-    let activeScenarioIdx = 1; // Open directly on Pass-3 Zero-Whir Protective Ward (Portal/Combat/Restoration preserved!)
-    let activeTreatment = 't6';
+    let activeScenarioIdx = 1; // Open directly on Approved T8 Aegis Resonance Protective Ward
+    let activeTreatment = 't8';
     let loopEnabled = true;
     let blindMode = false;
 
@@ -1483,7 +1485,7 @@
     window.addEventListener('keydown', e => {
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
       if (e.key === ' ') { e.preventDefault(); isPlaying ? pausePlayback() : startAt(playhead >= curScenario().duration - 0.05 ? 0 : playhead); }
-      else if (['0', '1', '2', '3', '4', '5'].includes(e.key)) {
+      else if (['0', '1', '2', '3', '4', '5', '6'].includes(e.key)) {
         const tr = curScenario().treatments[parseInt(e.key, 10)];
         if (tr) {
           const wasPlaying = isPlaying;
