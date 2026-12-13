@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Arcane Rift v3.0.1 — 30-Cue Modular Spellcraft SFX Audition | Latch &amp; Dial</title>
+  <meta name="description" content="Audition Arcane Rift v3.0.1 in your browser: 45-second exact-product showcase, 5 seamless RIFF smpl loops, and all 30 modular Combat, Dimensional Portal, Restorative Mend, and Protective Ward SFX cues." />
+  <style>
+    :root {
+      --bg: #0a0c12;
+      --panel: #121622;
+      --panel-2: #191f30;
+      --border: #2a334a;
+      --text: #eff3fb;
+      --muted: #9aa7bf;
+      --violet: #9e8bff;
+      --cyan: #63d4ea;
+      --emerald: #5ed8a5;
+      --amber: #f0ab54;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #1c1836 0%, var(--bg) 56%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 64px; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet); }
+    h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; }
+    .lead { margin: 0 0 14px; color: var(--muted); max-width: 840px; font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: #d3dcf0; }
+    .badge-warn { border-color: rgba(240, 171, 84, 0.55); color: #fbd298; background: rgba(240, 171, 84, 0.10); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 17px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 15px; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn:hover { border-color: #54648c; }
+    .btn:focus-visible, .bed-btn:focus-visible, .pad:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .btn-primary { background: rgba(158, 139, 255, 0.18); border-color: var(--violet); color: #dcd4ff; }
+    .btn-primary.playing { background: rgba(94, 216, 165, 0.18); border-color: var(--emerald); color: #b7f6dc; }
+    .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .progress { flex: 1 1 240px; height: 9px; background: #07090f; border-radius: 999px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 84px; text-align: right; }
+    .bed-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 900px) { .bed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .bed-grid { grid-template-columns: 1fr; } }
+    .bed-btn {
+      text-align: left; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bed-btn span { font-family: var(--mono); font-size: 10px; color: var(--cyan); text-transform: uppercase; }
+    .bed-btn strong { font-size: 13px; }
+    .bed-btn small { font-size: 11.5px; color: var(--muted); }
+    .bed-btn.on { border-color: var(--emerald); background: #112620; box-shadow: inset 0 0 0 1px var(--emerald); }
+    .bed-btn.on span { color: var(--emerald); }
+    .fam-title { margin: 18px 0 10px; font-size: 14px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet); }
+    .pad-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 920px) { .pad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pad-grid { grid-template-columns: 1fr; } }
+    .pad {
+      text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0d111b; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pad:hover { border-color: #54648c; background: #151b2b; }
+    .pad.fired { border-color: var(--violet); background: #201a38; }
+    .pad .k { font-family: var(--mono); font-size: 10px; color: var(--cyan); }
+    .pad .t { font-size: 13px; font-weight: 650; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Latch &amp; Dial Audio &middot; Exact-Product Modular Spellcraft Audition</div>
+    <h1>Arcane Rift v3.0.1 &mdash; Event-Led Modular Spellcraft SFX</h1>
+    <p class="lead">30 modular, event-led magical sound effects spanning four distinct gameplay systems &mdash; <strong>Combat Spellcraft</strong>, <strong>Dimensional Portals</strong>, <strong>Restorative Mend</strong>, and <strong>Protective Ward (Aegis Resonance)</strong> &mdash; crafted exclusively from verified CC0 1.0 / Public-Domain acoustic Foley and deterministic spectral DSP.</p>
+    <div class="badges">
+      <span class="badge badge-warn">v3.0.1 Candidate &middot; Pending Final Release Verification</span>
+      <span class="badge">30 Modular Cues &middot; 48 kHz / 24-bit WAV + OGG</span>
+      <span class="badge">5 Seamless RIFF smpl Loops</span>
+      <span class="badge">45s Exact-Product Showcase</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://latch-and-dial-audio.itch.io/arcane-rift-spellcraft-sfx" target="_blank" rel="noopener">View Arcane Rift on itch.io ($4.00)</a>
+      <a class="btn" href="../arcane-rift-context-lab/">Open Audiovisual Comparison Lab</a>
+      <a class="btn" href="../">All Latch &amp; Dial Demos</a>
+    </div>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. 45-Second Exact-Product Spellcraft Showcase (v3.0.1)</h2>
+          <div class="sub">Assembled strictly from the 30 shipped v3.0.1 WAV cues &mdash; Dimensional Portal &rarr; Protective Aegis Ward &rarr; Combat Spellcraft &rarr; Restorative Mend.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <button id="btnShowcase" class="btn btn-primary" type="button">Play 45s Showcase</button>
+        <div class="progress" id="progBar" title="Seek showcase"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 0:45</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Seamless Gameplay State Loops (5 RIFF smpl Loops)</h2>
+          <div class="sub">Audition sustained charge, projectile flight, open portal threshold, channeled mend, and low-fatigue Aegis ward calm.</div>
+        </div>
+        <button id="btnStopBeds" class="btn" type="button">Mute All Loops</button>
+      </div>
+      <div class="bed-grid" id="bedGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>3. All 30 Modular Cues (4 Distinct Magical Systems)</h2>
+          <div class="sub">Every sound below is encoded directly from the exact v3.0.1 release candidate WAV masters (160 kbps MP3 browser preview).</div>
+        </div>
+      </div>
+      <div id="familiesRoot"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio &middot; Preview streams are 160/192 kbps MP3 only; paid v3.0.1 archive delivers 30 WAV (RIFF smpl) + 30 OGG + 45s showcase + integration guide.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    const activeBeds = new Map();
+    let showcaseEl = null, rafId = 0;
+
+    const BEDS = [
+      { f: 'AR_06_combat_charge_hold_loop',       k: 'AR_06 · COMBAT',  t: 'Charge Hold Loop',     d: 'Compressed arcane tension held at full charge' },
+      { f: 'AR_10_combat_projectile_flight_loop', k: 'AR_10 · COMBAT',  t: 'Projectile Flight',    d: 'Steady narrow-width energy bolt travel stream' },
+      { f: 'AR_16_portal_sustain_threshold_loop', k: 'AR_16 · PORTAL',  t: 'Portal Threshold',     d: 'Breathing 1.6x-wide dimensional aperture bed' },
+      { f: 'AR_22_mend_sustain_channel_loop',     k: 'AR_22 · MEND',    t: 'Mend Channel Loop',    d: 'Warm serene restorative channeling sustain' },
+      { f: 'AR_26_ward_sustain_quiet_loop',       k: 'AR_26 · WARD',    t: 'Aegis Quiet Sustain',  d: 'Ultra-restrained, zero-fatigue protective calm' },
+    ];
+
+    const FAMILIES = [
+      {
+        title: '01 · Combat Spellcraft (13 Cues)',
+        items: [
+          { f: 'AR_01_combat_cast_instant_a',         k: 'AR_01', t: 'Instant Cast A',      d: 'Snappy frame-zero tap cast variant A' },
+          { f: 'AR_02_combat_cast_instant_b',         k: 'AR_02', t: 'Instant Cast B',      d: 'Snappy frame-zero tap cast variant B' },
+          { f: 'AR_03_combat_charge_ignite',          k: 'AR_03', t: 'Charge Ignite',       d: 'Immediate button-down spark & intake' },
+          { f: 'AR_04_combat_charge_short_08s',       k: 'AR_04', t: 'Short Charge (0.8s)', d: 'Responsive combat build to release' },
+          { f: 'AR_05_combat_charge_extended_20s',    k: 'AR_05', t: 'Extended Charge (2s)',d: 'Heavy dramatic energy accumulation' },
+          { f: 'AR_06_combat_charge_hold_loop',       k: 'AR_06', t: 'Charge Hold Loop',    d: 'Loopable sustained max-charge state' },
+          { f: 'AR_07_combat_charge_ready_lock',      k: 'AR_07', t: 'Charge Ready Lock',   d: 'Crisp crystalline 100% readiness snap' },
+          { f: 'AR_08_combat_charge_interrupt',       k: 'AR_08', t: 'Charge Interrupt',    d: 'Cancel / stagger energy dissipation' },
+          { f: 'AR_09_combat_release_launch_full',    k: 'AR_09', t: 'Full Kinetic Release',d: 'Forceful whip-crack & sub launch' },
+          { f: 'AR_10_combat_projectile_flight_loop', k: 'AR_10', t: 'Projectile Flight',   d: 'Loopable steady travel emitter' },
+          { f: 'AR_11_combat_impact_light',           k: 'AR_11', t: 'Impact Light',        d: 'Crisp grazing hit for quick casts' },
+          { f: 'AR_12_combat_impact_heavy_a',         k: 'AR_12', t: 'Impact Heavy A',      d: 'Charged seismic arcane detonation A' },
+          { f: 'AR_13_combat_impact_heavy_b',         k: 'AR_13', t: 'Impact Heavy B',      d: 'Storm-stone seismic detonation B' },
+        ]
+      },
+      {
+        title: '02 · Dimensional Portals (6 Cues)',
+        items: [
+          { f: 'AR_14_portal_open_standard',          k: 'AR_14', t: 'Portal Open Standard',d: 'Hairline crackle tearing into wide doorway' },
+          { f: 'AR_15_portal_open_surge',             k: 'AR_15', t: 'Portal Open Surge',   d: 'Immediate high-drama rift expansion' },
+          { f: 'AR_16_portal_sustain_threshold_loop', k: 'AR_16', t: 'Portal Threshold',    d: 'Loopable breathing dimensional space' },
+          { f: 'AR_17_portal_transit_step_through',   k: 'AR_17', t: 'Portal Step-Through', d: 'Ear-pop membrane crossing & whoosh' },
+          { f: 'AR_18_portal_close_vacuum_seal',      k: 'AR_18', t: 'Vacuum Close Seal',   d: 'Inward suction pinch & crisp mono pop' },
+          { f: 'AR_19_portal_collapse_abrupt',        k: 'AR_19', t: 'Abrupt Rift Collapse',d: 'Unstable stutter into violent snap-shut' },
+        ]
+      },
+      {
+        title: '03 · Restorative Mend (5 Cues)',
+        items: [
+          { f: 'AR_20_mend_cast_quick_heal',          k: 'AR_20', t: 'Quick Heal Cast',     d: 'Responsive combat recovery bloom' },
+          { f: 'AR_21_mend_channel_rise',             k: 'AR_21', t: 'Mend Channel Rise',   d: 'Strained dissonance resolving to warmth' },
+          { f: 'AR_22_mend_sustain_channel_loop',     k: 'AR_22', t: 'Mend Sustain Loop',   d: 'Loopable serene restorative aura' },
+          { f: 'AR_23_mend_wholeness_complete_bloom', k: 'AR_23', t: 'Wholeness Bloom',     d: 'Luminous 100% completion chord & exhale' },
+          { f: 'AR_24_mend_cleanse_relief',           k: 'AR_24', t: 'Cleanse & Relief',    d: 'Debuff purification & airy release' },
+        ]
+      },
+      {
+        title: '04 · Protective Ward — Aegis Resonance (6 Cues)',
+        items: [
+          { f: 'AR_25_ward_activate_aegis',           k: 'AR_25', t: 'Aegis Activate',      d: 'Weighty force-membrane expansion & lock' },
+          { f: 'AR_26_ward_sustain_quiet_loop',       k: 'AR_26', t: 'Aegis Quiet Sustain', d: 'Whisper-quiet zero-whir passive loop' },
+          { f: 'AR_27_ward_deflect_light',            k: 'AR_27', t: 'Ward Deflect Light',  d: 'Crisp glancing barrier bounce & ricochet' },
+          { f: 'AR_28_ward_deflect_heavy',            k: 'AR_28', t: 'Ward Deflect Heavy',  d: 'Sub-anchored heavy shock absorption' },
+          { f: 'AR_29_ward_shatter_break',            k: 'AR_29', t: 'Ward Shatter Break',  d: 'Overload collapse & crystalline shards' },
+          { f: 'AR_30_ward_dissolve_calm',            k: 'AR_30', t: 'Ward Calm Dissolve',  d: 'Feathered crystalline lattice unweave' },
+        ]
+      }
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(name) {
+      if (cache.has(name)) return cache.get(name);
+      const r = await fetch(`audio/${name}.mp3`);
+      const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+      cache.set(name, buf);
+      return buf;
+    }
+    function stopAllBeds() {
+      for (const [, node] of activeBeds.entries()) {
+        try { const t = ctx.currentTime; node.gain.gain.linearRampToValueAtTime(0.0001, t + 0.16); node.src.stop(t + 0.18); } catch (_) {}
+      }
+      activeBeds.clear();
+      document.querySelectorAll('.bed-btn').forEach(b => b.classList.remove('on'));
+    }
+    function pauseShowcase() {
+      if (showcaseEl && !showcaseEl.paused) {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Play 45s Showcase';
+        btnShowcase.classList.remove('playing');
+      }
+    }
+
+    const bedGrid = document.getElementById('bedGrid');
+    BEDS.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn';
+      btn.innerHTML = `<span>${b.k}</span><strong>${b.t}</strong><small>${b.d}</small>`;
+      btn.addEventListener('click', async () => {
+        ensureCtx(); pauseShowcase();
+        if (activeBeds.has(b.f)) {
+          const n = activeBeds.get(b.f);
+          try { const t = ctx.currentTime; n.gain.gain.linearRampToValueAtTime(0.0001, t + 0.16); n.src.stop(t + 0.18); } catch (_) {}
+          activeBeds.delete(b.f); btn.classList.remove('on');
+        } else {
+          const buf = await loadBuf(b.f);
+          const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.70, ctx.currentTime + 0.24);
+          src.connect(gain).connect(ctx.destination);
+          src.start(0);
+          activeBeds.set(b.f, { src, gain }); btn.classList.add('on');
+        }
+      });
+      bedGrid.appendChild(btn);
+    });
+    document.getElementById('btnStopBeds').addEventListener('click', stopAllBeds);
+
+    const famRoot = document.getElementById('familiesRoot');
+    FAMILIES.forEach(fam => {
+      const h = document.createElement('div');
+      h.className = 'fam-title';
+      h.textContent = fam.title;
+      famRoot.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'pad-grid';
+      fam.items.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pad';
+        btn.innerHTML = `<span class="k">${p.k}</span><span class="t">${p.t}</span><span class="d">${p.d}</span>`;
+        btn.addEventListener('click', async () => {
+          ensureCtx(); pauseShowcase();
+          const buf = await loadBuf(p.f);
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const g = ctx.createGain(); g.gain.value = 0.90;
+          src.connect(g).connect(ctx.destination);
+          src.start(0);
+          btn.classList.add('fired');
+          setTimeout(() => btn.classList.remove('fired'), 450);
+        });
+        grid.appendChild(btn);
+      });
+      famRoot.appendChild(grid);
+    });
+
+    const btnShowcase = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const timeLabel = document.getElementById('timeLabel');
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tick() {
+      if (!showcaseEl) return;
+      const d = showcaseEl.duration || 45, c = showcaseEl.currentTime || 0;
+      progFill.style.width = `${Math.min(100, (c / d) * 100)}%`;
+      timeLabel.textContent = `${fmt(c)} / ${fmt(d)}`;
+      if (!showcaseEl.paused) rafId = requestAnimationFrame(tick);
+    }
+    btnShowcase.addEventListener('click', () => {
+      stopAllBeds();
+      if (!showcaseEl) {
+        showcaseEl = new Audio('audio/Arcane-Rift-v3.0.1-Showcase-45s.mp3');
+        showcaseEl.addEventListener('ended', () => {
+          btnShowcase.textContent = 'Play 45s Showcase';
+          btnShowcase.classList.remove('playing');
+          progFill.style.width = '0%';
+        });
+      }
+      if (showcaseEl.paused) {
+        showcaseEl.play();
+        btnShowcase.textContent = 'Pause Showcase';
+        btnShowcase.classList.add('playing');
+        tick();
+      } else {
+        showcaseEl.pause();
+        btnShowcase.textContent = 'Resume Showcase';
+        btnShowcase.classList.remove('playing');
+        cancelAnimationFrame(rafId);
+      }
+    });
+    document.getElementById('progBar').addEventListener('click', e => {
+      if (!showcaseEl || !showcaseEl.duration) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      showcaseEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * showcaseEl.duration;
+      tick();
+    });
+  </script>
+</body>
+</html>
