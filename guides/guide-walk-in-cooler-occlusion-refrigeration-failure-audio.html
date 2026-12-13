@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#111b20" />
+  <title>Walk-In Cooler Occlusion &amp; Commercial Refrigeration Failure Audio in Horror/Survival Games | Latch &amp; Dial</title>
+  <meta name="description" content="How to wire realistic walk-in freezer door occlusion, compressor short-cycling, rattling evaporator fans, thermal-overload brownouts, and defrost drips in Godot 4 and Unity." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-walk-in-cooler-occlusion-refrigeration-failure-audio.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Walk-In Cooler Occlusion &amp; Commercial Refrigeration Failure Audio" />
+  <meta property="og:description" content="Design believable cold-storage audio states with insulated door LPF transitions, hard-start relays, brownout trips, and silent defrost drips." />
+  <meta property="og:url" content="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-walk-in-cooler-occlusion-refrigeration-failure-audio.html" />
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#111b20;color:#e8e4d8;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#79e0ed;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #79e0ed;outline-offset:3px}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#111b20;padding:.5rem;z-index:5}
+    .wrap{max-width:1120px;margin:auto;padding:0 1.25rem}.top{border-bottom:1px solid #4b5857;background:#18262b}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}.brand{font-size:.92rem;font-weight:800;letter-spacing:.16em;text-decoration:none;color:#8be9f5}
+    .hero{padding:3.5rem 0 2.25rem;background:linear-gradient(130deg,#152c36,#111b20 72%)}.eyebrow{color:#6fd4e0;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700}
+    h1{font-size:clamp(1.9rem,4.5vw,3.3rem);line-height:1.12;max-width:22ch;margin:.5rem 0 1rem}h2{font-size:clamp(1.4rem,2.8vw,1.95rem);line-height:1.25;margin:2.2rem 0 .75rem}
+    .lead{font-size:1.12rem;max-width:68ch;color:#d4d8d2}.meta{color:#aab8b3;font-size:.9rem}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:2.5rem;padding-top:2rem;padding-bottom:4rem}main{min-width:0}aside{align-self:start;position:sticky;top:1rem}
+    .panel,.tool{border:1px solid #4e666d;background:#17262d;border-radius:10px;padding:1.25rem;margin:1.5rem 0}.tool{border-color:#4b98a8;background:#162a33}.tool h2{margin-top:0}
+    .cta{display:inline-block;background:#6fd4e0;color:#0b1a20!important;padding:.65rem 1rem;border-radius:5px;font-weight:800;text-decoration:none;margin:.25rem .4rem .25rem 0}.cta:hover{background:#9ae8f1}
+    .secondary{display:inline-block;border:1px solid #6fd4e0;padding:.57rem .9rem;border-radius:5px;text-decoration:none;margin:.25rem .4rem .25rem 0}
+    code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#9ae8f1}
+    pre{overflow-x:auto;background:#0b1419;padding:1rem;border-radius:6px;border:1px solid #466068;color:#e8e4d8;font-size:.84rem;line-height:1.5}pre code{color:inherit}
+    button{background:#6fd4e0;color:#0b1a20;border:0;border-radius:4px;padding:.55rem .9rem;font:inherit;font-weight:700;cursor:pointer;margin:.2rem .25rem .2rem 0}button[aria-pressed=true]{background:#b8f2f9}
+    .result{border-left:3px solid #6fd4e0;padding:.65rem 1rem;margin:1rem 0;background:#112027}ul,ol{padding-left:1.4rem}li{margin:.4rem 0}
+    footer{border-top:1px solid #4b5857;padding:2rem 0;color:#aab8b3;font-size:.9rem}
+    @media(max-width:820px){.layout{grid-template-columns:1fr;gap:0}aside{position:static;order:-1}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Wire Walk-In Cooler Occlusion and Commercial Refrigeration Failure Audio",
+    "description": "Use interior/exterior door occlusion crossfades, compressor duty-cycle failure states, and defrost drip silence to build horror and survival atmosphere.",
+    "url": "https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-walk-in-cooler-occlusion-refrigeration-failure-audio.html",
+    "publisher": {"@type": "Organization", "name": "Latch & Dial"},
+    "step": [
+      {"@type": "HowToStep", "name": "Pair exterior and interior loops", "text": "Run both muffled hallway condenser hum and bright interior evaporator airflow in phase-locked crossfade."},
+      {"@type": "HowToStep", "name": "Trigger seal clicks on door state", "text": "Sync magnetic gasket break and heavy seal thud with the LPF cutoff transition."},
+      {"@type": "HowToStep", "name": "Use silence as the climax", "text": "Drop from rattling fan and brownout thermal-overload trip into cold dead air with slow meltwater drips."}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to guide</a>
+  <header class="top"><div class="wrap nav"><a class="brand" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/">LATCH &amp; DIAL</a><a href="#console">Open Cold-Storage Console &darr;</a></div></header>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Environmental Systems / Horror &amp; Survival Audio</p>
+      <h1>Walk-in cooler occlusion &amp; commercial refrigeration failure audio</h1>
+      <p class="lead">Nothing anchors a back-of-house kitchen, morgue, lab, or convenience-store horror scene faster than a walk-in cooler whose heavy gasket door seals out the hallway&mdash;and whose compressor suddenly trips offline, leaving nothing but ice cracks and slow meltwater drips.</p>
+      <p class="meta">Practical audio guide &middot; Godot 4 &amp; Unity &middot; Updated 13 December 2026</p>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <main id="content">
+      <section id="occlusion">
+        <h2>1. Why insulated cooler doors need dual-perspective beds</h2>
+        <p>A 4-inch polyurethane foam walk-in door behaves like a steep acoustic low-pass filter around <code>420&ndash;650 Hz</code>. Simply turning a single hum loop up and down feels flat. Instead, crossfade between a muffled <strong>exterior hallway condenser bed</strong> and a crisp, bright <strong>interior evaporator fan bed</strong> timed directly to the door angle:</p>
+        <ul>
+          <li><strong>Door Sealed (Outside):</strong> Exterior hum at <code>0 dB</code>, interior evaporator at <code>-28 dB</code> (or muted).</li>
+          <li><strong>Magnetic Gasket Break:</strong> Fire the suction-seal pop as <code>door_angle &gt; 3&deg;</code> and crossfade over <code>180 ms</code>.</li>
+          <li><strong>Inside Walk-In (Door Closed):</strong> Bright evaporator blower + 50/60 Hz cabinet resonance; attenuate hallway ambience by <code>-16 dB</code> with a <code>550 Hz</code> LPF.</li>
+        </ul>
+      </section>
+
+      <section id="states">
+        <h2>2. The 4-stage refrigeration failure arc</h2>
+        <ol>
+          <li><strong>Healthy Duty Cycle:</strong> Steady compressor hum, occasional thermostat relay click, crisp defrost cycle. Pair quietly with overhead fluorescent ballast hum (like <em>Last Light</em>) for instant utilitarian realism.</li>
+          <li><strong>Mechanical Stress:</strong> Bent evaporator fan blade ticking/rattling rhythmically against frost buildup, paired with hard-start compressor shuddering.</li>
+          <li><strong>Brownout &amp; Thermal-Overload Trip:</strong> Voltage sag drops motor pitch briefly before the Klixon bimetal thermal switch snaps the compressor dead with a sudden coast-down silence.</li>
+          <li><strong>Post-Failure Thaw:</strong> The absence of the hum is what triggers player dread. Layer dry frost contraction cracks and slow individual meltwater drips into a quiet, dead-air stainless steel box.</li>
+        </ol>
+      </section>
+
+      <section id="code">
+        <h2>3. Godot 4 GDScript: Door Occlusion &amp; Power-Trip Controller</h2>
+<pre><code>extends Node3D
+
+@onready var ext_hum: AudioStreamPlayer3D = $ExteriorCondenserLoop
+@onready var int_fan: AudioStreamPlayer3D = $InteriorEvaporatorLoop
+@onready var sfx_oneshot: AudioStreamPlayer3D = $MechanismOneShot
+
+@export var cue_gasket_open: AudioStream
+@export var cue_gasket_seal: AudioStream
+@export var cue_thermal_trip: AudioStream
+@export var cue_defrost_drip_loop: AudioStream
+
+var power_alive := true
+
+func set_door_open(open: bool) -&gt; void:
+    sfx_oneshot.stream = cue_gasket_open if open else cue_gasket_seal
+    sfx_oneshot.play()
+    if not power_alive:
+        return
+    var tw := create_tween().set_parallel(true)
+    tw.tween_property(int_fan, "volume_db", -2.0 if open else -26.0, 0.20)
+    tw.tween_property(ext_hum, "volume_db", -10.0 if open else -3.0, 0.20)
+
+func trigger_thermal_overload_trip() -&gt; void:
+    power_alive = false
+    sfx_oneshot.stream = cue_thermal_trip
+    sfx_oneshot.play()
+    var tw := create_tween().set_parallel(true)
+    tw.tween_property(int_fan, "volume_db", -60.0, 0.45)
+    tw.tween_property(ext_hum, "volume_db", -60.0, 0.45)
+    tw.chain().tween_callback(func():
+        int_fan.stream = cue_defrost_drip_loop
+        int_fan.volume_db = -8.0
+        int_fan.play()
+    )</code></pre>
+      </section>
+
+      <section class="tool" id="console">
+        <h2>4. Test Interior vs. Exterior Occlusion Live</h2>
+        <p>Select a cooler failure state below, then launch the interactive browser console to toggle the walk-in door occlusion filter in real time:</p>
+        <div role="group" aria-label="Cooler states" id="coolerStates">
+          <button type="button" data-st="normal" aria-pressed="true">Healthy Duty</button>
+          <button type="button" data-st="rattle" aria-pressed="false">Frost-Rattle Fan</button>
+          <button type="button" data-st="trip" aria-pressed="false">Thermal Overload Trip</button>
+          <button type="button" data-st="thaw" aria-pressed="false">Silent Thaw &amp; Drips</button>
+        </div>
+        <p class="result" id="coolerOut" role="status" aria-live="polite"><strong>Healthy Duty:</strong> Smooth 50/60 Hz compressor hum outside; bright evaporator airflow inside when gasket breaks.</p>
+        <p>
+          <a class="cta" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/frostfault/">Open Frostfault Live Cold-Storage Console (18 Cues)</a>
+          <a class="secondary" href="https://latchanddial.gumroad.com/l/frostfault-refrigeration-failure-sfx?utm_source=guide&amp;utm_medium=organic&amp;utm_campaign=frostfault_seo">Get Frostfault on Gumroad &middot; $3.99</a>
+        </p>
+      </section>
+    </main>
+
+    <aside>
+      <div class="panel">
+        <h2>Related Libraries</h2>
+        <ul>
+          <li><a href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/frostfault/">Frostfault Console</a> &mdash; 18 commercial cooler &amp; compressor failure SFX ($3.99)</li>
+          <li><a href="https://latch-and-dial-audio.itch.io/last-light-fluorescent-hum-failure-sfx">Last Light</a> &mdash; Fluorescent tube ballast hum &amp; flicker SFX ($3.00)</li>
+          <li><a href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/dead-channel/">Dead Channel Console</a> &mdash; 36 building PA &amp; intercom failure SFX ($3.99)</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer><div class="wrap">Latch &amp; Dial &middot; Practical game-audio tools, modular SFX libraries, and implementation guides.</div></footer>
+  <script>
+    const m = {
+      normal: '<strong>Healthy Duty:</strong> Smooth 50/60 Hz compressor hum outside; bright evaporator airflow inside when gasket breaks.',
+      rattle: '<strong>Frost-Rattle Fan:</strong> Bent evaporator blade grazing ice crust + labored compressor hard-start relay clicks.',
+      trip: '<strong>Thermal Overload Trip:</strong> Momentary voltage sag followed by a sharp Klixon relay snap and rapid motor coast-down.',
+      thaw: '<strong>Silent Thaw &amp; Drips:</strong> Sudden cold dead air punctuated only by brittle frost cracks and irregular meltwater droplets.'
+    };
+    document.querySelectorAll('#coolerStates button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#coolerStates button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.getElementById('coolerOut').innerHTML = m[b.dataset.st];
+    }));
+  </script>
+</body>
+</html>

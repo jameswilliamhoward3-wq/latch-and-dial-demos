@@ -208,20 +208,32 @@
     </main>
 
     <section id="audio-studio" style="margin-top:32px;" aria-label="Interactive Game Audio Audition Consoles">
-      <h2 style="margin:0 0 14px; font-size:22px;">Interactive Game Audio Audition Consoles (Live Commercial Libraries)</h2>
-      <div class="grid" style="margin-top:0;">
-        <article class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0 0 6px; font-size:22px;">Interactive Game Audio Audition Consoles</h2>
+          <p style="margin:0; font-size:14px; color:var(--muted);">Every library ships in <strong>48 kHz / 24-bit stereo WAV + OGG Vorbis</strong> with inclusive RIFF <code>smpl</code> loop markers, exact-product showcases, and a <strong>Royalty-Free Commercial License</strong> (no attribution required).</p>
+        </div>
+        <div role="group" aria-label="Filter audio libraries by genre" id="audioFilterBar" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-teal" data-audio-filter="all" aria-pressed="true" style="cursor:pointer; border:1px solid var(--border); padding:7px 12px; font-size:12.5px;">All (9)</button>
+          <button type="button" class="btn btn-ghost" data-audio-filter="horror" aria-pressed="false" style="cursor:pointer; padding:7px 12px; font-size:12.5px;">Horror &amp; Infrastructure</button>
+          <button type="button" class="btn btn-ghost" data-audio-filter="fantasy" aria-pressed="false" style="cursor:pointer; padding:7px 12px; font-size:12.5px;">Fantasy &amp; Nature</button>
+          <button type="button" class="btn btn-ghost" data-audio-filter="scifi" aria-pressed="false" style="cursor:pointer; padding:7px 12px; font-size:12.5px;">Sci-Fi &amp; Industrial</button>
+        </div>
+      </div>
+      <div class="grid" id="audioGrid" style="margin-top:0;">
+        <article class="card" data-audio-cat="fantasy">
+          <img src="assets/arcane_rift_cover.jpg" alt="Arcane Rift v3.0.1 Event-Led Modular Spellcraft SFX" width="1280" height="720" />
           <div class="card-body">
             <span class="pill pill-teal">v3.0.1 Live &middot; itch.io $4.00</span>
             <h2>Arcane Rift v3.0.1 &mdash; Event-Led Modular Spellcraft SFX</h2>
-            <p>30 modular magical sound effects across Combat Spellcraft, Dimensional Portals, Restorative Mend, and Protective Aegis Ward — 5 seamless RIFF smpl loops + 45s exact-product showcase.</p>
+            <p>30 modular magical sound effects across Combat Spellcraft, Dimensional Portals, Restorative Mend, and Protective Aegis Ward &mdash; 5 seamless RIFF smpl loops + 45s exact-product showcase.</p>
             <div class="actions">
               <a class="btn btn-teal" href="./arcane-rift-v3/">Open Spellcraft Audition &rarr;</a>
               <a class="btn btn-ghost" href="https://latch-and-dial-audio.itch.io/arcane-rift-spellcraft-sfx" target="_blank" rel="noopener noreferrer">itch.io ($4.00)</a>
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="horror scifi">
           <img src="railstate/cover.jpg" alt="Railstate Commuter Rail, Subway Station and Pneumatic Transit SFX" width="1280" height="720" />
           <div class="card-body">
             <span class="pill pill-amber">Interactive Preview &middot; Releasing on Gumroad</span>
@@ -233,7 +245,7 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="horror">
           <img src="frostfault/cover.jpg" alt="Frostfault Commercial Refrigeration and Compressor Failure SFX" width="1280" height="720" />
           <div class="card-body">
             <span class="pill pill-teal">New Release &middot; Gumroad $3.99</span>
@@ -245,21 +257,21 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="horror scifi">
           <img src="dead-channel/cover.jpg" alt="Dead Channel Building PA and Emergency Intercom Failure SFX" width="1280" height="720" />
           <div class="card-body">
             <span class="pill pill-amber">New Release &middot; Gumroad $3.99</span>
             <h2>Dead Channel &mdash; Building PA &amp; Intercom Failure</h2>
-            <p>36 wordless, state-driven cues across Normal, Degrading, Emergency, Dead-Air, and Restore states — engineered through 70V ceiling-horn filtering and concrete hallway reflections.</p>
+            <p>36 wordless, state-driven cues across Normal, Degrading, Emergency, Dead-Air, and Restore states &mdash; engineered through 70V ceiling-horn filtering and concrete hallway reflections.</p>
             <div class="actions">
               <a class="btn btn-amber" href="./dead-channel/">Open PA Console &rarr;</a>
               <a class="btn btn-ghost" href="https://latchanddial.gumroad.com/l/dead-channel-pa-intercom-sfx" target="_blank" rel="noopener noreferrer">Gumroad ($3.99)</a>
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="fantasy">
           <div class="card-body">
-            <span class="pill pill-teal">v3.0.0 Live &middot; itch.io $4.99</span>
+            <span class="pill pill-teal">v3.0.1 Live &middot; itch.io $4.99</span>
             <h2>Longwater v3 &mdash; Naturalistic River &amp; Bridge Ambience</h2>
             <p>24 naturalistic field-recording river loops, perspective shifts, and real-water interactive cues paired with a Godot 4 distance-blending &amp; under-bridge LPF zone controller.</p>
             <div class="actions">
@@ -268,9 +280,9 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="fantasy">
           <div class="card-body">
-            <span class="pill pill-emerald">v3.0.0 Live &middot; itch.io $3.00</span>
+            <span class="pill pill-emerald">v3.0.1 Live &middot; itch.io $3.00</span>
             <h2>Alchemy Crucible v3 &mdash; Organic Foley Crafting SFX</h2>
             <p>16 acoustic Foley cues: simmering cauldrons, liquid pours, glass/cork interactions, mortar grinds, hearth flames, and radiant potion transmutations.</p>
             <div class="actions">
@@ -279,9 +291,9 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="scifi">
           <div class="card-body">
-            <span class="pill pill-teal">v3.0.0 Live &middot; itch.io $4.99</span>
+            <span class="pill pill-teal">v3.0.1 Live &middot; itch.io $4.99</span>
             <h2>Titanlock v3 &mdash; Armored Vault &amp; Sci-Fi Door SFX</h2>
             <p>16 physical heavy-steel vault latches, rotary gear wheels, geared DC servos, pneumatic airlocks, security card readers, and bulkhead stress impacts.</p>
             <div class="actions">
@@ -290,9 +302,9 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="scifi horror">
           <div class="card-body">
-            <span class="pill pill-teal">v2.0.0 Live &middot; itch.io $3.00</span>
+            <span class="pill pill-teal">v2.0.1 Live &middot; itch.io $3.00</span>
             <h2>Pressure Drive v2 &mdash; Submersible Propulsion &amp; Cavitation</h2>
             <p>16 stereo 48 kHz/24-bit WAV + OGG cues: 7 seamless 20s propulsion, depth, and ballast loops, real bubble-collapse cavitation, steel bulkhead groans, and Godot 4 controller.</p>
             <div class="actions">
@@ -301,11 +313,11 @@
             </div>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-audio-cat="scifi">
           <div class="card-body">
-            <span class="pill pill-amber">v2.0.0 Live &middot; itch.io $4.00</span>
+            <span class="pill pill-amber">v2.0.1 Live &middot; itch.io $4.00</span>
             <h2>Signal Loom v2 &mdash; Tactical HUD &amp; Telemetry SFX</h2>
-            <p>18 new acoustic-alchemy HUD micro-switches, motorized panels, telemetry locks, console boot, breach warnings, and 2 seamless loops — included alongside the v1.0.0 Objective/Proximity kit.</p>
+            <p>18 new acoustic-alchemy HUD micro-switches, motorized panels, telemetry locks, console boot, breach warnings, and 2 seamless loops &mdash; included alongside the v1.0.1 Objective/Proximity kit.</p>
             <div class="actions">
               <a class="btn btn-amber" href="./signal-loom/">Open HUD Console &rarr;</a>
               <a class="btn btn-ghost" href="https://latch-and-dial-audio.itch.io/signal-loom-objective-proximity-arrival-cues" target="_blank" rel="noopener noreferrer">itch.io ($4.00)</a>
@@ -383,6 +395,9 @@
     <section style="margin-top:32px;">
       <h2 style="margin:0 0 14px; font-size:22px;">Practical Indie Workflow Guides</h2>
       <div class="grid" style="margin-top:0;">
+        <article class="card"><div class="card-body"><span class="pill pill-teal">Fantasy &amp; RPG Audio</span><h2 style="font-size:18px;">Event-Led Spellcraft State Machines (Godot 4 &amp; Unity)</h2><p>Wire modular charge ramps, readiness cues, early fizzle interrupts, kinetic casts, and low-fatigue protective wards with GDScript and C#.</p><div class="actions"><a class="btn btn-ghost" href="./guides/guide-event-led-spellcraft-audio-state-machines-godot-unity.html">Read Guide &rarr;</a><a class="btn btn-teal" href="./arcane-rift-v3/">Audition 30 Cues</a></div></div></article>
+        <article class="card"><div class="card-body"><span class="pill pill-teal">Horror &amp; Occlusion</span><h2 style="font-size:18px;">Walk-In Cooler Occlusion &amp; Refrigeration Failure Audio</h2><p>Crossfade interior/exterior cooler beds on gasket break, trigger thermal-overload brownout trips, and let silent thaw drips build tension.</p><div class="actions"><a class="btn btn-ghost" href="./guides/guide-walk-in-cooler-occlusion-refrigeration-failure-audio.html">Read Guide &rarr;</a><a class="btn btn-teal" href="./frostfault/">Try Cooler Console</a></div></div></article>
+        <article class="card"><div class="card-body"><span class="pill pill-amber">Transit &amp; Sim Audio</span><h2 style="font-size:18px;">Subway &amp; Commuter Rail Door, Brake &amp; Traction Transitions</h2><p>Avoid pitch-drifting train loops using door-aperture filtering, 0 km/h traction ramps, and cadence-locked constant-RPM cruise beds.</p><div class="actions"><a class="btn btn-ghost" href="./guides/guide-commuter-rail-subway-door-traction-audio-transitions.html">Read Guide &rarr;</a><a class="btn btn-amber" href="./railstate/">Try Transit Console</a></div></div></article>
         <article class="card"><div class="card-body"><span class="pill pill-amber">Horror &amp; Sim Audio</span><h2 style="font-size:18px;">Design a Five-State Horror PA &amp; Intercom Arc</h2><p>Build a wordless Normal &rarr; Degrade &rarr; Emergency &rarr; Dead-Air &rarr; Restore PA audio system with 70V ceiling-horn filtering and interactive loudness checks.</p><div class="actions"><a class="btn btn-ghost" href="./guides/guide-state-driven-horror-pa-intercom-sfx.html">Read Guide &rarr;</a><a class="btn btn-amber" href="./dead-channel/">Try PA Console</a></div></div></article>
         <article class="card"><div class="card-body"><span class="pill pill-teal">Godot 4 Audio</span><h2 style="font-size:18px;">Seamless Looping Ambient Audio in Godot 4</h2><p>WAV RIFF <code>smpl</code> vs Ogg Vorbis loop boundaries, interactive sample-position calculator, and under-bridge spatial transitions.</p><div class="actions"><a class="btn btn-ghost" href="./guides/guide-seamless-looping-ambient-audio-godot4.html">Read Guide &rarr;</a><a class="btn btn-teal" href="./longwater/">Try River Sim</a></div></div></article>
         <article class="card"><div class="card-body"><span class="pill pill-amber">Audio Loop QA</span><h2 style="font-size:18px;">Fix Clicking Audio Loops &amp; True-Peak Overs</h2><p>Interactive diagnostic checklist for zero-crossing mismatches, spectral seam jumps, and lossy OGG decode clicks before shipping.</p><div class="actions"><a class="btn btn-ghost" href="./guides/guide-fix-clicking-audio-loops-wav-true-peak.html">Read Guide &rarr;</a><a class="btn btn-ghost" href="./wavcheck/">Open WavCheck</a></div></div></article>
@@ -429,5 +444,26 @@
       <span><a href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener noreferrer">latchanddial.gumroad.com</a> &middot; <a href="https://latch-and-dial-audio.itch.io/" target="_blank" rel="noopener noreferrer">latch-and-dial-audio.itch.io</a></span>
     </footer>
   </div>
+  <script>
+    (function(){
+      const bar = document.getElementById('audioFilterBar');
+      const cards = document.querySelectorAll('#audioGrid > article');
+      if (!bar || !cards.length) return;
+      bar.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.audioFilter;
+          bar.querySelectorAll('button').forEach(b => {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', String(on));
+            b.className = on ? 'btn btn-teal' : 'btn btn-ghost';
+          });
+          cards.forEach(c => {
+            const cats = (c.dataset.audioCat || '').split(' ');
+            c.style.display = (f === 'all' || cats.includes(f)) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

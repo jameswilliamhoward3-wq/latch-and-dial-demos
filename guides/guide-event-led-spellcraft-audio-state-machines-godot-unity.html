@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#111b20" />
+  <title>Build an Event-Led Spellcraft Audio State Machine in Godot 4 &amp; Unity | Latch &amp; Dial</title>
+  <meta name="description" content="Stop playing single fire-and-forget magic SFX. Wire modular charge, hold, interrupt, kinetic release, projectile flight, and low-fatigue protective ward states in Godot 4 and Unity." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-event-led-spellcraft-audio-state-machines-godot-unity.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Build an Event-Led Spellcraft Audio State Machine in Godot 4 &amp; Unity" />
+  <meta property="og:description" content="Practical GDScript and C# architecture for responsive spell charging, early fizzle interrupts, kinetic casts, and quiet sustained protective wards." />
+  <meta property="og:url" content="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-event-led-spellcraft-audio-state-machines-godot-unity.html" />
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#111b20;color:#e8e4d8;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#edc879;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #f3d795;outline-offset:3px}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#111b20;padding:.5rem;z-index:5}
+    .wrap{max-width:1120px;margin:auto;padding:0 1.25rem}.top{border-bottom:1px solid #4b5857;background:#18262b}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}.brand{font-size:.92rem;font-weight:800;letter-spacing:.16em;text-decoration:none;color:#f2d394}
+    .hero{padding:3.5rem 0 2.25rem;background:linear-gradient(130deg,#1d2b38,#111b20 72%)}.eyebrow{color:#e1b45e;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700}
+    h1{font-size:clamp(1.9rem,4.5vw,3.4rem);line-height:1.12;max-width:22ch;margin:.5rem 0 1rem}h2{font-size:clamp(1.4rem,2.8vw,1.95rem);line-height:1.25;margin:2.2rem 0 .75rem}
+    .lead{font-size:1.12rem;max-width:68ch;color:#d4d8d2}.meta{color:#aab8b3;font-size:.9rem}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:2.5rem;padding-top:2rem;padding-bottom:4rem}main{min-width:0}aside{align-self:start;position:sticky;top:1rem}
+    .panel,.tool{border:1px solid #5a6864;background:#1a282d;border-radius:10px;padding:1.25rem;margin:1.5rem 0}.tool{border-color:#9c7d43;background:#202e31}.tool h2{margin-top:0}
+    .cta{display:inline-block;background:#d1a85b;color:#142025!important;padding:.65rem 1rem;border-radius:5px;font-weight:800;text-decoration:none;margin:.25rem .4rem .25rem 0}.cta:hover{background:#efd397}
+    .secondary{display:inline-block;border:1px solid #d1a85b;padding:.57rem .9rem;border-radius:5px;text-decoration:none;margin:.25rem .4rem .25rem 0}
+    code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#f3d795}
+    pre{overflow-x:auto;background:#0b1419;padding:1rem;border-radius:6px;border:1px solid #50615d;color:#e8e4d8;font-size:.84rem;line-height:1.5}pre code{color:inherit}
+    button{background:#d1a85b;color:#142025;border:0;border-radius:4px;padding:.55rem .9rem;font:inherit;font-weight:700;cursor:pointer;margin:.2rem .25rem .2rem 0}button[aria-pressed=true]{background:#f0d99c}
+    .result{border-left:3px solid #d1a85b;padding:.65rem 1rem;margin:1rem 0;background:#142126}ul,ol{padding-left:1.4rem}li{margin:.4rem 0}
+    footer{border-top:1px solid #4b5857;padding:2rem 0;color:#aab8b3;font-size:.9rem}
+    @media(max-width:820px){.layout{grid-template-columns:1fr;gap:0}aside{position:static;order:-1}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Build an Event-Led Spellcraft Audio State Machine in Godot 4 and Unity",
+    "description": "Wire modular spell charging, readiness peaks, early interrupts, kinetic release, and low-fatigue protective wards in Godot 4 and Unity.",
+    "url": "https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-event-led-spellcraft-audio-state-machines-godot-unity.html",
+    "publisher": {"@type": "Organization", "name": "Latch & Dial"},
+    "step": [
+      {"@type": "HowToStep", "name": "Split spells into lifecycle events", "text": "Separate activation, charge loop, ready sting, release, projectile travel, impact, and interrupt cues."},
+      {"@type": "HowToStep", "name": "Keep persistent wards quiet", "text": "Use a subtle passive loop below -35 dB and let formation, strike deflection, and shatter carry impact."},
+      {"@type": "HowToStep", "name": "Connect gameplay state transitions", "text": "Crossfade charge loops into release or fizzle cues with 30-50 ms fades to eliminate digital clicks."}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to guide</a>
+  <header class="top"><div class="wrap nav"><a class="brand" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/">LATCH &amp; DIAL</a><a href="#audition">Audition 30 modular cues &darr;</a></div></header>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Game Audio Architecture / Fantasy &amp; RPG</p>
+      <h1>Build an event-led spellcraft audio state machine in Godot 4 &amp; Unity</h1>
+      <p class="lead">Single baked &ldquo;fireball.wav&rdquo; clips break the moment a player cancels a cast, holds a charge for two extra seconds, or keeps a protective barrier active during dialogue. Splitting magic into modular lifecycle cues fixes responsiveness and prevents listener fatigue.</p>
+      <p class="meta">Practical implementation guide &middot; Godot 4 GDScript &amp; Unity C# &middot; Updated 13 December 2026</p>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <main id="content">
+      <section id="lifecycle">
+        <h2>1. Why single-file spell clips fail in real gameplay</h2>
+        <p>When a combat spell ships as one 4-second cinematic audio file, the player hears an imposed anticipation period even on a quick tap, and an interrupted cast leaves a phantom explosion ringing out. Event-led design separates every magical phenomenon into discrete state atoms that follow player input frame-accurately:</p>
+        <ul>
+          <li><strong>Combat Spellcraft:</strong> Instant tap cast (A/B variations), short vs. extended charge ramps, ready-peak sting, kinetic release, looping projectile flight, hit impacts (heavy &amp; shielded), and cancelled fizzle.</li>
+          <li><strong>Protective Wards:</strong> Solid formation lock, ultra-quiet passive sustain (<code>-40 dB</code> or lower so a 60-second buff never becomes an irritating whir), crisp incoming-strike deflection variations, and clean dissolution or shatter.</li>
+          <li><strong>Dimensional Portals:</strong> Aperture opening, seamless threshold sustain loop (with RIFF <code>smpl</code> markers), transit pass-through, and spatial collapse.</li>
+          <li><strong>Restorative Magic:</strong> Warm onset, sustained channel loop, and resolved mend chime without muddy sub-rumble.</li>
+        </ul>
+      </section>
+
+      <section id="godot">
+        <h2>2. Godot 4 GDScript: Charge / Hold / Interrupt / Release</h2>
+        <p>Keep two dedicated <code>AudioStreamPlayer3D</code> nodes on your caster rig: one for looping states (charge hold, active ward) and one for one-shot transitions (activation, release, fizzle). Fade the loop out over <code>0.04s</code> whenever transitioning so zero-crossing clicks never occur:</p>
+<pre><code>extends Node3D
+
+@onready var sfx_loop: AudioStreamPlayer3D = $SpellLoopPlayer
+@onready var sfx_oneshot: AudioStreamPlayer3D = $SpellOneShotPlayer
+
+@export var cue_charge_ramp: AudioStream
+@export var cue_ready_peak: AudioStream
+@export var cue_release_heavy: AudioStream
+@export var cue_interrupt_fizzle: AudioStream
+
+var is_charging := false
+var charge_time := 0.0
+var announced_ready := false
+const READY_THRESHOLD := 0.85
+
+func begin_charge() -&gt; void:
+    is_charging = true
+    charge_time = 0.0
+    announced_ready = false
+    sfx_loop.volume_db = -3.0
+    sfx_loop.stream = cue_charge_ramp
+    sfx_loop.play()
+
+func _process(delta: float) -&gt; void:
+    if not is_charging:
+        return
+    charge_time += delta
+    if charge_time &gt;= READY_THRESHOLD and not announced_ready:
+        announced_ready = true
+        sfx_oneshot.stream = cue_ready_peak
+        sfx_oneshot.play()
+
+func release_spell() -&gt; void:
+    if not is_charging:
+        return
+    is_charging = false
+    _stop_loop_smooth(0.04)
+    sfx_oneshot.stream = cue_release_heavy
+    sfx_oneshot.play()
+
+func interrupt_spell() -&gt; void:
+    if not is_charging:
+        return
+    is_charging = false
+    _stop_loop_smooth(0.035)
+    sfx_oneshot.stream = cue_interrupt_fizzle
+    sfx_oneshot.play()
+
+func _stop_loop_smooth(fade_s: float) -&gt; void:
+    var tw := create_tween()
+    tw.tween_property(sfx_loop, "volume_db", -48.0, fade_s)
+    tw.tween_callback(sfx_loop.stop)</code></pre>
+      </section>
+
+      <section id="unity">
+        <h2>3. Unity C#: Low-Fatigue Protective Ward Controller</h2>
+        <p>The single most common mistake in RPG barrier audio is running a bright, LFO-modulated shimmer continuously while a shield is active. Instead, hold the passive barrier bed subtle and let physical interaction events (formation, deflection, collapse) deliver the tactile satisfaction:</p>
+<pre><code>using UnityEngine;
+
+public class ProtectiveWardAudio : MonoBehaviour
+{
+    [SerializeField] private AudioSource passiveLoopSource;
+    [SerializeField] private AudioSource eventSource;
+    [SerializeField] private AudioClip wardForm, wardPassiveLoop, wardDissolve, wardBreak;
+    [SerializeField] private AudioClip[] deflectHits;
+
+    public void ActivateWard()
+    {
+        eventSource.PlayOneShot(wardForm, 0.95f);
+        passiveLoopSource.clip = wardPassiveLoop;
+        passiveLoopSource.loop = true;
+        passiveLoopSource.volume = 0.22f; // Keep passive presence restrained
+        passiveLoopSource.Play();
+    }
+
+    public void OnIncomingStrike(bool shattered)
+    {
+        if (shattered)
+        {
+            passiveLoopSource.Stop();
+            eventSource.PlayOneShot(wardBreak, 1.0f);
+            return;
+        }
+        var clip = deflectHits[Random.Range(0, deflectHits.Length)];
+        eventSource.pitch = Random.Range(0.96f, 1.04f);
+        eventSource.PlayOneShot(clip, 0.9f);
+    }
+
+    public void DeactivateWard()
+    {
+        passiveLoopSource.Stop();
+        eventSource.pitch = 1.0f;
+        eventSource.PlayOneShot(wardDissolve, 0.85f);
+    }
+}</code></pre>
+      </section>
+
+      <section class="tool" id="audition">
+        <h2>4. Interactive Spellcraft State Reference</h2>
+        <p>Inspect how each magical family maps to distinct acoustic roles so players can identify spells by ear even during hectic combat:</p>
+        <div role="group" aria-label="Spellcraft families" id="famBtns">
+          <button type="button" data-fam="combat" aria-pressed="true">Combat Cast</button>
+          <button type="button" data-fam="ward" aria-pressed="false">Protective Ward</button>
+          <button type="button" data-fam="portal" aria-pressed="false">Dimensional Portal</button>
+          <button type="button" data-fam="mend" aria-pressed="false">Restorative Mend</button>
+        </div>
+        <p class="result" id="famOut" role="status" aria-live="polite"><strong>Combat Cast:</strong> Immediate tactile onset &rarr; rising harmonic density &rarr; crisp readiness cue &rarr; vacuum-punch kinetic release &rarr; looping flight &rarr; physical impact (or fizzle on cancel).</p>
+        <p>
+          <a class="cta" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/arcane-rift-v3/">Open Arcane Rift v3.0.1 Live Browser Audition (30 Cues)</a>
+          <a class="secondary" href="https://latch-and-dial-audio.itch.io/arcane-rift-spellcraft-sfx">Get Arcane Rift v3.0.1 on itch.io &middot; $4.00</a>
+        </p>
+      </section>
+    </main>
+
+    <aside>
+      <div class="panel">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#lifecycle">Event-led lifecycle split</a></li>
+          <li><a href="#godot">Godot 4 GDScript controller</a></li>
+          <li><a href="#unity">Unity C# ward controller</a></li>
+          <li><a href="#audition">Live 30-cue audition</a></li>
+        </ul>
+        <p><strong>Arcane Rift v3.0.1</strong> ships 30 modular 48 kHz / 24-bit WAV + OGG cues (5 RIFF <code>smpl</code> loops) engineered for this exact pattern.</p>
+      </div>
+    </aside>
+  </div>
+  <footer><div class="wrap">Latch &amp; Dial &middot; Practical game-audio tools, modular SFX libraries, and implementation guides.</div></footer>
+  <script>
+    const copy = {
+      combat: '<strong>Combat Cast:</strong> Immediate tactile onset &rarr; rising harmonic density &rarr; crisp readiness cue &rarr; vacuum-punch kinetic release &rarr; looping flight &rarr; physical impact (or fizzle on cancel).',
+      ward: '<strong>Protective Ward:</strong> Solid resonant formation &rarr; restrained, unobtrusive passive hum (zero LFO whir) &rarr; crisp impact deflections &rarr; clean dissolution or shatter.',
+      portal: '<strong>Dimensional Portal:</strong> Spatial tear and aperture opening &rarr; seamless RIFF smpl threshold bed &rarr; transit whoosh &rarr; weighted collapse closure.',
+      mend: '<strong>Restorative Mend:</strong> Warm organic onset &rarr; gentle harmonic knitting sustain &rarr; clear resolved completion chord with zero dark low-end rumble.'
+    };
+    document.querySelectorAll('#famBtns button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#famBtns button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.getElementById('famOut').innerHTML = copy[b.dataset.fam];
+    }));
+  </script>
+</body>
+</html>

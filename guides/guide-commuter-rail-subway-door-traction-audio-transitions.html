@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#111b20" />
+  <title>Implementing Realistic Subway &amp; Commuter Rail Audio Transitions (Doors, Braking &amp; Traction Loops) | Latch &amp; Dial</title>
+  <meta name="description" content="How to avoid pitch-drifting train loops, fake sci-fi airlock doors, and jarring station cuts using aperture filtering, 0 km/h traction ramps, and cadence-locked rail loops." />
+  <link rel="canonical" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-commuter-rail-subway-door-traction-audio-transitions.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Implementing Realistic Subway &amp; Commuter Rail Audio Transitions" />
+  <meta property="og:description" content="Wire platform-to-carriage aperture filtering, modular pneumatic door cycles, 0 km/h traction ramps, and cadence-locked rail loops without pitch drift." />
+  <meta property="og:url" content="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-commuter-rail-subway-door-traction-audio-transitions.html" />
+  <style>
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#111b20;color:#e8e4d8;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#f3b54a;text-underline-offset:.2em}a:focus-visible,button:focus-visible{outline:3px solid #f3b54a;outline-offset:3px}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#111b20;padding:.5rem;z-index:5}
+    .wrap{max-width:1120px;margin:auto;padding:0 1.25rem}.top{border-bottom:1px solid #4b5857;background:#18262b}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}.brand{font-size:.92rem;font-weight:800;letter-spacing:.16em;text-decoration:none;color:#f3b54a}
+    .hero{padding:3.5rem 0 2.25rem;background:linear-gradient(130deg,#25201a,#111b20 72%)}.eyebrow{color:#f3b54a;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700}
+    h1{font-size:clamp(1.9rem,4.5vw,3.3rem);line-height:1.12;max-width:22ch;margin:.5rem 0 1rem}h2{font-size:clamp(1.4rem,2.8vw,1.95rem);line-height:1.25;margin:2.2rem 0 .75rem}
+    .lead{font-size:1.12rem;max-width:68ch;color:#d4d8d2}.meta{color:#aab8b3;font-size:.9rem}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:2.5rem;padding-top:2rem;padding-bottom:4rem}main{min-width:0}aside{align-self:start;position:sticky;top:1rem}
+    .panel,.tool{border:1px solid #5a605a;background:#1a2429;border-radius:10px;padding:1.25rem;margin:1.5rem 0}.tool{border-color:#b88635;background:#22241f}.tool h2{margin-top:0}
+    .cta{display:inline-block;background:#f3b54a;color:#14120c!important;padding:.65rem 1rem;border-radius:5px;font-weight:800;text-decoration:none;margin:.25rem .4rem .25rem 0}.cta:hover{background:#fad082}
+    .secondary{display:inline-block;border:1px solid #f3b54a;padding:.57rem .9rem;border-radius:5px;text-decoration:none;margin:.25rem .4rem .25rem 0}
+    code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{color:#f9d28b}
+    pre{overflow-x:auto;background:#0b1419;padding:1rem;border-radius:6px;border:1px solid #505a58;color:#e8e4d8;font-size:.84rem;line-height:1.5}pre code{color:inherit}
+    button{background:#f3b54a;color:#14120c;border:0;border-radius:4px;padding:.55rem .9rem;font:inherit;font-weight:700;cursor:pointer;margin:.2rem .25rem .2rem 0}button[aria-pressed=true]{background:#fde1aa}
+    .result{border-left:3px solid #f3b54a;padding:.65rem 1rem;margin:1rem 0;background:#151d21}ul,ol{padding-left:1.4rem}li{margin:.4rem 0}
+    footer{border-top:1px solid #4b5857;padding:2rem 0;color:#aab8b3;font-size:.9rem}
+    @media(max-width:820px){.layout{grid-template-columns:1fr;gap:0}aside{position:static;order:-1}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Implement Realistic Subway and Commuter Rail Audio Transitions",
+    "description": "Use door aperture filtering, separate standstill traction acceleration cues, and cadence-locked constant-RPM cruise loops for believable transit audio.",
+    "url": "https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-commuter-rail-subway-door-traction-audio-transitions.html",
+    "publisher": {"@type": "Organization", "name": "Latch & Dial"},
+    "step": [
+      {"@type": "HowToStep", "name": "Separate acceleration from cruise loops", "text": "Never loop a rising inverter whine; trigger a 0 km/h departure one-shot and crossfade into a constant-RPM loop."},
+      {"@type": "HowToStep", "name": "Modulate platform bleed with door state", "text": "Raise and un-filter underground platform ambience as pneumatic doors slide open, then duck and low-pass when rubber gaskets seal."},
+      {"@type": "HowToStep", "name": "Keep transit packs wordless", "text": "Use clean, announcement-free beds so localized dialogue and station PA systems never clash with foreign speech."}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to guide</a>
+  <header class="top"><div class="wrap nav"><a class="brand" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/">LATCH &amp; DIAL</a><a href="#console">Audition Railstate Console &darr;</a></div></header>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Interactive Transit Audio / Simulation &amp; Urban Horror</p>
+      <h1>Implementing realistic subway &amp; commuter rail audio transitions</h1>
+      <p class="lead">Commuter trains have an unmistakable physical grammar: pneumatic door gaskets, underfloor traction contactors, rising inverter whine, cadence-locked rail joints, and compressed air-brake exhaust sighs. Wiring those pieces into clean state transitions makes an entire transit level come alive.</p>
+      <p class="meta">Practical audio guide &middot; Godot 4 &amp; Unity &middot; Updated 13 December 2026</p>
+    </div>
+  </div>
+  <div class="wrap layout">
+    <main id="content">
+      <section id="pitfalls">
+        <h2>1. Three mistakes that break train-car immersion</h2>
+        <ul>
+          <li><strong>Looping an accelerating EMU recording:</strong> If your cruise loop contains a rising traction motor pitch sweep, every loop wrap drops back down in pitch like an infinite gear shift. Keep <em>standstill acceleration (0 km/h)</em> as a dedicated one-shot and crossfade smoothly into a <strong>constant-RPM cadence-locked cruise loop</strong>.</li>
+          <li><strong>Ignoring door-aperture acoustics:</strong> Standing inside a stopped subway car is quiet and muffled while doors are sealed; the instant the pneumatic latch pops and doors open, reverberant underground station ambience floods in.</li>
+          <li><strong>Baked-in foreign PA announcements:</strong> Raw rail field recordings often hide muffled station chatter or Japanese/European PA announcements that break localization and clash with your own dialogue. Always use strictly wordless beds.</li>
+        </ul>
+      </section>
+
+      <section id="lifecycle">
+        <h2>2. Complete Station-to-Tunnel State Sequence</h2>
+        <pre><code>1. APPROACH   : Platform Bed (0 dB) + Distant Tunnel Horn + Brake Decel &amp; Air Release
+2. DOORS OPEN : Pneumatic Unlatch/Open -&gt; Platform Bed rises (+6 dB, LPF 18 kHz)
+3. DWELL      : Muffled Carriage Idle + Platform Bleed
+4. DOORS SEAL : 2-Tone Warning Chime -&gt; Pneumatic Close/Seal -&gt; Platform Bed (-14 dB, LPF 520 Hz)
+5. DEPART     : Underfloor Traction Contactor Clunk -&gt; 0 km/h Acceleration One-Shot (7s)
+6. CRUISE     : Crossfade (0.6s) into Constant-RPM Steady Cruise / High-Speed Tunnel Roll Loop
+7. TRACK EVENT: Layer Switch Crossover Clack (or Emergency Brake Hard-Stop Dump + Exhaust Sigh)</code></pre>
+      </section>
+
+      <section id="godot">
+        <h2>3. Godot 4 GDScript: Door Aperture &amp; Traction Crossfade</h2>
+<pre><code>extends Node
+
+@onready var platform_bed: AudioStreamPlayer = $PlatformBedLoop
+@onready var cruise_loop: AudioStreamPlayer = $SteadyCruiseLoop
+@onready var accel_shot: AudioStreamPlayer = $DepartAccelOneShot
+
+func set_carriage_doors(open: bool) -&gt; void:
+    var bus_idx := AudioServer.get_bus_index("StationBleed")
+    var lpf := AudioServer.get_bus_effect(bus_idx, 0) as AudioEffectLowPassFilter
+    var tw := create_tween().set_parallel(true)
+    tw.tween_property(lpf, "cutoff_hz", 18000.0 if open else 520.0, 0.55)
+    tw.tween_property(platform_bed, "volume_db", -2.0 if open else -16.0, 0.55)
+
+func depart_station() -&gt; void:
+    accel_shot.play()
+    # Crossfade into constant-RPM cruise 0.7s before the 7.0s accel ramp ends
+    await get_tree().create_timer(6.3).timeout
+    cruise_loop.volume_db = -36.0
+    cruise_loop.play()
+    var tw := create_tween().set_parallel(true)
+    tw.tween_property(cruise_loop, "volume_db", -2.0, 0.65)
+    tw.tween_property(accel_shot, "volume_db", -40.0, 0.65)</code></pre>
+      </section>
+
+      <section class="tool" id="console">
+        <h2>4. Audition the Complete 36-Second Transit Lifecycle</h2>
+        <p>Test the live Doors Open / Sealed occlusion toggle, 6 cadence-locked RIFF <code>smpl</code> loops, and all 12 wordless railway mechanisms in the browser:</p>
+        <p>
+          <a class="cta" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/railstate/">Open Railstate Live Transit Console (18 Cues)</a>
+          <a class="secondary" href="https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/">Browse All Latch &amp; Dial Audio Consoles</a>
+        </p>
+      </section>
+    </main>
+
+    <aside>
+      <div class="panel">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#pitfalls">3 transit audio pitfalls</a></li>
+          <li><a href="#lifecycle">7-stage station sequence</a></li>
+          <li><a href="#godot">Godot 4 door &amp; traction code</a></li>
+          <li><a href="#console">Live 18-cue console</a></li>
+        </ul>
+        <p><strong>Railstate v1.0.0</strong> is 100% wordless, built from verified real-world rail recordings (48 kHz / 24-bit WAV + OGG).</p>
+      </div>
+    </aside>
+  </div>
+  <footer><div class="wrap">Latch &amp; Dial &middot; Practical game-audio tools, modular SFX libraries, and implementation guides.</div></footer>
+</body>
+</html>
