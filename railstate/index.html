@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Railstate — Commuter Rail, Subway Station &amp; Pneumatic Transit SFX Console | Latch &amp; Dial</title>
+  <meta name="description" content="Audition Railstate in your browser: 18 wordless real-recording commuter rail, subway pneumatic door, EMU braking, air-brake exhaust, traction acceleration, and underground station ambience SFX." />
+  <style>
+    :root {
+      --bg: #090c10;
+      --panel: #11161f;
+      --panel-2: #18202c;
+      --border: #2b384a;
+      --text: #eef3f9;
+      --muted: #98a8bc;
+      --amber: #f3b54a;
+      --teal: #5fd0d6;
+      --ok: #58d69f;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #1d222c 0%, var(--bg) 56%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 64px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; margin-bottom: 22px; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; box-shadow: 0 18px 42px rgba(0,0,0,0.45); }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+    h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; }
+    .lead { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: #dce5f0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 17px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 15px; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: #5b728f; }
+    .btn:focus-visible, .bed-btn:focus-visible, .pad:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    .btn-amber { background: rgba(243, 181, 74, 0.16); border-color: var(--amber); color: #ffe3b0; }
+    .btn-amber.playing { background: rgba(88, 214, 159, 0.18); border-color: var(--ok); color: #b9f5da; }
+    .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .progress { flex: 1 1 240px; height: 9px; background: #06090d; border-radius: 999px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), var(--teal)); }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 84px; text-align: right; }
+    .door-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; background: #0b1017; border: 1px solid var(--border); margin-bottom: 14px; }
+    .door-bar label { font-family: var(--mono); font-size: 12px; color: var(--amber); }
+    .bed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 820px) { .bed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .bed-grid { grid-template-columns: 1fr; } }
+    .bed-btn {
+      text-align: left; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bed-btn span { font-family: var(--mono); font-size: 10px; color: var(--amber); text-transform: uppercase; }
+    .bed-btn strong { font-size: 13px; }
+    .bed-btn small { font-size: 11.5px; color: var(--muted); }
+    .bed-btn.on { border-color: var(--ok); background: #0f251f; box-shadow: inset 0 0 0 1px var(--ok); }
+    .bed-btn.on span { color: var(--ok); }
+    .fam-title { margin: 18px 0 10px; font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .pad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 820px) { .pad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pad-grid { grid-template-columns: 1fr; } }
+    .pad {
+      text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0d121a; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pad:hover { border-color: #5b728f; background: #141c28; }
+    .pad.fired { border-color: var(--amber); background: #261f12; }
+    .pad .k { font-family: var(--mono); font-size: 10px; color: var(--teal); }
+    .pad .t { font-size: 13px; font-weight: 650; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--amber); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Latch &amp; Dial Audio &middot; Specialised Commuter Rail &amp; Transit SFX</div>
+        <h1>Railstate &mdash; Commuter Rail, Subway Station &amp; Pneumatic Transit SFX</h1>
+        <p class="lead">18 wordless, real-recording metropolitan transit sound effects covering underground station ambience, pneumatic sliding doors, EMU deceleration &amp; compressed air-brake exhaust, 0 km/h traction acceleration, constant-RPM rail-joint cruising loops, track crossovers, railcar horns, and grade-crossing warning bells.</p>
+        <div class="badges">
+          <span class="badge">18 Modular Cues &middot; 48 kHz / 24-bit WAV + OGG</span>
+          <span class="badge">6 Cadence-Locked RIFF smpl Loops</span>
+          <span class="badge">100% Wordless &middot; Zero PA Announcements</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-amber" id="storeCta" href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener">Latch &amp; Dial Gumroad Store ($3.99)</a>
+          <a class="btn" href="../">All Latch &amp; Dial Demos</a>
+        </div>
+      </div>
+      <img src="./cover.jpg" alt="Railstate Commuter Rail, Subway Station and Pneumatic Transit SFX cover art" width="1280" height="720" />
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. 36-Second Exact-Product Transit Lifecycle Showcase</h2>
+          <div class="sub">Assembled strictly from the 18 shipped WAV cues: underground platform &rarr; tunnel horn &rarr; EMU brake &amp; air-brake release &rarr; pneumatic doors open &amp; close &rarr; 0 km/h traction acceleration &rarr; steady rail-joint cruise &rarr; switch crossover &rarr; emergency stop.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <button id="btnShowcase" class="btn btn-amber" type="button">Play 36s Showcase</button>
+        <div class="progress" id="progBar" title="Seek showcase"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 0:36</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Seamless Station, Carriage &amp; Crossing Loops (6 RIFF smpl Loops)</h2>
+          <div class="sub">Audition cadence-locked constant-RPM rail loops or test live Pneumatic Door Occlusion between muffled stopped carriage (`RS_03`) and open station cavern (`RS_01`).</div>
+        </div>
+        <button id="btnStopBeds" class="btn" type="button">Mute All Loops</button>
+      </div>
+      <div class="door-bar">
+        <label for="btnDoorSim">CARRIAGE DOOR OCCLUSION:</label>
+        <button id="btnDoorSim" class="btn btn-amber" type="button">Open Pneumatic Passenger Doors</button>
+        <span class="sub" id="doorStatus">Idle &mdash; click to test pneumatic door open/close with live station cavern occlusion.</span>
+      </div>
+      <div class="bed-grid" id="bedGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>3. Doors, Braking, Traction &amp; Signals (12 Modular One-Shots)</h2>
+          <div class="sub">Layer discrete pneumatic doors, 0 km/h traction startups, compressed-air dumps, horns, and switch crossovers over active loops (160 kbps MP3 browser audition).</div>
+        </div>
+      </div>
+      <div id="familiesRoot"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio &middot; Browser previews are 160 kbps MP3 only; paid v1.0.0 release delivers 18 stereo 48 kHz/24-bit WAV masters (RIFF smpl) + 19 Vorbis OGG + 36s MP3 showcase + verified wordless CC0/PD provenance.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    const activeBeds = new Map();
+    let showcaseEl = null, rafId = 0, doorsOpen = false;
+
+    const BEDS = [
+      { f: 'RS_01_underground_station_platform_bed_loop',    k: 'RS_01 · 16s LOOP',   t: 'Underground Platform Bed',    d: 'Concrete cavern air, HVAC & distant tunnel resonance' },
+      { f: 'RS_02_carriage_interior_steady_cruise_loop',     k: 'RS_02 · 10.9s LOOP', t: 'Carriage Steady Cruise',      d: 'Constant-RPM traction & rhythmic steel rail-joint clacks' },
+      { f: 'RS_03_carriage_idle_at_platform_muffled_loop',   k: 'RS_03 · 14s LOOP',   t: 'Carriage Idle (Doors Shut)',  d: 'Muffled stopped cabin HVAC & underfloor idle hum' },
+      { f: 'RS_04_carriage_tunnel_high_speed_roll_loop',     k: 'RS_04 · 12s LOOP',   t: 'Tunnel High-Speed Roll',      d: 'Faster welded-rail bogie roll inside subterranean bore' },
+      { f: 'RS_05_station_ventilation_escalator_hum_loop',   k: 'RS_05 · 14s LOOP',   t: 'Concourse Vent & Escalator',  d: 'Subterranean mezzanine ventilation & machinery rumble' },
+      { f: 'RS_06_level_crossing_warning_bell_loop',         k: 'RS_06 · 8s LOOP',    t: 'Level Crossing Warning Bell', d: 'Beat-locked real grade-crossing mechanical bell loop' },
+    ];
+
+    const FAMILIES = [
+      {
+        title: '02 · Passenger Doors & Platform Hardware (5 One-Shots)',
+        items: [
+          { f: 'RS_07_pneumatic_door_full_cycle',            k: 'RS_07', t: 'Pneumatic Door Full Cycle',   d: 'Unlock -> slide open -> dwell -> 2-tone chime -> gasket slam' },
+          { f: 'RS_08_pneumatic_door_unlatch_open',          k: 'RS_08', t: 'Pneumatic Door Unlatch Open', d: 'Isolated compressed-air puff & sliding passenger door open' },
+          { f: 'RS_09_pneumatic_door_slide_close_seal',      k: 'RS_09', t: 'Pneumatic Door Close & Seal', d: 'Isolated slide close, rubber-gasket thud & mechanical lock' },
+          { f: 'RS_10_door_closing_warning_chime_2tone',     k: 'RS_10', t: 'Door Closing 2-Tone Chime',   d: 'Restrained overhead ceiling-speaker commuter alert chime' },
+          { f: 'RS_11_vestibule_intercar_manual_door_latch', k: 'RS_11', t: 'Inter-Car Manual Gangway Door',d: 'Heavy steel vestibule latch pull, slide & frame slam' },
+        ]
+      },
+      {
+        title: '03 · Braking, Departure & Traction Transitions (4 One-Shots)',
+        items: [
+          { f: 'RS_12_train_brake_decel_halt_air_release',   k: 'RS_12', t: 'EMU Brake Decel & Halt',      d: 'Slowing rail joints -> cushioned stop -> air-brake exhaust' },
+          { f: 'RS_13_train_depart_standstill_accel_0kmh',   k: 'RS_13', t: '0 km/h Standstill Departure', d: 'Brake release -> traction relays -> rising EMU acceleration' },
+          { f: 'RS_14_compressed_air_brake_exhaust_sigh',    k: 'RS_14', t: 'Compressed Air Brake Sigh',   d: 'Isolated pneumatic brake-line dump & pressurized hiss' },
+          { f: 'RS_15_traction_relay_contactor_clunk',       k: 'RS_15', t: 'Traction Relay Contactor',    d: 'Underfloor high-voltage contactor clack & inverter engage' },
+        ]
+      },
+      {
+        title: '04 · Signals, Couplings & Track Events (3 One-Shots)',
+        items: [
+          { f: 'RS_16_railcar_horn_tunnel_echo',             k: 'RS_16', t: 'Railcar Horn (Tunnel Echo)',  d: 'Authentic commuter air-horn blast inside tunnel acoustics' },
+          { f: 'RS_17_rail_switch_track_crossover_clack',    k: 'RS_17', t: 'Track Switch Crossover Clack',d: 'Double-bogie rhythmic steel frog crossover accent' },
+          { f: 'RS_18_emergency_brake_hard_stop_dump',       k: 'RS_18', t: 'Emergency Brake Hard Stop',   d: 'Heavy metallic braking shudder & emergency air-valve dump' },
+        ]
+      }
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(stem) {
+      if (cache.has(stem)) return cache.get(stem);
+      const res = await fetch(`./audio/${stem}.mp3`);
+      const arr = await res.arrayBuffer();
+      const buf = await ctx.decodeAudioData(arr);
+      cache.set(stem, buf);
+      return buf;
+    }
+    async function playOneShot(stem, el) {
+      ensureCtx();
+      const buf = await loadBuf(stem);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start();
+      if (el) {
+        el.classList.add('fired');
+        setTimeout(() => el.classList.remove('fired'), Math.min(2000, Math.max(350, buf.duration * 1000)));
+      }
+    }
+    async function setBedState(stem, on, gainTarget = 0.85, fadeS = 0.25) {
+      ensureCtx();
+      const btn = document.querySelector(`[data-bed="${stem}"]`);
+      if (!on) {
+        if (activeBeds.has(stem)) {
+          const { src, gain } = activeBeds.get(stem);
+          gain.gain.setTargetAtTime(0.0001, ctx.currentTime, fadeS * 0.35);
+          setTimeout(() => { try { src.stop(); } catch (e) {} }, fadeS * 1200 + 80);
+          activeBeds.delete(stem);
+        }
+        if (btn) btn.classList.remove('on');
+        return;
+      }
+      if (activeBeds.has(stem)) {
+        activeBeds.get(stem).gain.gain.setTargetAtTime(gainTarget, ctx.currentTime, fadeS * 0.35);
+        if (btn) btn.classList.add('on');
+        return;
+      }
+      const buf = await loadBuf(stem);
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      src.buffer = buf;
+      src.loop = true;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(gainTarget, ctx.currentTime + fadeS);
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      activeBeds.set(stem, { src, gain });
+      if (btn) btn.classList.add('on');
+    }
+    function stopAllBeds() {
+      for (const stem of Array.from(activeBeds.keys())) setBedState(stem, false, 0, 0.15);
+    }
+
+    const bedGrid = document.getElementById('bedGrid');
+    BEDS.forEach((b) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn';
+      btn.dataset.bed = b.f;
+      btn.innerHTML = `<span>${b.k}</span><strong>${b.t}</strong><small>${b.d}</small>`;
+      btn.addEventListener('click', () => setBedState(b.f, !activeBeds.has(b.f)));
+      bedGrid.appendChild(btn);
+    });
+    document.getElementById('btnStopBeds').addEventListener('click', stopAllBeds);
+
+    const btnDoorSim = document.getElementById('btnDoorSim');
+    const doorStatus = document.getElementById('doorStatus');
+    btnDoorSim.addEventListener('click', async () => {
+      ensureCtx();
+      if (!doorsOpen) {
+        doorsOpen = true;
+        playOneShot('RS_08_pneumatic_door_unlatch_open');
+        setTimeout(() => {
+          setBedState('RS_03_carriage_idle_at_platform_muffled_loop', false, 0, 0.35);
+          setBedState('RS_01_underground_station_platform_bed_loop', true, 0.9, 0.45);
+        }, 320);
+        btnDoorSim.textContent = 'Close Passenger Doors (Chime + Seal)';
+        doorStatus.textContent = 'DOORS OPEN: Pneumatic unlatch -> subterranean station platform cavern open (RS_01).';
+      } else {
+        doorsOpen = false;
+        playOneShot('RS_10_door_closing_warning_chime_2tone');
+        setTimeout(() => playOneShot('RS_09_pneumatic_door_slide_close_seal'), 700);
+        setTimeout(() => {
+          setBedState('RS_01_underground_station_platform_bed_loop', false, 0, 0.30);
+          setBedState('RS_03_carriage_idle_at_platform_muffled_loop', true, 0.9, 0.35);
+        }, 1850);
+        btnDoorSim.textContent = 'Open Pneumatic Passenger Doors';
+        doorStatus.textContent = 'DOORS SEALED: 2-tone chime -> gasket slam -> muffled stopped carriage idle (RS_03).';
+      }
+    });
+
+    const famRoot = document.getElementById('familiesRoot');
+    FAMILIES.forEach((fam) => {
+      const h = document.createElement('div');
+      h.className = 'fam-title';
+      h.textContent = fam.title;
+      famRoot.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'pad-grid';
+      fam.items.forEach((it) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pad';
+        b.innerHTML = `<span class="k">${it.k}</span><span class="t">${it.t}</span><span class="d">${it.d}</span>`;
+        b.addEventListener('click', () => playOneShot(it.f, b));
+        grid.appendChild(b);
+      });
+      famRoot.appendChild(grid);
+    });
+
+    const btnShowcase = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const progBar = document.getElementById('progBar');
+    const timeLabel = document.getElementById('timeLabel');
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tickShowcase() {
+      if (!showcaseEl || showcaseEl.paused) return;
+      const d = showcaseEl.duration || 36;
+      progFill.style.width = `${Math.min(100, (showcaseEl.currentTime / d) * 100)}%`;
+      timeLabel.textContent = `${fmt(showcaseEl.currentTime)} / ${fmt(d)}`;
+      rafId = requestAnimationFrame(tickShowcase);
+    }
+    btnShowcase.addEventListener('click', () => {
+      if (!showcaseEl) {
+        showcaseEl = new Audio('./audio/RS_SEQ_36s_railstate_transit_lifecycle_showcase.mp3');
+        showcaseEl.addEventListener('ended', () => {
+          btnShowcase.textContent = 'Play 36s Showcase';
+          btnShowcase.classList.remove('playing');
+          progFill.style.width = '0%';
+          timeLabel.textContent = '0:00 / 0:36';
+        });
+      }
+      if (showcaseEl.paused) {
+        stopAllBeds();
+        showcaseEl.play();
+        btnShowcase.textContent = 'Pause Showcase';
+        btnShowcase.classList.add('playing');
+        rafId = requestAnimationFrame(tickShowcase);
+      } else {
+        showcaseEl.pause();
+        cancelAnimationFrame(rafId);
+        btnShowcase.textContent = 'Play 36s Showcase';
+        btnShowcase.classList.remove('playing');
+      }
+    });
+    progBar.addEventListener('click', (e) => {
+      if (!showcaseEl || !showcaseEl.duration) return;
+      const r = progBar.getBoundingClientRect();
+      showcaseEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * showcaseEl.duration;
+    });
+  </script>
+</body>
+</html>
