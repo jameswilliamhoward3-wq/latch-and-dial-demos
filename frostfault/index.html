@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frostfault — Commercial Refrigeration &amp; Compressor Failure SFX Console | Latch &amp; Dial</title>
+  <meta name="description" content="Audition Frostfault in your browser: 18 real-recording commercial walk-in cooler, display case, gasket door, thermostat relay, compressor brownout failure, and defrost SFX cues." />
+  <style>
+    :root {
+      --bg: #080c11;
+      --panel: #101720;
+      --panel-2: #16202d;
+      --border: #273749;
+      --text: #eef4fa;
+      --muted: #98abc0;
+      --ice: #63dbe6;
+      --fault: #ff6e4a;
+      --ok: #58d69f;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #122536 0%, var(--bg) 56%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 64px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; margin-bottom: 22px; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; box-shadow: 0 18px 42px rgba(0,0,0,0.45); }
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); }
+    h1 { margin: 6px 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; }
+    .lead { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); color: #d3e4f2; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .card-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-hd h2 { margin: 0; font-size: 17px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 15px; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: #4f6f8f; }
+    .btn:focus-visible, .bed-btn:focus-visible, .pad:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+    .btn-ice { background: rgba(99, 219, 230, 0.16); border-color: var(--ice); color: #cbf8fc; }
+    .btn-ice.playing { background: rgba(88, 214, 159, 0.18); border-color: var(--ok); color: #b9f5da; }
+    .btn-fault { background: rgba(255, 110, 74, 0.16); border-color: var(--fault); color: #ffd4c9; }
+    .bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .progress { flex: 1 1 240px; height: 9px; background: #06090d; border-radius: 999px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--ice), var(--fault)); }
+    .time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 84px; text-align: right; }
+    .door-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; background: #0b1118; border: 1px solid var(--border); margin-bottom: 14px; }
+    .door-bar label { font-family: var(--mono); font-size: 12px; color: var(--ice); }
+    .bed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 820px) { .bed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .bed-grid { grid-template-columns: 1fr; } }
+    .bed-btn {
+      text-align: left; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bed-btn span { font-family: var(--mono); font-size: 10px; color: var(--ice); text-transform: uppercase; }
+    .bed-btn strong { font-size: 13px; }
+    .bed-btn small { font-size: 11.5px; color: var(--muted); }
+    .bed-btn.on { border-color: var(--ok); background: #0f251f; box-shadow: inset 0 0 0 1px var(--ok); }
+    .bed-btn.on span { color: var(--ok); }
+    .fam-title { margin: 18px 0 10px; font-size: 13px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); }
+    .pad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    @media (max-width: 820px) { .pad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .pad-grid { grid-template-columns: 1fr; } }
+    .pad {
+      text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0c121a; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .pad:hover { border-color: #4f6f8f; background: #131c28; }
+    .pad.fired { border-color: var(--fault); background: #261614; }
+    .pad .k { font-family: var(--mono); font-size: 10px; color: var(--ice); }
+    .pad .t { font-size: 13px; font-weight: 650; }
+    .pad .d { font-size: 11.5px; color: var(--muted); }
+    footer {
+      margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--ice); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Latch &amp; Dial Audio &middot; Specialised Physical Infrastructure SFX</div>
+        <h1>Frostfault &mdash; Commercial Refrigeration &amp; Compressor Failure SFX</h1>
+        <p class="lead">18 wordless, physically grounded sound effects built from real commercial refrigeration, compressor motor, condenser fan, and freezer-gasket recordings &mdash; spanning steady walk-in cooler beds, interior/exterior door occlusion, thermostat relays, bearing rattles, brownout thermal-overload trips, frost expansion cracks, and dead-air thaw drips.</p>
+        <div class="badges">
+          <span class="badge">18 Modular Cues &middot; 48 kHz / 24-bit WAV + OGG</span>
+          <span class="badge">6 Seamless RIFF smpl Loops</span>
+          <span class="badge">100% Wordless &middot; Zero Generative Audio</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-fault" id="storeCta" href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener">Latch &amp; Dial Gumroad Store ($3.99)</a>
+          <a class="btn" href="../">All Latch &amp; Dial Demos</a>
+        </div>
+      </div>
+      <img src="./cover.jpg" alt="Frostfault Commercial Refrigeration and Compressor Failure SFX cover art showing frosted stainless-steel walk-in cooler latch, temperature gauge, and red fault LED" width="1280" height="720" />
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>1. 36-Second Exact-Product Cold-Storage Failure Showcase</h2>
+          <div class="sub">Assembled strictly from the 18 shipped WAV cues: exterior muffled cooler &rarr; walk-in door unseal &rarr; thermostat hard-start &rarr; rattling fan &rarr; compressor brownout &amp; overload trip &rarr; thaw drips &rarr; temp alarm &rarr; breaker reset restore.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <button id="btnShowcase" class="btn btn-ice" type="button">Play 36s Showcase</button>
+        <div class="progress" id="progBar" title="Seek showcase"><div class="progress-fill" id="progFill"></div></div>
+        <div class="time" id="timeLabel">0:00 / 0:36</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>2. Walk-In Cooler State Loops &amp; Door Occlusion Simulator (6 RIFF smpl Loops)</h2>
+          <div class="sub">Toggle any state loop live &mdash; or use the Walk-In Door Switch below to hear real-time interior/exterior acoustic occlusion crossfading with the physical gasket door unlatch/slam cues.</div>
+        </div>
+        <button id="btnStopBeds" class="btn" type="button">Mute All Loops</button>
+      </div>
+      <div class="door-bar">
+        <label for="btnDoorSim">WALK-IN DOOR PERSPECTIVE:</label>
+        <button id="btnDoorSim" class="btn btn-ice" type="button">Step Inside Walk-In Cooler (Open Door)</button>
+        <span class="sub" id="doorStatus">Idle &mdash; click to audition exterior muffled hum &harr; heavy gasket door &harr; interior cooler bed.</span>
+      </div>
+      <div class="bed-grid" id="bedGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <div>
+          <h2>3. Hardware Transitions, Doors &amp; Failure Events (12 Modular One-Shots)</h2>
+          <div class="sub">Trigger any physical mechanism, fault, or alarm over active cooler beds below (160 kbps MP3 browser audition).</div>
+        </div>
+      </div>
+      <div id="familiesRoot"></div>
+    </section>
+
+    <footer>
+      <span>Latch &amp; Dial Audio &middot; Browser previews are 160 kbps MP3 only; paid v1.0.0 release delivers 18 stereo 48 kHz/24-bit WAV masters (RIFF smpl) + 19 Vorbis OGG + 36s MP3 showcase + full CC0/PD provenance.</span>
+      <a href="../">All Latch &amp; Dial Demos</a>
+    </footer>
+  </div>
+
+  <script>
+    let ctx = null;
+    const cache = new Map();
+    const activeBeds = new Map();
+    let showcaseEl = null, rafId = 0, insideWalkin = false;
+
+    const BEDS = [
+      { f: 'FF_01_walkin_cooler_interior_normal_loop',  k: 'FF_01 · 16s LOOP', t: 'Walk-In Interior (Normal)',   d: 'Warm compressor thrum & evaporator air inside insulated room' },
+      { f: 'FF_02_walkin_cooler_exterior_muffled_loop', k: 'FF_02 · 16s LOOP', t: 'Walk-In Exterior (Muffled)',  d: 'Same cooler heard from hallway behind sealed steel door' },
+      { f: 'FF_03_display_case_evaporator_hum_loop',    k: 'FF_03 · 14s LOOP', t: 'Retail Display Case Hum',     d: 'Lighter glass-front grocery/convenience cooler hum & fan' },
+      { f: 'FF_04_compressor_short_cycle_strain_loop',  k: 'FF_04 · 14s LOOP', t: 'Compressor Short-Cycle Strain',d: 'Struggling unit cycling unevenly with cabinet resonance' },
+      { f: 'FF_05_condenser_fan_rattling_bearing_loop', k: 'FF_05 · 12s LOOP', t: 'Rattling Condenser Fan',      d: 'Worn fan bearing ticking & scraping inside metal shroud' },
+      { f: 'FF_06_defrost_drip_cold_dead_air_loop',     k: 'FF_06 · 16s LOOP', t: 'Defrost Drip & Dead Air',     d: 'Eerie post-failure cold room ticks & slow condensate drips' },
+    ];
+
+    const FAMILIES = [
+      {
+        title: '02 · Relays, Startup & Power Transitions (5 One-Shots)',
+        items: [
+          { f: 'FF_07_thermostat_relay_hard_start',        k: 'FF_07', t: 'Thermostat Relay Hard-Start', d: 'Contactor snap -> inductive inrush groan -> running hum' },
+          { f: 'FF_08_compressor_strain_brownout_fail',    k: 'FF_08', t: 'Compressor Brownout & Trip',  d: 'Choked strain -> voltage sag -> overload CLACK -> coast down' },
+          { f: 'FF_09_thermostat_contactor_click_off',     k: 'FF_09', t: 'Thermostat Click-Off',        d: 'Crisp healthy contactor cut & smooth fan/motor stop' },
+          { f: 'FF_10_breaker_switch_reset_power_restore', k: 'FF_10', t: 'Breaker Reset & Restore',     d: 'Heavy wall breaker throw -> inrush -> healthy ramp-up' },
+          { f: 'FF_11_evaporator_fan_ice_stall_thud',      k: 'FF_11', t: 'Evaporator Fan Ice Stall',    d: 'Iced fan blade catching, grinding, and stalling hard' },
+        ]
+      },
+      {
+        title: '03 · Walk-In Doors, Latches & Hardware (4 One-Shots)',
+        items: [
+          { f: 'FF_12_walkin_gasket_door_unseal_close',    k: 'FF_12', t: 'Gasket Door Full Cycle',      d: 'Handle pull -> vacuum rubber suction peel -> heavy seal slam' },
+          { f: 'FF_13_walkin_door_heavy_unlatch_open',     k: 'FF_13', t: 'Door Heavy Unlatch Open',     d: 'Isolated chrome handle pull, suction unseal & cold air draft' },
+          { f: 'FF_14_walkin_door_slam_seal_latch',        k: 'FF_14', t: 'Door Slam & Seal Latch',      d: 'Isolated heavy insulated steel swing & damped rubber thud' },
+          { f: 'FF_15_interior_emergency_push_release',    k: 'FF_15', t: 'Interior Safety Push-Rod',    d: 'Emergency glow-knob shove & mechanical bolt retract inside' },
+        ]
+      },
+      {
+        title: '04 · Frost, Refrigerant & Commercial Alarms (3 One-Shots)',
+        items: [
+          { f: 'FF_16_frost_buildup_ice_expansion_crack',  k: 'FF_16', t: 'Frost Ice Expansion Crack',   d: 'Sudden sharp thermal ice-sheet fracture inside freezer' },
+          { f: 'FF_17_refrigerant_line_hiss_gurgle',       k: 'FF_17', t: 'Refrigerant Hiss & Gurgle',   d: 'Post-shutdown capillary hiss settling into line gurgle' },
+          { f: 'FF_18_door_ajar_temp_alarm_pulse',         k: 'FF_18', t: 'Door-Ajar / Temp Alarm Pulse',d: 'Restrained hardware digital-controller warning piezo chirp' },
+        ]
+      }
+    ];
+
+    function ensureCtx() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    }
+    async function loadBuf(stem) {
+      if (cache.has(stem)) return cache.get(stem);
+      const res = await fetch(`./audio/${stem}.mp3`);
+      const arr = await res.arrayBuffer();
+      const buf = await ctx.decodeAudioData(arr);
+      cache.set(stem, buf);
+      return buf;
+    }
+    async function playOneShot(stem, el) {
+      ensureCtx();
+      const buf = await loadBuf(stem);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start();
+      if (el) {
+        el.classList.add('fired');
+        setTimeout(() => el.classList.remove('fired'), Math.min(1800, Math.max(350, buf.duration * 1000)));
+      }
+    }
+    async function setBedState(stem, on, gainTarget = 0.85, fadeS = 0.25) {
+      ensureCtx();
+      const btn = document.querySelector(`[data-bed="${stem}"]`);
+      if (!on) {
+        if (activeBeds.has(stem)) {
+          const { src, gain } = activeBeds.get(stem);
+          gain.gain.setTargetAtTime(0.0001, ctx.currentTime, fadeS * 0.35);
+          setTimeout(() => { try { src.stop(); } catch (e) {} }, fadeS * 1200 + 80);
+          activeBeds.delete(stem);
+        }
+        if (btn) btn.classList.remove('on');
+        return;
+      }
+      if (activeBeds.has(stem)) {
+        activeBeds.get(stem).gain.gain.setTargetAtTime(gainTarget, ctx.currentTime, fadeS * 0.35);
+        if (btn) btn.classList.add('on');
+        return;
+      }
+      const buf = await loadBuf(stem);
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      src.buffer = buf;
+      src.loop = true;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(gainTarget, ctx.currentTime + fadeS);
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      activeBeds.set(stem, { src, gain });
+      if (btn) btn.classList.add('on');
+    }
+    function stopAllBeds() {
+      for (const stem of Array.from(activeBeds.keys())) setBedState(stem, false, 0, 0.15);
+    }
+
+    const bedGrid = document.getElementById('bedGrid');
+    BEDS.forEach((b) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bed-btn';
+      btn.dataset.bed = b.f;
+      btn.innerHTML = `<span>${b.k}</span><strong>${b.t}</strong><small>${b.d}</small>`;
+      btn.addEventListener('click', () => setBedState(b.f, !activeBeds.has(b.f)));
+      bedGrid.appendChild(btn);
+    });
+    document.getElementById('btnStopBeds').addEventListener('click', stopAllBeds);
+
+    const btnDoorSim = document.getElementById('btnDoorSim');
+    const doorStatus = document.getElementById('doorStatus');
+    btnDoorSim.addEventListener('click', async () => {
+      ensureCtx();
+      if (!insideWalkin) {
+        insideWalkin = true;
+        await setBedState('FF_02_walkin_cooler_exterior_muffled_loop', false, 0, 0.35);
+        playOneShot('FF_13_walkin_door_heavy_unlatch_open');
+        setTimeout(() => setBedState('FF_01_walkin_cooler_interior_normal_loop', true, 0.9, 0.45), 350);
+        btnDoorSim.textContent = 'Exit Walk-In Cooler (Slam Door Shut)';
+        doorStatus.textContent = 'INSIDE WALK-IN: Unsealed gasket door -> full interior compressor & evaporator air (FF_01).';
+      } else {
+        insideWalkin = false;
+        playOneShot('FF_14_walkin_door_slam_seal_latch');
+        setTimeout(() => {
+          setBedState('FF_01_walkin_cooler_interior_normal_loop', false, 0, 0.30);
+          setBedState('FF_02_walkin_cooler_exterior_muffled_loop', true, 0.9, 0.35);
+        }, 420);
+        btnDoorSim.textContent = 'Step Inside Walk-In Cooler (Open Door)';
+        doorStatus.textContent = 'OUTSIDE HALLWAY: Heavy door sealed shut -> muffled exterior cooler hum (FF_02).';
+      }
+    });
+
+    const famRoot = document.getElementById('familiesRoot');
+    FAMILIES.forEach((fam) => {
+      const h = document.createElement('div');
+      h.className = 'fam-title';
+      h.textContent = fam.title;
+      famRoot.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'pad-grid';
+      fam.items.forEach((it) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pad';
+        b.innerHTML = `<span class="k">${it.k}</span><span class="t">${it.t}</span><span class="d">${it.d}</span>`;
+        b.addEventListener('click', () => playOneShot(it.f, b));
+        grid.appendChild(b);
+      });
+      famRoot.appendChild(grid);
+    });
+
+    const btnShowcase = document.getElementById('btnShowcase');
+    const progFill = document.getElementById('progFill');
+    const progBar = document.getElementById('progBar');
+    const timeLabel = document.getElementById('timeLabel');
+    function fmt(s) { const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; }
+    function tickShowcase() {
+      if (!showcaseEl || showcaseEl.paused) return;
+      const d = showcaseEl.duration || 36;
+      progFill.style.width = `${Math.min(100, (showcaseEl.currentTime / d) * 100)}%`;
+      timeLabel.textContent = `${fmt(showcaseEl.currentTime)} / ${fmt(d)}`;
+      rafId = requestAnimationFrame(tickShowcase);
+    }
+    btnShowcase.addEventListener('click', () => {
+      if (!showcaseEl) {
+        showcaseEl = new Audio('./audio/FF_SEQ_36s_frostfault_cold_storage_showcase.mp3');
+        showcaseEl.addEventListener('ended', () => {
+          btnShowcase.textContent = 'Play 36s Showcase';
+          btnShowcase.classList.remove('playing');
+          progFill.style.width = '0%';
+          timeLabel.textContent = '0:00 / 0:36';
+        });
+      }
+      if (showcaseEl.paused) {
+        stopAllBeds();
+        showcaseEl.play();
+        btnShowcase.textContent = 'Pause Showcase';
+        btnShowcase.classList.add('playing');
+        rafId = requestAnimationFrame(tickShowcase);
+      } else {
+        showcaseEl.pause();
+        cancelAnimationFrame(rafId);
+        btnShowcase.textContent = 'Play 36s Showcase';
+        btnShowcase.classList.remove('playing');
+      }
+    });
+    progBar.addEventListener('click', (e) => {
+      if (!showcaseEl || !showcaseEl.duration) return;
+      const r = progBar.getBoundingClientRect();
+      showcaseEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * showcaseEl.duration;
+    });
+  </script>
+</body>
+</html>
