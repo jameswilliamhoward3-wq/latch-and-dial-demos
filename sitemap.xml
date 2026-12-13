@@ -118,4 +118,14 @@
     <loc>https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-seamless-looping-ambient-audio-godot4.html</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
+  <url>
+    <loc>https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-fix-clicking-audio-loops-wav-true-peak.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jameswilliamhoward3-wq.github.io/latch-and-dial-demos/guides/guide-fix-pixel-art-alpha-halos-sprite-bleeding.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
