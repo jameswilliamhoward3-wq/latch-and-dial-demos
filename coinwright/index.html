@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coinwright — Tactile RPG Inventory, Merchant &amp; Physical UI Foley SFX - Audition</title><style>
+:root{--bg:#101317;--panel:#1b2027;--line:#3a434f;--text:#eef1f4;--muted:#b4bcc6;--accent:#ffd166;--ink:#101317}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--ink);padding:.5rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+header,main{max-width:64rem;margin:0 auto;padding:1.5rem 1rem}
+h1{font-size:1.75rem;margin:0 0 .25rem}h2{font-size:1.15rem;margin:2rem 0 .75rem}
+p{color:var(--muted);margin:0}
+.player{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:1rem}
+.player label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}
+output{font-variant-numeric:tabular-nums;color:var(--muted)}
+button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  min-height:44px;min-width:44px;padding:.6rem 1rem;cursor:pointer;text-align:left}
+button:hover{border-color:var(--muted)}
+button[aria-pressed=true]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]:focus-visible{outline-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.75rem;list-style:none;margin:0;padding:0}
+.grid button{width:100%;display:flex;justify-content:space-between;gap:.5rem}
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.75rem}
+.pads button{min-height:5rem;text-align:center}
+.meta{font-variant-numeric:tabular-nums;opacity:.8}
+.toggle{margin-top:.75rem}
+#status{min-height:1.5em;margin-top:1.5rem}
+@media (max-width:40rem){.player{grid-template-columns:1fr}h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div style="display:grid;grid-template-columns:1.15fr 1fr;gap:1.25rem;align-items:center;margin-bottom:1.25rem;"><div><div style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#ffd166;font-weight:700;margin-bottom:.35rem;">Latch &amp; Dial Audio &middot; Physical RPG &amp; Tabletop UI Foley</div><h1>Coinwright &mdash; Tactile RPG Inventory &amp; Merchant UI Foley</h1><p>20 wordless, close-mic real acoustic Foley cues for RPG inventories, cozy shopkeepers, and roguelike deckbuilders: coin pouches, single-coin hover clinks, parchment ledgers, potion vials, oak chests, wooden slots, and merchant wax seals.</p><div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;"><a href="https://latchanddial.gumroad.com/" target="_blank" rel="noopener" style="background:#ffd166;color:#101317;text-decoration:none;font-weight:700;padding:.6rem 1rem;border-radius:8px;">Latch &amp; Dial Gumroad (Releasing 14 Dec &middot; $3.99)</a><a href="../" style="border:1px solid #3a434f;color:#eef1f4;text-decoration:none;font-weight:600;padding:.6rem 1rem;border-radius:8px;">All Latch &amp; Dial Demos</a></div></div><img src="./cover.jpg" alt="Coinwright Tactile RPG Inventory, Merchant and Physical UI Foley cover art" style="width:100%;border-radius:10px;border:1px solid #3a434f;display:block;" width="1280" height="720" /></div></header><main id="main"><section aria-labelledby="h-sc"><h2 id="h-sc">Showcase</h2><div class="player"><button id="sc-play" aria-pressed="false">Play showcase</button><label for="sc-seek">Showcase position</label><input id="sc-seek" type="range" min="0" max="24" step="0.1" value="0" aria-valuetext="0:00"><output id="sc-time" for="sc-seek">0:00 / 0:24</output></div></section><section aria-labelledby="h-pads"><h2 id="h-pads">One-shots</h2><div class="pads"><button data-cue="CW_01_coin_pouch_purchase_jingle">Coin pouch purchase jingle</button><button data-cue="CW_02_single_coin_ui_confirm_drop">Single coin ui confirm drop</button><button data-cue="CW_03_single_coin_ui_hover_clink_var_b">Single coin ui hover clink var b</button><button data-cue="CW_04_coin_stack_count_three_drops">Coin stack count three drops</button><button data-cue="CW_05_wooden_till_coin_deposit">Wooden till coin deposit</button><button data-cue="CW_06_metal_cashbox_coin_deposit">Metal cashbox coin deposit</button><button data-cue="CW_07_parchment_ledger_page_turn_a">Parchment ledger page turn a</button><button data-cue="CW_08_parchment_ledger_page_turn_b">Parchment ledger page turn b</button><button data-cue="CW_09_scroll_map_unroll_spread">Scroll map unroll spread</button><button data-cue="CW_10_heavy_tome_ledger_close_thud">Heavy tome ledger close thud</button><button data-cue="CW_11_card_parchment_ui_flick_hover">Card parchment ui flick hover</button><button data-cue="CW_12_glass_vial_clink_light_hover">Glass vial clink light hover</button><button data-cue="CW_13_potion_vial_inventory_equip">Potion vial inventory equip</button><button data-cue="CW_14_heavy_oak_chest_unlatch_open">Heavy oak chest unlatch open</button><button data-cue="CW_15_heavy_oak_chest_close_lock">Heavy oak chest close lock</button><button data-cue="CW_16_tabletop_cashbox_latch_open">Tabletop cashbox latch open</button><button data-cue="CW_17_wooden_slot_item_place_a">Wooden slot item place a</button><button data-cue="CW_18_wooden_slot_item_place_b">Wooden slot item place b</button><button data-cue="CW_19_locked_slot_wood_rattle_reject">Locked slot wood rattle reject</button><button data-cue="CW_20_merchant_seal_stamp_trade_complete">Merchant seal stamp trade complete</button></div></section><p id="status" role="status" aria-live="polite"></p></main><script type="application/json" id="ld-data">{"cues": {"CW_01_coin_pouch_purchase_jingle": {"id": "CW_01_coin_pouch_purchase_jingle", "type": "oneshot", "label": "Coin pouch purchase jingle", "sources": ["audio/CW_01_coin_pouch_purchase_jingle.mp3"]}, "CW_02_single_coin_ui_confirm_drop": {"id": "CW_02_single_coin_ui_confirm_drop", "type": "oneshot", "label": "Single coin ui confirm drop", "sources": ["audio/CW_02_single_coin_ui_confirm_drop.mp3"]}, "CW_03_single_coin_ui_hover_clink_var_b": {"id": "CW_03_single_coin_ui_hover_clink_var_b", "type": "oneshot", "label": "Single coin ui hover clink var b", "sources": ["audio/CW_03_single_coin_ui_hover_clink_var_b.mp3"]}, "CW_04_coin_stack_count_three_drops": {"id": "CW_04_coin_stack_count_three_drops", "type": "oneshot", "label": "Coin stack count three drops", "sources": ["audio/CW_04_coin_stack_count_three_drops.mp3"]}, "CW_05_wooden_till_coin_deposit": {"id": "CW_05_wooden_till_coin_deposit", "type": "oneshot", "label": "Wooden till coin deposit", "sources": ["audio/CW_05_wooden_till_coin_deposit.mp3"]}, "CW_06_metal_cashbox_coin_deposit": {"id": "CW_06_metal_cashbox_coin_deposit", "type": "oneshot", "label": "Metal cashbox coin deposit", "sources": ["audio/CW_06_metal_cashbox_coin_deposit.mp3"]}, "CW_07_parchment_ledger_page_turn_a": {"id": "CW_07_parchment_ledger_page_turn_a", "type": "oneshot", "label": "Parchment ledger page turn a", "sources": ["audio/CW_07_parchment_ledger_page_turn_a.mp3"]}, "CW_08_parchment_ledger_page_turn_b": {"id": "CW_08_parchment_ledger_page_turn_b", "type": "oneshot", "label": "Parchment ledger page turn b", "sources": ["audio/CW_08_parchment_ledger_page_turn_b.mp3"]}, "CW_09_scroll_map_unroll_spread": {"id": "CW_09_scroll_map_unroll_spread", "type": "oneshot", "label": "Scroll map unroll spread", "sources": ["audio/CW_09_scroll_map_unroll_spread.mp3"]}, "CW_10_heavy_tome_ledger_close_thud": {"id": "CW_10_heavy_tome_ledger_close_thud", "type": "oneshot", "label": "Heavy tome ledger close thud", "sources": ["audio/CW_10_heavy_tome_ledger_close_thud.mp3"]}, "CW_11_card_parchment_ui_flick_hover": {"id": "CW_11_card_parchment_ui_flick_hover", "type": "oneshot", "label": "Card parchment ui flick hover", "sources": ["audio/CW_11_card_parchment_ui_flick_hover.mp3"]}, "CW_12_glass_vial_clink_light_hover": {"id": "CW_12_glass_vial_clink_light_hover", "type": "oneshot", "label": "Glass vial clink light hover", "sources": ["audio/CW_12_glass_vial_clink_light_hover.mp3"]}, "CW_13_potion_vial_inventory_equip": {"id": "CW_13_potion_vial_inventory_equip", "type": "oneshot", "label": "Potion vial inventory equip", "sources": ["audio/CW_13_potion_vial_inventory_equip.mp3"]}, "CW_14_heavy_oak_chest_unlatch_open": {"id": "CW_14_heavy_oak_chest_unlatch_open", "type": "oneshot", "label": "Heavy oak chest unlatch open", "sources": ["audio/CW_14_heavy_oak_chest_unlatch_open.mp3"]}, "CW_15_heavy_oak_chest_close_lock": {"id": "CW_15_heavy_oak_chest_close_lock", "type": "oneshot", "label": "Heavy oak chest close lock", "sources": ["audio/CW_15_heavy_oak_chest_close_lock.mp3"]}, "CW_16_tabletop_cashbox_latch_open": {"id": "CW_16_tabletop_cashbox_latch_open", "type": "oneshot", "label": "Tabletop cashbox latch open", "sources": ["audio/CW_16_tabletop_cashbox_latch_open.mp3"]}, "CW_17_wooden_slot_item_place_a": {"id": "CW_17_wooden_slot_item_place_a", "type": "oneshot", "label": "Wooden slot item place a", "sources": ["audio/CW_17_wooden_slot_item_place_a.mp3"]}, "CW_18_wooden_slot_item_place_b": {"id": "CW_18_wooden_slot_item_place_b", "type": "oneshot", "label": "Wooden slot item place b", "sources": ["audio/CW_18_wooden_slot_item_place_b.mp3"]}, "CW_19_locked_slot_wood_rattle_reject": {"id": "CW_19_locked_slot_wood_rattle_reject", "type": "oneshot", "label": "Locked slot wood rattle reject", "sources": ["audio/CW_19_locked_slot_wood_rattle_reject.mp3"]}, "CW_20_merchant_seal_stamp_trade_complete": {"id": "CW_20_merchant_seal_stamp_trade_complete", "type": "oneshot", "label": "Merchant seal stamp trade complete", "sources": ["audio/CW_20_merchant_seal_stamp_trade_complete.mp3"]}}, "showcase": {"sources": ["audio/CW_SEQ_24s_coinwright_merchant_ui_showcase.mp3"], "duration_s": 24}, "occlusion": null}</script><script>
+const D=JSON.parse(document.getElementById('ld-data').textContent);
+const $=id=>document.getElementById(id),status=t=>{$('status').textContent=t};
+let ctx,lp,cache=new Map(),loops=new Map();
+function audio(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();
+ lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;
+ const g=ctx.createGain();g.gain.value=0.9;lp.connect(g);g.connect(ctx.destination);}
+ if(ctx.state==='suspended')ctx.resume();return ctx;}
+async function load(srcs){const k=srcs.join('|');if(cache.has(k))return cache.get(k);
+ for(const s of srcs){try{const r=await fetch(s);if(!r.ok)continue;
+  const b=await audio().decodeAudioData(await r.arrayBuffer());cache.set(k,b);return b;}catch(e){}}
+ throw new Error('Could not load '+srcs[0]);}
+function play(buf,loop,offset){const s=audio().createBufferSource();s.buffer=buf;s.loop=loop;
+ s.connect(lp);s.start(0,offset||0);return s;}
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+/* showcase */
+const sc={src:null,buf:null,at:0,off:0,on:false};const scBtn=$('sc-play'),seek=$('sc-seek'),out=$('sc-time');
+function scPos(){return sc.on?Math.min(ctx.currentTime-sc.at,sc.buf.duration):sc.off}
+function scShow(){const t=scPos(),d=sc.buf?sc.buf.duration:+seek.max;seek.value=t;
+ const txt=fmt(t)+' / '+fmt(d);out.textContent=txt;seek.setAttribute('aria-valuetext',txt);
+ if(sc.on)requestAnimationFrame(scShow);}
+function scStop(keep){if(sc.src){sc.src.onended=null;sc.src.stop();sc.src=null;}
+ if(sc.on)sc.off=keep?scPos():0;sc.on=false;scBtn.setAttribute('aria-pressed','false');
+ scBtn.textContent='Play showcase';scShow();}
+function scStart(off){sc.src=play(sc.buf,false,off);sc.at=ctx.currentTime-off;sc.on=true;
+ sc.src.onended=()=>scStop(false);scBtn.setAttribute('aria-pressed','true');scBtn.textContent='Pause showcase';scShow();}
+if(scBtn){scBtn.addEventListener('click',async()=>{if(sc.on)return scStop(true);
+ try{status('Loading showcase');sc.buf=sc.buf||await load(D.showcase.sources);seek.max=sc.buf.duration;
+  status('');scStart(sc.off>=sc.buf.duration?0:sc.off);}catch(e){status(e.message);}});
+ seek.addEventListener('input',()=>{const t=+seek.value;if(sc.on){scStop(true);scStart(t);}else{sc.off=t;scShow();}});}
+/* occlusion */
+const occ=$('occlusion');if(occ)occ.addEventListener('click',()=>{audio();const on=occ.getAttribute('aria-pressed')!=='true';
+ occ.setAttribute('aria-pressed',String(on));lp.frequency.setTargetAtTime(on?D.occlusion.cutoff_hz:20000,ctx.currentTime,0.05);});
+/* loops + pads */
+document.querySelectorAll('[data-cue]').forEach(b=>b.addEventListener('click',async()=>{
+ const c=D.cues[b.dataset.cue];
+ if(c.type==='loop'&&loops.has(c.id)){loops.get(c.id).stop();loops.delete(c.id);b.setAttribute('aria-pressed','false');return;}
+ try{status('Loading '+c.label);const buf=await load(c.sources);status('');
+  if(c.type==='loop'){loops.set(c.id,play(buf,true));b.setAttribute('aria-pressed','true');}else play(buf,false);
+ }catch(e){status(e.message);}}));
+</script></body></html>
