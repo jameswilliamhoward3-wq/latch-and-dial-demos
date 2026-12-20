@@ -24,10 +24,12 @@
     th,td{border:1px solid var(--border);padding:9px 12px;text-align:left}
     th{background:var(--surface);color:var(--text)}td{color:var(--muted)}
     .cta{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:28px 0}
+.cta-shot{display:block;margin:0 0 16px}.cta-shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border)}
     .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
     .btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:700;font-size:.92rem}
     .btn-primary{background:var(--accent);color:#140d06}.btn-ghost{border:1px solid var(--border);color:var(--text)}
-  </style>
+  @media(max-width:640px){table{display:block;max-width:100%;overflow-x:auto}}
+</style>
 </head>
 <body>
   <header><div class="nav"><a href="../index.html" style="font-weight:800;color:var(--text);">LATCH &amp; DIAL</a><div style="display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap;"><a href="freelance-client-handover-closeout-checklist.html">Client Handover Guide</a><a href="small-shop-inventory-reorder-point-guide.html">Inventory Reorder Guide</a><a href="../index.html">All Tools</a></div></div></header>
@@ -63,6 +65,7 @@
     <p>When replacing an expensive tool, normalize competing vendor quotes across the same contract term (12 or 24 months) and weighted must-have requirements before committing to a new annual lock-in.</p>
 
     <div class="cta">
+      <a class="cta-shot" href="https://gum.co/u/qppussgy" target="_blank" rel="noopener"><img src="../store/desks/renewal-brake-cover.jpg" width="1280" height="720" loading="lazy" alt="Renewal Brake: a renewal queue sorted by notice cutoff, with unused-seat spend"></a>
       <strong>Run This Renewal Queue Offline in One Local HTML File:</strong> <strong>Renewal Brake</strong> is a single-file offline HTML workspace for small businesses and ops leads. Enter contracts, compute exact notice-cutoff urgency and unused-seat spend, record owners and evidence, print a review queue, and export decision CSV or JSON backups with zero cloud accounts, zero subscriptions, and zero network requests.
       <div class="row">
         <a class="btn btn-primary" href="https://gum.co/u/qppussgy" target="_blank" rel="noopener">Get Renewal Brake (Offline HTML)</a>
